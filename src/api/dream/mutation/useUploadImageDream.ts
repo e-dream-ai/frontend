@@ -1,7 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { axiosClient } from "@/client/axios.client";
 import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { DreamFileType, DreamMediaType } from "@/types/dream.types";
+import {
+  DreamFileType,
+  DreamMediaType,
+  type RefreshMultipartUpload,
+} from "@/types/dream.types";
+import type { ApiResponse } from "@/types/api.types";
 import type { CompletedPart } from "@/schemas/multipart-upload";
 import { MY_DREAMS_QUERY_KEY } from "@/api/dream/query/useMyDreams";
 import { DREAMS_QUERY_KEY } from "@/api/dream/query/useDreams";
@@ -13,6 +18,7 @@ const CHUNK_SIZE = 5 * 1024 * 1024;
 const W_CREATE = 6;
 const W_CHUNKS = 84;
 const W_COMPLETE = 10;
+const MAX_PART_ATTEMPTS = 3;
 
 export type UploadImageDreamVars = {
   file: File;
@@ -35,6 +41,23 @@ const uploadPart = async (url: string, body: Blob, partNumber: number) => {
     ETag: response.headers.get("ETag")?.replace(/^"|"$/g, "") ?? "",
     PartNumber: partNumber,
   };
+};
+
+const uploadPartWithRetry = async (
+  url: string,
+  body: Blob,
+  partNumber: number,
+  refreshUrl: (partNumber: number) => Promise<string>,
+): Promise<CompletedPart> => {
+  let currentUrl = url;
+  for (let attempt = 1; attempt < MAX_PART_ATTEMPTS; attempt += 1) {
+    try {
+      return await uploadPart(currentUrl, body, partNumber);
+    } catch {
+      currentUrl = await refreshUrl(partNumber);
+    }
+  }
+  return uploadPart(currentUrl, body, partNumber);
 };
 
 const uploadImageDream = async ({
@@ -66,28 +89,53 @@ const uploadImageDream = async ({
   const dreamUuid: string = dream.uuid;
   report(W_CREATE);
 
-  let uploadedBytes = 0;
-  const parts: CompletedPart[] = await Promise.all(
-    Array.from({ length: partCount }, async (_, index) => {
-      const chunk = file.slice(index * CHUNK_SIZE, (index + 1) * CHUNK_SIZE);
-      const part = await uploadPart(urls[index], chunk, index + 1);
-      uploadedBytes += chunk.size;
-      report(W_CREATE + (uploadedBytes / file.size) * W_CHUNKS);
-      return part;
-    }),
-  );
+  const refreshUrl = async (partNumber: number): Promise<string> => {
+    const { data } = await axiosClient.post<
+      ApiResponse<RefreshMultipartUpload>
+    >(
+      `/v1/dream/${dreamUuid}/refresh-multipart-upload-url`,
+      { uploadId, extension, part: partNumber, type: DreamFileType.DREAM },
+      { headers },
+    );
+    const url = data.data?.url;
+    if (!url) throw new Error(`No refreshed URL for part ${partNumber}`);
+    return url;
+  };
 
-  await axiosClient.post(
-    `/v1/dream/${dreamUuid}/complete-multipart-upload`,
-    {
-      type: DreamFileType.DREAM,
-      extension,
-      uploadId,
-      parts,
-      processed: false,
-    },
-    { headers },
-  );
+  try {
+    let uploadedBytes = 0;
+    const parts = await Promise.all(
+      Array.from({ length: partCount }, async (_, index) => {
+        const chunk = file.slice(index * CHUNK_SIZE, (index + 1) * CHUNK_SIZE);
+        const part = await uploadPartWithRetry(
+          urls[index],
+          chunk,
+          index + 1,
+          refreshUrl,
+        );
+        uploadedBytes += chunk.size;
+        report(W_CREATE + (uploadedBytes / file.size) * W_CHUNKS);
+        return part;
+      }),
+    );
+
+    await axiosClient.post(
+      `/v1/dream/${dreamUuid}/complete-multipart-upload`,
+      {
+        type: DreamFileType.DREAM,
+        extension,
+        uploadId,
+        parts,
+        processed: false,
+      },
+      { headers },
+    );
+  } catch (error) {
+    await axiosClient
+      .delete(`/v1/dream/${dreamUuid}`, { headers })
+      .catch(() => undefined);
+    throw error;
+  }
   report(W_CREATE + W_CHUNKS + W_COMPLETE);
   onUploadComplete?.(dreamUuid);
 
@@ -106,7 +154,7 @@ export const useUploadImageDream = () => {
     uploadImageDream,
     {
       mutationKey: [UPLOAD_IMAGE_DREAM_MUTATION_KEY],
-      onSuccess: () => {
+      onSettled: () => {
         queryClient.invalidateQueries({ queryKey: [MY_DREAMS_QUERY_KEY] });
         queryClient.invalidateQueries({ queryKey: [DREAMS_QUERY_KEY] });
       },
