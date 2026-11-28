@@ -10,6 +10,9 @@ export interface GenerationTargets {
   stale: number;
 }
 
+const isFrameReady = (frame?: FlowReferenceFrame): boolean =>
+  Boolean(frame?.dreamUuid) && !frame?.uploadStatus;
+
 /**
  * What "Generate" runs when nothing is selected: everything whose video is not
  * what the current settings would produce. That is the never-rendered ones and
@@ -34,7 +37,10 @@ export const resolveGenerationTargets = (
     if (status === "processing" || status === "queue") return;
     const isStale = status === "processed" && isTransitionStale(transition);
     if (status === "processed" && !isStale) return;
-    if (isTransitionMismatched(byId.get(fromFrameId), byId.get(toFrameId))) {
+    const from = byId.get(fromFrameId);
+    const to = byId.get(toFrameId);
+    if (!isFrameReady(from) || !isFrameReady(to)) return;
+    if (isTransitionMismatched(from, to)) {
       skippedForMismatch += 1;
       return;
     }
@@ -67,12 +73,10 @@ export const resolveSelectedTargets = (
     if (transition.status === "processing" || transition.status === "queue") {
       continue;
     }
-    if (
-      isTransitionMismatched(
-        byId.get(transition.fromFrameId),
-        byId.get(transition.toFrameId),
-      )
-    ) {
+    const from = byId.get(transition.fromFrameId);
+    const to = byId.get(transition.toFrameId);
+    if (!isFrameReady(from) || !isFrameReady(to)) continue;
+    if (isTransitionMismatched(from, to)) {
       skippedForMismatch += 1;
       continue;
     }

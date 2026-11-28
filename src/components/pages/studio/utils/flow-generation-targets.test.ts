@@ -14,6 +14,7 @@ import { DEFAULT_TRANSITION_SETTINGS } from "../constants/default-transition-set
 const frame = (id: string): FlowReferenceFrame => ({
   id,
   name: id,
+  dreamUuid: `dream-${id}`,
   imageUrl: `${id}.png`,
   naturalWidth: 1024,
   naturalHeight: 1024,
