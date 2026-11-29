@@ -27,7 +27,7 @@ export const ConfirmForgotPassword: React.FC = () => {
     resolver: yupResolver(ConfirmForgotPasswordSchema),
   });
 
-  const { mutate, isLoading } = useConfirmForgotPassword();
+  const { mutate, isPending: isLoading } = useConfirmForgotPassword();
 
   const onSubmit = (data: ConfirmForgotPasswordFormValues) => {
     mutate(

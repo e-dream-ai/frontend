@@ -8,12 +8,12 @@ import { buildVideoAlgoParams } from "@/components/pages/studio/utils/build-vide
 import { settingsToAction } from "@/components/pages/studio/utils/resolve-flow-settings";
 import type { FlowTransition } from "@infinidream/shared/types/flow.types";
 import queryClient from "@infinidream/shared/api/query-client";
-import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
 import { ensureFlowKeyframe } from "@/components/pages/studio/utils/flow-keyframes";
 import {
   resolveGenerationTargets,
   resolveSelectedTargets,
 } from "@/components/pages/studio/utils/flow-generation-targets";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
 
 // Cap concurrent dream creations so "Generate All" doesn't fan out 50+ requests at once.
 const GENERATE_CONCURRENCY = 4;
@@ -160,7 +160,7 @@ export function useFlowGeneration() {
 
       await runWithConcurrency(targets, generateTransition);
       if (targets.length > 0) {
-        await queryClient.invalidateQueries([USER_QUERY_KEY]);
+        await queryClient.invalidateQueries({ queryKey: userKeys.all() });
       }
     } finally {
       stopGenerating();
@@ -206,7 +206,7 @@ export function useFlowGeneration() {
 
         await runWithConcurrency(targets, generateTransition);
         if (targets.length > 0) {
-          await queryClient.invalidateQueries([USER_QUERY_KEY]);
+          await queryClient.invalidateQueries({ queryKey: userKeys.all() });
         }
       } finally {
         stopGenerating();

@@ -10,7 +10,8 @@ const logout = () =>
   axiosClient.get<LogoutResponse>(`/v2/auth/logout`).then((res) => res.data);
 
 export const useLogout = () =>
-  useMutation<LogoutResponse, Error>(logout, {
+  useMutation<LogoutResponse, Error>({
+    mutationFn: logout,
     mutationKey: [LOGOUT_MUTATION_KEY],
   });
 

@@ -32,11 +32,12 @@ export const useCreateInvite = () => {
     ApiResponse<{ invite: Invite }>,
     Error,
     InviteRequestValues
-  >(createInvite(), {
+  >({
+    mutationFn: createInvite(),
     mutationKey: [CREATE_INVITE_MUTATION_KEY],
     onSuccess: () => {
       // Invalidate and refetch the 'invites' query
-      queryClient.invalidateQueries([INVITES_QUERY_KEY]);
+      queryClient.invalidateQueries({ queryKey: [INVITES_QUERY_KEY] });
     },
   });
 };

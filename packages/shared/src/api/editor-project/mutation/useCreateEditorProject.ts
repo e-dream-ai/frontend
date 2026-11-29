@@ -26,7 +26,8 @@ export const useCreateEditorProject = () => {
     CreateEditorProjectResponse,
     Error,
     CreateEditorProjectPayload
-  >(createEditorProject, {
+  >({
+    mutationFn: createEditorProject,
     mutationKey: [CREATE_EDITOR_PROJECT_MUTATION_KEY],
     onSuccess: (response) => {
       const project = response.data?.project;

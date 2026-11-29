@@ -23,7 +23,7 @@ export const PlaylistsFeedPage: React.FC = () => {
 
   const {
     data: feedData,
-    isLoading: isFeedLoading,
+    isPending: isFeedLoading,
     isRefetching: isFeedRefetching,
     fetchNextPage: fetchNextFeedPage,
     hasNextPage: hasNextFeedPage,

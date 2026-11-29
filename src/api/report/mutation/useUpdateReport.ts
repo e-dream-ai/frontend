@@ -27,11 +27,12 @@ export const useUpdateReport = () => {
     ApiResponse<{ report: Report }>,
     Error,
     UpdateReportRequestValues
-  >(updateReport(), {
+  >({
+    mutationFn: updateReport(),
     mutationKey: [UPDATE_REPORT_MUTATION_KEY],
     onSuccess: () => {
       // Invalidate and refetch the 'reports' query
-      queryClient.invalidateQueries([REPORTS_QUERY_KEY]);
+      queryClient.invalidateQueries({ queryKey: [REPORTS_QUERY_KEY] });
     },
   });
 };

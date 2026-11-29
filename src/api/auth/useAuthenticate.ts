@@ -21,12 +21,10 @@ const authenticate = async (values: AuthenticateValues) => {
 };
 
 export const useAuthenticate = () => {
-  return useMutation<ApiResponse<{ user: User }>, Error, AuthenticateValues>(
-    authenticate,
-    {
-      mutationKey: [AUTHENTICATE_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ user: User }>, Error, AuthenticateValues>({
+    mutationFn: authenticate,
+    mutationKey: [AUTHENTICATE_MUTATION_KEY],
+  });
 };
 
 export default useAuthenticate;

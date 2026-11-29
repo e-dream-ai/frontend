@@ -12,22 +12,23 @@ import {
   applyProgress,
 } from "@infinidream/shared/hooks/useDreamProgress";
 import { JOB_PROGRESS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
-import { DREAM_QUERY_KEY } from "@infinidream/shared/api/dream/query/useDream";
 import {
   DREAMS_QUERY_KEY,
+  DREAM_QUERY_KEY,
   MY_DREAMS_QUERY_KEY,
+  dreamKeys,
 } from "@infinidream/shared/api/dream/dream.keys";
 import { MY_IMAGE_DREAMS_QUERY_KEY } from "@infinidream/shared/api/dream/query/useMyImageDreams";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
-import { PLAYLISTS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylists";
-import { MY_PLAYLISTS_QUERY_KEY } from "@/api/playlist/query/useMyPlaylists";
 import { FEED_QUERY_KEY } from "@/api/feed/query/useFeed";
-import { FEED_MY_DREAMS_QUERY_KEY } from "@/api/feed/query/useFeedMyDreams";
 import { RANKED_FEED_QUERY_KEY } from "@/api/feed/query/useRankedFeed";
 import { GROUPED_FEED_QUERY_KEY } from "@/api/feed/query/useGroupedFeed";
 import type { DreamJobProgress } from "@infinidream/shared/types/job-progress.types";
 import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
+import {
+  PLAYLISTS_QUERY_KEY,
+  PLAYLIST_ITEMS_QUERY_KEY,
+  PLAYLIST_QUERY_KEY,
+} from "@infinidream/shared/api/playlist/playlist.keys";
 
 const REFRESH_DELAY_MS = 300;
 const LIST_QUERY_KEYS = [
@@ -37,9 +38,7 @@ const LIST_QUERY_KEYS = [
   PLAYLIST_QUERY_KEY,
   PLAYLIST_ITEMS_QUERY_KEY,
   PLAYLISTS_QUERY_KEY,
-  MY_PLAYLISTS_QUERY_KEY,
   FEED_QUERY_KEY,
-  FEED_MY_DREAMS_QUERY_KEY,
   RANKED_FEED_QUERY_KEY,
   GROUPED_FEED_QUERY_KEY,
 ];
@@ -91,7 +90,9 @@ function useJobProgressSync(socket: Socket | null | undefined) {
       }
 
       completed.forEach((uuid) => {
-        void queryClient.invalidateQueries([DREAM_QUERY_KEY, uuid]);
+        void queryClient.invalidateQueries({
+          queryKey: dreamKeys.detail(uuid),
+        });
       });
       completed.clear();
       invalidateQueries(queryClient, COMPLETION_QUERY_KEYS);
@@ -151,7 +152,7 @@ function useJobProgressSync(socket: Socket | null | undefined) {
       unsubscribeOnline();
       unsubscribeCache();
       clearTimeout(refreshTimer);
-      queryClient.removeQueries([DREAM_PROGRESS_QUERY_KEY]);
+      queryClient.removeQueries({ queryKey: [DREAM_PROGRESS_QUERY_KEY] });
     };
   }, [socket, queryClient]);
 }

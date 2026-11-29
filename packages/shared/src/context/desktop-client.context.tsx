@@ -10,6 +10,7 @@ import useSocket from "../hooks/useSocket";
 import { NEW_REMOTE_CONTROL_EVENT } from "../constants/remote-control.constants";
 import { REMOTE_CONTROLS } from "../constants/remote-control.constants";
 import type { RemoteControlEventData } from "../types/remote-control.types";
+import { useCurrentDream } from "../api/dream/query/useCurrentDream";
 
 // Create context
 type DesktopClientContextType = {
@@ -40,7 +41,8 @@ export const DesktopClientProvider = ({
   children: React.ReactNode;
   inactivityTimeout?: number;
 }) => {
-  const { user, currentDream } = useAuth();
+  const { user } = useAuth();
+  const { currentDream } = useCurrentDream();
   const { socket, isConnected } = useSocket();
   const initialLastPingTime = user?.last_client_ping_at
     ? new Date(user.last_client_ping_at).getTime()

@@ -31,7 +31,7 @@ const MASKED_KEY = "••••••••••••••••";
 
 export const ProviderKeyCard: React.FC = () => {
   const { t } = useTranslation();
-  const { data, isLoading } = useProviderKey(PROVIDER);
+  const { data, isPending: isLoading } = useProviderKey(PROVIDER);
   const upsertMutation = useUpsertProviderKey();
   const deleteMutation = useDeleteProviderKey();
 
@@ -125,7 +125,7 @@ export const ProviderKeyCard: React.FC = () => {
             <Button
               type="submit"
               size="sm"
-              isLoading={upsertMutation.isLoading}
+              isLoading={upsertMutation.isPending}
               before={<FontAwesomeIcon icon={faKey} />}
             >
               {providerKey
@@ -139,7 +139,7 @@ export const ProviderKeyCard: React.FC = () => {
                 transparent
                 size="sm"
                 ml="2"
-                isLoading={deleteMutation.isLoading}
+                isLoading={deleteMutation.isPending}
                 before={<FontAwesomeIcon icon={faTrash} />}
                 onClick={handleRemove}
               >

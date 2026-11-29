@@ -37,7 +37,7 @@ const Profile: React.FC<ProfileProps> = ({ isMyProfile }) => {
   const {
     data,
     isError,
-    isLoading: isUserLoading,
+    isPending: isUserLoading,
   } = useUser({ uuid: userUUID });
   const user = data?.data?.user;
   const showApiKeyCard = isMyProfilePage || isLoggedUserAdmin;

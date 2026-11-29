@@ -1,6 +1,3 @@
-import { useQueries, type QueryFunctionContext } from "@tanstack/react-query";
-import type { ApiResponse } from "@infinidream/shared/types/api.types";
-import type { Dream } from "@infinidream/shared/types/dream.types";
 import { useDreamRooms } from "@infinidream/shared/hooks/useDreamRooms";
 import { useCallback, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -8,12 +5,7 @@ import { toast } from "react-toastify";
 import useSocket from "@infinidream/shared/hooks/useSocket";
 import { useStudioStore } from "@/stores/studio.store";
 import queryClient from "@infinidream/shared/api/query-client";
-import {
-  DREAM_QUERY_KEY,
-  fetchDream,
-  getDreamResponse,
-} from "@infinidream/shared/api/dream/query/useDream";
-import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
+import { fetchDream } from "@infinidream/shared/api/dream/query/useDream";
 import { JOB_PROGRESS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
 import { dreamMediaUrl } from "../utils/resolve-dream-media";
 import { useDreamMediaResolver } from "./useDreamMediaResolver";
@@ -22,6 +14,9 @@ import {
   shouldApplyStatus,
   isPendingStatus,
 } from "./mapSocketStatus";
+import { dreamKeys } from "@infinidream/shared/api/dream/dream.keys";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
+import { useDreamReconcile } from "./useDreamReconcile";
 
 const RECONCILE_POLL_MS = 5000;
 
@@ -69,7 +64,9 @@ export const useStudioJobProgress = () => {
           isPendingStatus(image.status) &&
           !image.url?.startsWith("http")
         ) {
-          queryClient.invalidateQueries([DREAM_QUERY_KEY, dream_uuid]);
+          queryClient.invalidateQueries({
+            queryKey: dreamKeys.detail(dream_uuid),
+          });
           resolveMedia(dream_uuid)
             .then((dream) => {
               const url = dreamMediaUrl(dream);
@@ -97,8 +94,10 @@ export const useStudioJobProgress = () => {
         });
 
         if (isNowCompleted && wasPending) {
-          queryClient.invalidateQueries([DREAM_QUERY_KEY, dream_uuid]);
-          queryClient.invalidateQueries([USER_QUERY_KEY]);
+          queryClient.invalidateQueries({
+            queryKey: dreamKeys.detail(dream_uuid),
+          });
+          queryClient.invalidateQueries({ queryKey: userKeys.all() });
           fetchDream(dream_uuid)
             .then((dream) => {
               if (dream?.thumbnail) {
@@ -115,8 +114,10 @@ export const useStudioJobProgress = () => {
         }
 
         if (isNowFailed && wasPending) {
-          queryClient.invalidateQueries([DREAM_QUERY_KEY, dream_uuid]);
-          queryClient.invalidateQueries([USER_QUERY_KEY]);
+          queryClient.invalidateQueries({
+            queryKey: dreamKeys.detail(dream_uuid),
+          });
+          queryClient.invalidateQueries({ queryKey: userKeys.all() });
           fetchDream(dream_uuid)
             .then((dream) => {
               if (dream?.error) toast.error(dream.error);
@@ -140,31 +141,26 @@ export const useStudioJobProgress = () => {
 
   const hasPending = pendingUuids.length > 0;
   useEffect(() => {
-    if (hasPending) void queryClient.invalidateQueries([USER_QUERY_KEY]);
+    if (hasPending)
+      void queryClient.invalidateQueries({ queryKey: userKeys.all() });
   }, [hasPending]);
 
-  useQueries({
-    queries: pendingUuids.map((uuid) => ({
-      queryKey: [DREAM_QUERY_KEY, uuid],
-      queryFn: ({ signal }: QueryFunctionContext) =>
-        getDreamResponse(uuid, signal),
+  useDreamReconcile(
+    pendingUuids,
+    {
       staleTime: 1000,
       refetchInterval: isConnected ? 30_000 : RECONCILE_POLL_MS,
       refetchOnWindowFocus: true,
-      onSuccess: (response: ApiResponse<{ dream: Dream }>) => {
-        const dream = response.data?.dream;
-        if (!dream) return;
-        // A processed dream is done whatever its last progress snapshot said.
-        const done = dream.status === "processed";
-        handleProgress({
-          dream_uuid: uuid,
-          status: done
-            ? dream.status
-            : dream.jobProgress?.status ?? dream.status,
-          stage: done ? undefined : dream.jobProgress?.stage,
-          progress: dream.jobProgress?.progress,
-        });
-      },
-    })),
-  });
+    },
+    (uuid, dream) => {
+      // A processed dream is done whatever its last progress snapshot said.
+      const done = dream.status === "processed";
+      handleProgress({
+        dream_uuid: uuid,
+        status: done ? dream.status : dream.jobProgress?.status ?? dream.status,
+        stage: done ? undefined : dream.jobProgress?.stage,
+        progress: dream.jobProgress?.progress,
+      });
+    },
+  );
 };

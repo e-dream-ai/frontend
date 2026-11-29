@@ -1,15 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useQueries, type QueryFunctionContext } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import type { ApiResponse } from "@infinidream/shared/types/api.types";
-import type { Dream } from "@infinidream/shared/types/dream.types";
 import queryClient from "@infinidream/shared/api/query-client";
-import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
-import {
-  DREAM_QUERY_KEY,
-  fetchDream,
-  getDreamResponse,
-} from "@infinidream/shared/api/dream/query/useDream";
+import { fetchDream } from "@infinidream/shared/api/dream/query/useDream";
 import { useDeforumStore } from "@/stores/deforum.store";
 import { useSocket } from "@infinidream/shared/hooks/useSocket";
 import { useDreamRooms } from "@infinidream/shared/hooks/useDreamRooms";
@@ -19,6 +11,8 @@ import {
   mapSocketStatus,
   shouldApplyStatus,
 } from "./mapSocketStatus";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
+import { useDreamReconcile } from "./useDreamReconcile";
 
 // Safety net only, as in the flow: joining a dream room replays its status.
 const RECONCILE_POLL_MS = 30_000;
@@ -67,7 +61,7 @@ export function useDeforumJobProgress() {
       if (!next || !shouldApplyStatus(current, next)) return;
       useDeforumStore.getState().updateRenderStatus(uuid, next, progress);
       if (next === "failed" || next === "processed") {
-        void queryClient.invalidateQueries([USER_QUERY_KEY]);
+        void queryClient.invalidateQueries({ queryKey: userKeys.all() });
       }
       return next;
     },
@@ -109,31 +103,24 @@ export function useDeforumJobProgress() {
 
   useDreamRooms(pendingUuids);
 
-  useQueries({
-    queries: pendingUuids.map((uuid) => ({
-      queryKey: [DREAM_QUERY_KEY, uuid],
-      queryFn: ({ signal }: QueryFunctionContext) =>
-        getDreamResponse(uuid, signal),
-      select: (response: ApiResponse<{ dream: Dream }>) => response.data?.dream,
-      refetchInterval: RECONCILE_POLL_MS,
-      refetchIntervalInBackground: false,
-      onSuccess: (dream: Dream | undefined) => {
-        if (!dream) return;
-        const done = dream.status === "processed";
-        const status = done
-          ? dream.status
-          : dream.jobProgress?.status ?? dream.status;
-        const stage = done ? undefined : dream.jobProgress?.stage;
-        if (mapSocketStatus(status, stage) === "failed") {
-          toastFailure(uuid, dream.error);
-        }
-        applyStatus(
-          uuid,
-          status,
-          dream.jobProgress?.progress ?? undefined,
-          stage,
-        );
-      },
-    })),
-  });
+  useDreamReconcile(
+    pendingUuids,
+    { refetchInterval: RECONCILE_POLL_MS, refetchIntervalInBackground: false },
+    (uuid, dream) => {
+      const done = dream.status === "processed";
+      const status = done
+        ? dream.status
+        : dream.jobProgress?.status ?? dream.status;
+      const stage = done ? undefined : dream.jobProgress?.stage;
+      if (mapSocketStatus(status, stage) === "failed") {
+        toastFailure(uuid, dream.error);
+      }
+      applyStatus(
+        uuid,
+        status,
+        dream.jobProgress?.progress ?? undefined,
+        stage,
+      );
+    },
+  );
 }

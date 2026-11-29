@@ -156,7 +156,7 @@ export const ViewDreamInputs: React.FC<ViewDreamInputsProps> = ({
     { width: 142, fit: "cover" },
   );
 
-  const { data: usersData, isLoading: isUsersLoading } = useUsers({
+  const { data: usersData, isPending: isUsersLoading } = useUsers({
     search: userSearch,
   });
 

@@ -13,7 +13,7 @@ type CardProps = SpaceProps & WidthProps & FlexboxProps;
 export const Card = styled.div<CardProps>`
   background-color: ${(props) => props.theme.colorBackgroundQuaternary};
 
-  :hover {
+  &:hover {
     background-color: ${(props) => props.theme.colorBackgroundSecondary};
   }
 

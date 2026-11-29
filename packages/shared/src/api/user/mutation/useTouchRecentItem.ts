@@ -7,11 +7,9 @@ import type {
   RecentItem,
   RecentItemType,
 } from "../../../types/recent-item.types";
-import {
-  RECENT_ITEMS_QUERY_KEY,
-  type RecentItemsResponse,
-} from "../query/useRecentItems";
+import { type RecentItemsResponse } from "../query/useRecentItems";
 import { PROMPT_HISTORY_QUERY_KEY } from "../query/usePromptHistory";
+import { recentItemKeys } from "../user.keys";
 
 export const TOUCH_RECENT_ITEM_MUTATION_KEY = "touchRecentItem";
 
@@ -37,10 +35,11 @@ export const useTouchRecentItem = () => {
     AxiosError,
     TouchRecentItemVariables,
     { previous?: RecentItemsResponse }
-  >(touchRecentItem, {
+  >({
+    mutationFn: touchRecentItem,
     mutationKey: [TOUCH_RECENT_ITEM_MUTATION_KEY],
     onMutate: async ({ type, dreamUuid }) => {
-      const queryKey = [RECENT_ITEMS_QUERY_KEY, type];
+      const queryKey = recentItemKeys.byType(type);
       await queryClient.cancelQueries({ queryKey });
       const previous = queryClient.getQueryData<RecentItemsResponse>(queryKey);
       queryClient.setQueryData<RecentItemsResponse>(queryKey, (current) => ({
@@ -58,15 +57,12 @@ export const useTouchRecentItem = () => {
     },
     onError: (_error, { type }, context) => {
       if (context?.previous) {
-        queryClient.setQueryData(
-          [RECENT_ITEMS_QUERY_KEY, type],
-          context.previous,
-        );
+        queryClient.setQueryData(recentItemKeys.byType(type), context.previous);
       }
     },
     onSettled: (_data, _error, { type }) => {
       void queryClient.invalidateQueries({
-        queryKey: [RECENT_ITEMS_QUERY_KEY, type],
+        queryKey: recentItemKeys.byType(type),
       });
       if (type === "prompt") {
         void queryClient.invalidateQueries({

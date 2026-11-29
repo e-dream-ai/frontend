@@ -19,7 +19,7 @@ const addPlaylistItem = ({ playlistUUID, values }: AddPlaylistItemFormValues) =>
     .then((res) => res.data);
 
 export const useAddPlaylistItem = () =>
-  useMutation<AddPlaylistItemResponse, Error, AddPlaylistItemFormValues>(
-    addPlaylistItem,
-    { mutationKey: [ADD_PLAYLIST_ITEM_MUTATION_KEY] },
-  );
+  useMutation<AddPlaylistItemResponse, Error, AddPlaylistItemFormValues>({
+    mutationFn: addPlaylistItem,
+    mutationKey: [ADD_PLAYLIST_ITEM_MUTATION_KEY],
+  });

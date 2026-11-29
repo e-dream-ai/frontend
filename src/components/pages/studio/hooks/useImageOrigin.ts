@@ -13,7 +13,7 @@ import { applyImageOrigin } from "../utils/apply-image-origin";
  * `generated` is undefined for an upload, or while the dream is loading.
  */
 export const useImageOrigin = (dreamUuid?: string) => {
-  const { data, isLoading } = useDream(dreamUuid);
+  const { data, isPending: isLoading } = useDream(dreamUuid);
   const dream = data?.data?.dream;
   const origin = dream ? imageOriginFromDreamPrompt(dream.prompt) : undefined;
   const generated = origin?.kind === "generated" ? origin : undefined;

@@ -4,7 +4,7 @@ import { resolveDreamMedia } from "../utils/resolve-dream-media";
 
 export const useDreamMediaResolver = () => {
   const inFlight = useRef(new Map<string, Promise<Dream | undefined>>());
-  const abortRef = useRef<AbortController>();
+  const abortRef = useRef<AbortController | undefined>(undefined);
 
   useEffect(() => {
     const controller = new AbortController();

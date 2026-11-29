@@ -48,14 +48,14 @@ export const usePlaylistState = () => {
   /**
    * API queries
    */
-  const { data, isLoading, isError } = usePlaylist(uuid);
+  const { data, isPending: isLoading, isError } = usePlaylist(uuid);
   const {
     data: playlistReferencesData,
-    isLoading: isPlaylistReferencesLoading,
+    isPending: isPlaylistReferencesLoading,
   } = usePlaylistReferences(uuid);
   const {
     data: playlistItemsData,
-    isLoading: isPlaylistItemsLoading,
+    isPending: isPlaylistItemsLoading,
     fetchNextPage: fetchNextPlaylistItemsPage,
     hasNextPage: hasNextPlaylistItemsPage,
     isFetchingNextPage: isFetchingNextPlaylistItemsPage,
@@ -64,14 +64,14 @@ export const usePlaylistState = () => {
   } = usePlaylistItems({ uuid, search, order });
   const {
     data: playlistKeyframesData,
-    isLoading: isPlaylistKeyframesLoading,
+    isPending: isPlaylistKeyframesLoading,
     fetchNextPage: fetchNextPlaylistKeyframesPage,
     hasNextPage: hasNextPlaylistKeyframesPage,
     isFetchingNextPage: isFetchingNextPlaylistKeyframesPage,
     isError: isPlaylistKeyframesError,
     refetch: refetchPlaylistKeyframes,
   } = usePlaylistKeyframes({ uuid, search, order });
-  const { data: usersData, isLoading: isUsersLoading } = useUsers({
+  const { data: usersData, isPending: isUsersLoading } = useUsers({
     search: userSearch,
   });
 

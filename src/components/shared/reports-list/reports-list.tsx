@@ -43,7 +43,7 @@ const ReportItem: React.FC<{
   const { t } = useTranslation();
   const [showConfirmProcessModal, setShowConfirmProcessModal] =
     useState<boolean>(false);
-  const { mutateAsync, isLoading: isProcessingReport } = useUpdateReport();
+  const { mutateAsync, isPending: isProcessingReport } = useUpdateReport();
   const isNew = state[HighlightKeys.NEW_INVITE] === report.id;
 
   const onShowConfirmProcessModal = () => setShowConfirmProcessModal(true);
@@ -203,7 +203,11 @@ export const ReportsList: React.FC = () => {
     nextLabel,
     renderOnZeroPageCount,
   } = usePaginateProps();
-  const { data, isLoading, isRefetching } = useReports({
+  const {
+    data,
+    isPending: isLoading,
+    isRefetching,
+  } = useReports({
     page,
   });
   const reports = data?.data?.reports;

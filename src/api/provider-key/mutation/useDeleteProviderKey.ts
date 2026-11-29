@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import queryClient from "@infinidream/shared/api/query-client";
-import { providerKeyKeys } from "@infinidream/shared/api/provider-key/keys";
+import { providerKeyKeys } from "@infinidream/shared/api/provider-key/provider-key.keys";
 import { ApiResponse } from "@infinidream/shared/types/api.types";
 import { ProviderName } from "@infinidream/shared/types/provider-key.types";
 
@@ -17,13 +17,13 @@ const deleteProviderKey = async (provider: ProviderName) => {
 };
 
 export const useDeleteProviderKey = () => {
-  return useMutation<ApiResponse<undefined>, Error, ProviderName>(
-    deleteProviderKey,
-    {
-      mutationKey: ["deleteProviderKey"],
-      onSuccess: (_data, provider) => {
-        queryClient.invalidateQueries(providerKeyKeys.detail(provider));
-      },
+  return useMutation<ApiResponse<undefined>, Error, ProviderName>({
+    mutationFn: deleteProviderKey,
+    mutationKey: ["deleteProviderKey"],
+    onSuccess: (_data, provider) => {
+      queryClient.invalidateQueries({
+        queryKey: providerKeyKeys.detail(provider),
+      });
     },
-  );
+  });
 };

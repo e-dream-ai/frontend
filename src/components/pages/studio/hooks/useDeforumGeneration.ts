@@ -5,7 +5,6 @@ import { useDeforumStore } from "@/stores/deforum.store";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import queryClient from "@infinidream/shared/api/query-client";
-import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
 import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import type { Dream } from "@infinidream/shared/types/dream.types";
 import type {
@@ -14,6 +13,7 @@ import type {
 } from "@infinidream/shared/types/deforum.types";
 import { buildDeforumAlgoParams } from "../utils/deforum-params";
 import { resolveDeforumTargets } from "../utils/deforum-targets";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
 
 // Same cap as the flow: a big playlist shouldn't fire every request at once.
 const GENERATE_CONCURRENCY = 4;
@@ -70,7 +70,7 @@ export function useDeforumGeneration() {
             worker,
           ),
         );
-        await queryClient.invalidateQueries([USER_QUERY_KEY]);
+        await queryClient.invalidateQueries({ queryKey: userKeys.all() });
       } finally {
         setBusy((n) => n - 1);
       }

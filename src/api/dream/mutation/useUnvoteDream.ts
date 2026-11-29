@@ -27,10 +27,8 @@ const unvoteDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useUnvoteDream = (uuid?: string) => {
-  return useMutation<ApiResponse<{ dream: Dream }>, Error>(
-    unvoteDream({ uuid }),
-    {
-      mutationKey: [UNVOTE_DREAM_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ dream: Dream }>, Error>({
+    mutationFn: unvoteDream({ uuid }),
+    mutationKey: [UNVOTE_DREAM_MUTATION_KEY],
+  });
 };

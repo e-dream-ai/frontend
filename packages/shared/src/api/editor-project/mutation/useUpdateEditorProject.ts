@@ -65,7 +65,8 @@ export const useUpdateEditorProject = () => {
     UpdateEditorProjectResponse,
     Error,
     UpdateEditorProjectPayload
-  >(updateEditorProject, {
+  >({
+    mutationFn: updateEditorProject,
     mutationKey: [UPDATE_EDITOR_PROJECT_MUTATION_KEY],
     retry: false,
     onSuccess: (response, { uuid }) => {

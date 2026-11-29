@@ -5,7 +5,7 @@ import type {
   QueryKey,
   UseQueryOptions,
 } from "@tanstack/react-query";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import useAuth from "../../hooks/useAuth";
 import { axiosClient } from "../../client/axios.client";
 import { JSON_HEADERS } from "../../constants/auth.constants";
@@ -42,11 +42,13 @@ function useApiQuery<T>(
         return response.data;
       });
 
-  return useQuery<ApiResponse<T>, AxiosError>(queryKey, fetchData, {
+  return useQuery<ApiResponse<T>, AxiosError>({
+    queryKey,
+    queryFn: fetchData,
     refetchOnMount: false,
     refetchOnWindowFocus: false,
     enabled: Boolean(user),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
     retry: (failureCount, error) =>
       !(axios.isAxiosError(error) && error.response?.status !== 200) &&
       failureCount < 3,

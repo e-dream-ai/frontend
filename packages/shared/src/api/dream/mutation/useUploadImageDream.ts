@@ -150,17 +150,15 @@ const uploadImageDream = async ({
 
 export const useUploadImageDream = () => {
   const queryClient = useQueryClient();
-  return useMutation<UploadImageDreamResult, Error, UploadImageDreamVars>(
-    uploadImageDream,
-    {
-      mutationKey: [UPLOAD_IMAGE_DREAM_MUTATION_KEY],
-      onSettled: () => {
-        queryClient.invalidateQueries({ queryKey: [MY_DREAMS_QUERY_KEY] });
-        queryClient.invalidateQueries({ queryKey: [DREAMS_QUERY_KEY] });
-        queryClient.invalidateQueries({
-          queryKey: [MY_IMAGE_DREAMS_QUERY_KEY],
-        });
-      },
+  return useMutation<UploadImageDreamResult, Error, UploadImageDreamVars>({
+    mutationFn: uploadImageDream,
+    mutationKey: [UPLOAD_IMAGE_DREAM_MUTATION_KEY],
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: [MY_DREAMS_QUERY_KEY] });
+      queryClient.invalidateQueries({ queryKey: [DREAMS_QUERY_KEY] });
+      queryClient.invalidateQueries({
+        queryKey: [MY_IMAGE_DREAMS_QUERY_KEY],
+      });
     },
-  );
+  });
 };

@@ -124,7 +124,11 @@ export const InvitesList: React.FC = () => {
   } = usePaginateProps();
 
   const [page, setPage] = useState<number>(0);
-  const { data, isLoading, isRefetching } = useInvites({
+  const {
+    data,
+    isPending: isLoading,
+    isRefetching,
+  } = useInvites({
     page,
   });
   const invites = data?.data?.invites;

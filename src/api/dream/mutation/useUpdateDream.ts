@@ -28,7 +28,8 @@ export const useUpdateDream = (uuid?: string) => {
     ApiResponse<{ dream: Dream }>,
     Error,
     UpdateDreamRequestValues
-  >(updateDream({ uuid }), {
+  >({
+    mutationFn: updateDream({ uuid }),
     mutationKey: [UPDATE_DREAM_MUTATION_KEY],
   });
 };

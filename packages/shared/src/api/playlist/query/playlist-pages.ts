@@ -21,16 +21,6 @@ type FetchPlaylistPageParams = {
   signal?: AbortSignal;
 };
 
-export const playlistPagesKey = (
-  baseKey: string,
-  uuid: string | undefined,
-  search: string,
-  order: PlaylistPageOrder,
-) =>
-  search || order !== "asc"
-    ? [baseKey, uuid, { search, order }]
-    : [baseKey, uuid];
-
 export const fetchPlaylistPage = async <TData>({
   segment,
   fallbackMessage,

@@ -70,7 +70,8 @@ export const useArchiveEditorProject = ({ onError }: Options = {}) => {
     Error,
     ArchiveVariables,
     { lists: ListSnapshot[] }
-  >(setArchived, {
+  >({
+    mutationFn: setArchived,
     mutationKey: [ARCHIVE_EDITOR_PROJECT_MUTATION_KEY],
     onMutate: async (variables) => {
       await queryClient.cancelQueries({ queryKey: editorProjectKeys.lists() });

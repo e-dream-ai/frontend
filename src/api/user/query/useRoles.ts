@@ -42,11 +42,9 @@ export const useRoles = ({
   take = Math.min(take, PAGINATION.TAKE);
   const skip = page * take;
   const { user } = useAuth();
-  return useQuery<ApiResponse<{ roles: Role[]; count: number }>, Error>(
-    [ROLES_QUERY_KEY, page, search, take],
-    getRoles({ take, skip, search }),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<ApiResponse<{ roles: Role[]; count: number }>, Error>({
+    queryKey: [ROLES_QUERY_KEY, page, search, take],
+    queryFn: getRoles({ take, skip, search }),
+    enabled: Boolean(user),
+  });
 };

@@ -46,7 +46,7 @@ export function FlowPreview() {
   const foundIndex = segments.findIndex((s) => s.key === currentUuid);
   const index = foundIndex >= 0 ? foundIndex : 0;
 
-  const followedUuidRef = useRef<string>();
+  const followedUuidRef = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (!primaryDreamUuid || primaryDreamUuid === followedUuidRef.current) {
       return;

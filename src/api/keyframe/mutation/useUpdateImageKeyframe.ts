@@ -15,7 +15,7 @@ export const useUpdateImageKeyframe = () => {
   const {
     mutateAsync: uploadFile,
     uploadProgress,
-    isLoading: isUploading,
+    isPending: isUploading,
   } = useUploadMultipartFile({
     cancelTokenSource,
   });
@@ -57,9 +57,9 @@ export const useUpdateImageKeyframe = () => {
     updateImageKeyframe,
     uploadProgress,
     isLoading:
-      initKeyframeImageMutation.isLoading ||
+      initKeyframeImageMutation.isPending ||
       isUploading ||
-      completeKeyframeImageMutation.isLoading,
+      completeKeyframeImageMutation.isPending,
     error:
       initKeyframeImageMutation.error || completeKeyframeImageMutation.error,
   };

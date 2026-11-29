@@ -1,5 +1,8 @@
 import { useMemo } from "react";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "@infinidream/shared/api/shared/pagination";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -32,31 +35,27 @@ export const usePlaylistImageDreams = (playlistUuid: string) => {
 
   const {
     data,
-    isInitialLoading,
+    isLoading,
     isError,
     hasNextPage,
     fetchNextPage,
     isFetchingNextPage,
-  } = useInfiniteQuery<
+  } = usePagedInfiniteQuery<
     ApiResponse<{ items: PlaylistItem[]; totalCount: number }>,
     Error
-  >(
-    [PLAYLIST_IMAGE_DREAMS_QUERY_KEY, playlistUuid],
-    ({ pageParam = 0, signal }) =>
+  >({
+    queryKey: [PLAYLIST_IMAGE_DREAMS_QUERY_KEY, playlistUuid],
+    queryFn: ({ pageParam, signal }) =>
       fetchPage(playlistUuid, pageParam * TAKE, signal),
-    {
-      enabled: Boolean(user) && Boolean(playlistUuid),
-      staleTime: 30_000,
-      getNextPageParam: (lastPage, allPages) => {
-        const total = lastPage.data?.totalCount ?? 0;
-        const loaded = allPages.reduce(
-          (sum, page) => sum + (page.data?.items?.length ?? 0),
-          0,
-        );
-        return loaded < total ? allPages.length : undefined;
-      },
-    },
-  );
+    enabled: Boolean(user) && Boolean(playlistUuid),
+    staleTime: 30_000,
+    getNextPageParam: nextPageByCount<
+      ApiResponse<{ items: PlaylistItem[]; totalCount: number }>
+    >(
+      (page) => page.data?.items?.length ?? 0,
+      (page) => page.data?.totalCount ?? 0,
+    ),
+  });
 
   const dreams = useMemo(
     () =>
@@ -69,7 +68,7 @@ export const usePlaylistImageDreams = (playlistUuid: string) => {
 
   return {
     dreams,
-    isLoading: isInitialLoading,
+    isLoading,
     isError,
     hasMore: hasNextPage ?? false,
     fetchNextPage,

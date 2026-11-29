@@ -47,11 +47,9 @@ export const useUsers = ({
   take = PAGINATION.TAKE;
   const skip = page * take;
   const { user } = useAuth();
-  return useQuery<ApiResponse<{ users: User[]; count: number }>, Error>(
-    [USERS_QUERY_KEY, page, search, take, role],
-    getUsers({ take, skip, search, role }),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<ApiResponse<{ users: User[]; count: number }>, Error>({
+    queryKey: [USERS_QUERY_KEY, page, search, take, role],
+    queryFn: getUsers({ take, skip, search, role }),
+    enabled: Boolean(user),
+  });
 };

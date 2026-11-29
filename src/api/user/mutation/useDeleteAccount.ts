@@ -12,7 +12,8 @@ const deleteAccount = async (): Promise<void> => {
 };
 
 export const useDeleteAccount = () =>
-  useMutation<void, Error>(deleteAccount, {
+  useMutation<void, Error>({
+    mutationFn: deleteAccount,
     mutationKey: [DELETE_ACCOUNT_MUTATION_KEY],
     retry: false,
   });

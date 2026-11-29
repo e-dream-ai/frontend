@@ -18,11 +18,9 @@ const getReportsTypes = () => {
 
 export const useReportTypes = () => {
   const { user } = useAuth();
-  return useQuery<ApiResponse<{ reportTypes: ReportType[] }>, Error>(
-    [REPORTS_TYPES_QUERY_KEY],
-    getReportsTypes(),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<ApiResponse<{ reportTypes: ReportType[] }>, Error>({
+    queryKey: [REPORTS_TYPES_QUERY_KEY],
+    queryFn: getReportsTypes(),
+    enabled: Boolean(user),
+  });
 };

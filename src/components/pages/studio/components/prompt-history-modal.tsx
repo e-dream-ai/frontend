@@ -116,7 +116,7 @@ export const PromptHistoryModal: React.FC<Props> = ({ onClose }) => {
 
   const {
     data,
-    isInitialLoading: isLoading,
+    isLoading,
     isError,
     hasNextPage,
     isFetchingNextPage,

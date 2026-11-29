@@ -5,14 +5,14 @@ import useApiQuery from "../../shared/useApiQuery";
 import { axiosClient } from "../../../client/axios.client";
 import type { ApiResponse } from "../../../types/api.types";
 
-export const PLAYLIST_QUERY_KEY = "getPlaylist";
+import { playlistKeys } from "../playlist.keys";
 
 type PlaylistResponse = {
   playlist?: Playlist;
 };
 
 export const playlistQueryOptions = (uuid: string) => ({
-  queryKey: [PLAYLIST_QUERY_KEY, uuid],
+  queryKey: playlistKeys.detail(uuid),
   queryFn: () =>
     axiosClient
       .get<ApiResponse<PlaylistResponse>>(`/v1/playlist/${uuid}`, {
@@ -29,12 +29,12 @@ export const playlistQueryOptions = (uuid: string) => ({
 export const usePlaylist = (uuid?: string, enabled = true) => {
   const { user } = useAuth();
   return useApiQuery<PlaylistResponse>(
-    [PLAYLIST_QUERY_KEY, uuid],
+    playlistKeys.detail(uuid),
     `/v1/playlist/${uuid ?? ""}`,
     {
       enabled: enabled && Boolean(uuid) && Boolean(user),
-      refetchInterval: (data) =>
-        data?.data?.playlist?.progress?.remaining ? 5000 : false,
+      refetchInterval: (query) =>
+        query.state.data?.data?.playlist?.progress?.remaining ? 5000 : false,
       refetchOnWindowFocus: true,
     },
   );

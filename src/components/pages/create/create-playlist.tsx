@@ -67,7 +67,7 @@ export const CreatePlaylist: React.FC = () => {
   const [isUploadingFiles, setIsUploadingFiles] = useState(false);
   const {
     mutateAsync: mutateCreatePlaylist,
-    isLoading: isLoadingCreatePlaylist,
+    isPending: isLoadingCreatePlaylist,
   } = useCreatePlaylist();
 
   const {

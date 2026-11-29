@@ -33,9 +33,9 @@ export const InviteByEmailForm: React.FC<{ onSucess?: () => void }> = ({
   const { t } = useTranslation();
   const [roleSearch, setRoleSearch] = useState<string>("");
   const { setHighlightValue } = useHighlight();
-  const { mutateAsync, isLoading } = useCreateInvite();
+  const { mutateAsync, isPending: isLoading } = useCreateInvite();
 
-  const { data: rolesData, isLoading: isRolesLoading } = useRoles({
+  const { data: rolesData, isPending: isRolesLoading } = useRoles({
     search: roleSearch,
   });
 
@@ -149,9 +149,9 @@ export const InviteCustomCodeForm: React.FC<{ onSucess?: () => void }> = ({
   const { t } = useTranslation();
   const [roleSearch, setRoleSearch] = useState<string>("");
   const { setHighlightValue } = useHighlight();
-  const { mutateAsync, isLoading } = useCreateInvite();
+  const { mutateAsync, isPending: isLoading } = useCreateInvite();
 
-  const { data: rolesData, isLoading: isRolesLoading } = useRoles({
+  const { data: rolesData, isPending: isRolesLoading } = useRoles({
     search: roleSearch,
   });
 

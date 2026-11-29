@@ -1,3 +1,4 @@
+import { keepPreviousData } from "@tanstack/react-query";
 import useApiQuery from "../../shared/useApiQuery";
 import useAuth from "../../../hooks/useAuth";
 import type { EditorProjectListFilters } from "../editor-project.keys";
@@ -33,7 +34,7 @@ const buildQueryString = (filters: EditorProjectListFilters) => {
 
 export const useEditorProjects = ({
   enabled = true,
-  keepPreviousData = true,
+  keepPreviousData: keepsPreviousData = true,
   ...filters
 }: Params = {}) => {
   const { user } = useAuth();
@@ -45,7 +46,7 @@ export const useEditorProjects = ({
       refetchOnMount: true,
       enabled: enabled && Boolean(user),
       staleTime: EDITOR_PROJECT_LIST_STALE_TIME,
-      keepPreviousData,
+      placeholderData: keepsPreviousData ? keepPreviousData : undefined,
     },
   );
 };

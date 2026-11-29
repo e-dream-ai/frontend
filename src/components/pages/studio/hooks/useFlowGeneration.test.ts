@@ -70,10 +70,6 @@ vi.mock("@infinidream/shared/api/query-client", () => ({
   default: { invalidateQueries: mocks.invalidateQueries },
 }));
 
-vi.mock("@infinidream/shared/api/user/query/useUser", () => ({
-  USER_QUERY_KEY: "getUser",
-}));
-
 vi.mock("@infinidream/shared/client/axios.client", () => ({
   axiosClient: { post: mocks.post, put: vi.fn() },
 }));
@@ -129,7 +125,9 @@ describe("useFlowGeneration", () => {
     await generateAll();
 
     expect(mocks.post).toHaveBeenCalledTimes(2);
-    expect(mocks.invalidateQueries).toHaveBeenCalledWith(["getUser"]);
+    expect(mocks.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: ["getUser"],
+    });
     // Nothing was rolled back to "failed" — the happy path really ran.
     expect(mocks.updateTransitionStatus).not.toHaveBeenCalledWith(
       expect.anything(),

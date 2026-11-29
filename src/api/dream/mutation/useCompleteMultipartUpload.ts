@@ -40,7 +40,8 @@ export const useCompleteMultipartUpload = ({
     ApiResponse<{ dream: Dream }>,
     Error,
     CompleteMultipartUploadFormValues
-  >(completeMultipartUpload({ cancelTokenSource }), {
+  >({
+    mutationFn: completeMultipartUpload({ cancelTokenSource }),
     mutationKey: [COMPLETE_MULTIPART_UPLOAD_MUTATION_KEY],
   });
 };

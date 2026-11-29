@@ -1,5 +1,5 @@
-import { PrimaryTheme } from "@infinidream/shared/constants/colors.constants";
-import { ThemeProvider as TP, createGlobalStyle } from "styled-components";
+import { StyledProvider } from "@infinidream/shared/styles/styled-provider";
+import { createGlobalStyle } from "styled-components";
 
 const Style = createGlobalStyle`
   * { box-sizing: border-box; }
@@ -16,10 +16,10 @@ const Style = createGlobalStyle`
 export const ThemeProvider: React.FC<{
   children?: React.ReactNode;
 }> = ({ children }) => (
-  <TP theme={PrimaryTheme}>
+  <StyledProvider>
     <Style />
     {children}
-  </TP>
+  </StyledProvider>
 );
 
 export default ThemeProvider;

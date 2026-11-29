@@ -1,7 +1,7 @@
 import type { User } from "../../../types/auth.types";
 import useApiQuery from "../../shared/useApiQuery";
 
-export const USER_QUERY_KEY = "getUser";
+import { userKeys } from "../user.keys";
 
 type HookParams = {
   uuid?: string;
@@ -12,7 +12,7 @@ type UserResponse = { user: User };
 
 export const useUser = ({ uuid, enabled }: HookParams) => {
   return useApiQuery<UserResponse>(
-    [USER_QUERY_KEY, uuid],
+    userKeys.detail(uuid),
     `/v1/user/${uuid}`,
     enabled === undefined ? {} : { enabled },
   );

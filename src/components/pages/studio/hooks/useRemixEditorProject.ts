@@ -20,7 +20,7 @@ const remixProjectName = (name: string) =>
 
 export const useRemixEditorProject = (mode: StudioMode) => {
   const navigate = useNavigate();
-  const { mutateAsync, isLoading } = useCreateEditorProject();
+  const { mutateAsync, isPending: isLoading } = useCreateEditorProject();
 
   const remix = useCallback(
     async (name: string) => {

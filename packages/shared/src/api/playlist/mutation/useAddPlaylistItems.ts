@@ -1,12 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { axiosClient } from "../../../client/axios.client";
 import { JSON_HEADERS } from "../../../constants/auth.constants";
-import { PLAYLIST_QUERY_KEY } from "../query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "../query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "../query/usePlaylistKeyframes";
 import type { ApiResponse } from "../../../types/api.types";
 
 import type { AddPlaylistItemFormValues } from "../../../schemas/add-playlist-item.schema";
+import { playlistKeys } from "../playlist.keys";
 
 export const ADD_PLAYLIST_ITEMS_MUTATION_KEY = "addPlaylistItems";
 
@@ -35,13 +33,13 @@ export const useAddPlaylistItems = () => {
     },
     onSuccess: (_data, { playlistUUID }) => {
       void queryClient.invalidateQueries({
-        queryKey: [PLAYLIST_QUERY_KEY, playlistUUID],
+        queryKey: playlistKeys.detail(playlistUUID),
       });
       void queryClient.invalidateQueries({
-        queryKey: [PLAYLIST_ITEMS_QUERY_KEY, playlistUUID],
+        queryKey: playlistKeys.items(playlistUUID),
       });
       void queryClient.invalidateQueries({
-        queryKey: [PLAYLIST_KEYFRAMES_QUERY_KEY, playlistUUID],
+        queryKey: playlistKeys.keyframes(playlistUUID),
       });
     },
   });

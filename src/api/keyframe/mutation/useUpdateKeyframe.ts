@@ -25,7 +25,8 @@ export const useUpdateKeyframe = () => {
     ApiResponse<{ keyframe: Keyframe }>,
     Error,
     UpdateKeyframeRequestValues
-  >(updateKeyframe(), {
+  >({
+    mutationFn: updateKeyframe(),
     mutationKey: [UPDATE_KEYFRAME_MUTATION_KEY],
   });
 };

@@ -18,7 +18,7 @@ export const StyledUserCard = styled.li`
     color linear 0.4s,
     background-color linear 0.4s,
     border-color linear 0.4s;
-  :hover {
+  &:hover {
     background-color: ${(props) => props.theme.colorBackgroundSecondary};
   }
 `;

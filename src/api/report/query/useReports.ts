@@ -34,11 +34,9 @@ export const useReports = ({ page = 0 }: HookParams) => {
   const take = PAGINATION.TAKE;
   const skip = page * take;
   const { user } = useAuth();
-  return useQuery<ApiResponse<{ reports: Report[]; count: number }>, Error>(
-    [REPORTS_QUERY_KEY, page],
-    getReports({ take, skip }),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<ApiResponse<{ reports: Report[]; count: number }>, Error>({
+    queryKey: [REPORTS_QUERY_KEY, page],
+    queryFn: getReports({ take, skip }),
+    enabled: Boolean(user),
+  });
 };

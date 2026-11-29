@@ -12,17 +12,14 @@ import {
 } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItems";
 import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
 import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
-import {
-  PLAYLIST_ITEMS_QUERY_KEY,
-  fetchAllPlaylistItems,
-} from "@infinidream/shared/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { fetchAllPlaylistItems } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
 import {
   matrixDreamUuids,
   planPlaylistChanges,
   planPlaylistOrder,
   studioDreamUuids,
 } from "../utils/action-playlist-sync";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 const SYNC_DELAY_MS = 500;
 const RETRY_DELAY_MS = 5000;
@@ -139,11 +136,12 @@ export function useActionPlaylistSync(enabled: boolean) {
       }
     } finally {
       if (staleCache) {
-        void queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, playlistUUID]);
-        void queryClient.invalidateQueries([
-          PLAYLIST_ITEMS_QUERY_KEY,
-          playlistUUID,
-        ]);
+        void queryClient.invalidateQueries({
+          queryKey: playlistKeys.detail(playlistUUID),
+        });
+        void queryClient.invalidateQueries({
+          queryKey: playlistKeys.items(playlistUUID),
+        });
       }
     }
   }, [queryClient, addItems, addItem, deleteItem, orderPlaylist]);

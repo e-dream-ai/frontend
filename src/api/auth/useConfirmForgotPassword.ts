@@ -24,7 +24,8 @@ export const useConfirmForgotPassword = () => {
     ApiResponse<User>,
     Error,
     ConfirmForgotPasswordRequestValues
-  >(confirmForgotPassowrd, {
+  >({
+    mutationFn: confirmForgotPassowrd,
     mutationKey: [CONFIRM_FORGOT_PASSWORD_MUTATION_KEY],
   });
 };

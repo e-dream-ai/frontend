@@ -1,4 +1,7 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "@infinidream/shared/api/shared/pagination";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -51,12 +54,12 @@ export const useMyDreamsInfinite = ({
   const { user } = useAuth();
   const take = PAGINATION.TAKE;
 
-  return useInfiniteQuery<
+  return usePagedInfiniteQuery<
     ApiResponse<{ dreams: Dream[]; count: number }>,
     Error
-  >(
-    [MY_DREAMS_QUERY_KEY, "infinite", search, mediaType, userUUID],
-    ({ pageParam = 0 }) =>
+  >({
+    queryKey: [MY_DREAMS_QUERY_KEY, "infinite", search, mediaType, userUUID],
+    queryFn: ({ pageParam }) =>
       getMyDreams({
         take,
         skip: pageParam * take,
@@ -64,16 +67,12 @@ export const useMyDreamsInfinite = ({
         mediaType,
         userUUID,
       })(),
-    {
-      enabled: Boolean(user),
-      getNextPageParam: (lastPage, allPages) => {
-        const totalItems = lastPage.data?.count ?? 0;
-        const currentItemCount = allPages.reduce(
-          (total, page) => total + (page?.data?.dreams?.length ?? 0),
-          0,
-        );
-        return currentItemCount < totalItems ? allPages.length : undefined;
-      },
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: nextPageByCount<
+      ApiResponse<{ dreams: Dream[]; count: number }>
+    >(
+      (page) => page.data?.dreams?.length ?? 0,
+      (page) => page.data?.count ?? 0,
+    ),
+  });
 };

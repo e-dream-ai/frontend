@@ -25,9 +25,7 @@ export const useMagic = () => {
     ApiResponse<{ user: User }>,
     Error,
     Partial<MagicFormValues | MagicLoginFormValues>
-  >(magic, {
-    mutationKey: [MAGIC_MUTATION_KEY],
-  });
+  >({ mutationFn: magic, mutationKey: [MAGIC_MUTATION_KEY] });
 };
 
 export default useMagic;

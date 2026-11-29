@@ -25,7 +25,9 @@ export const usePlaylistReferences = (uuid?: string) => {
   return useQuery<
     ApiResponse<{ references: PlaylistItem[]; count: number }>,
     Error
-  >([PLAYLIST_REFERENCES_QUERY_KEY, uuid], getPlaylistReferences({ uuid }), {
+  >({
+    queryKey: [PLAYLIST_REFERENCES_QUERY_KEY, uuid],
+    queryFn: getPlaylistReferences({ uuid }),
     enabled: Boolean(user) && Boolean(uuid),
   });
 };

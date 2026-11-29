@@ -18,14 +18,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
 import { ItemCardSkeleton } from "../item-card/item-card";
 import { useTheme } from "styled-components";
-import useAuth from "@infinidream/shared/hooks/useAuth";
+import { useCurrentPlaylist } from "@infinidream/shared/api/playlist/query/useCurrentPlaylist";
 
 export const CurrentPlaylist = () => {
   const { t } = useTranslation();
   const { emit } = useSocket();
   const theme = useTheme();
   const { currentPlaylist, isLoadingCurrentPlaylist, refreshCurrentPlaylist } =
-    useAuth();
+    useCurrentPlaylist();
 
   const onRemoveCurrentPlaylist = () => {
     emit(NEW_REMOTE_CONTROL_EVENT, {

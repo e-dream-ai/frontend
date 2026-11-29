@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { usePagedInfiniteQuery } from "@infinidream/shared/api/shared/pagination";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -13,6 +13,7 @@ import { axiosClient } from "@infinidream/shared/client/axios.client";
 import {
   dedupeGroupedFeedPages,
   getGroupedFeedNextPageParam,
+  GroupedFeedData,
   GroupedFeedResponse,
   shouldAutoFetchGroupedFeed,
 } from "@/helpers/groupedFeed.helpers";
@@ -101,9 +102,13 @@ export const useGroupedFeed = ({
     ? type
     : undefined;
 
-  const queryResult = useInfiniteQuery<ApiResponse<GroupedFeedResponse>, Error>(
-    [GROUPED_FEED_QUERY_KEY, search, type, userUUID, mediaType],
-    ({ pageParam = 0 }) => {
+  const queryResult = usePagedInfiniteQuery<
+    ApiResponse<GroupedFeedResponse>,
+    Error,
+    GroupedFeedData
+  >({
+    queryKey: [GROUPED_FEED_QUERY_KEY, search, type, userUUID, mediaType],
+    queryFn: ({ pageParam }) => {
       return getGroupedFeed({
         take,
         skip: pageParam * take,
@@ -116,15 +121,13 @@ export const useGroupedFeed = ({
         orphans,
       })();
     },
-    {
-      enabled: Boolean(user),
-      staleTime: 5 * 60 * 1000, // 5 minutes
-      cacheTime: 10 * 60 * 1000, // 10 minutes
-      select: dedupeGroupedFeedPages,
-      getNextPageParam: (lastPage, allPages) =>
-        getGroupedFeedNextPageParam(lastPage, allPages, take),
-    },
-  );
+    enabled: Boolean(user),
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    select: dedupeGroupedFeedPages,
+    getNextPageParam: (lastPage, allPages) =>
+      getGroupedFeedNextPageParam(lastPage, allPages, take),
+  });
 
   const { data, hasNextPage, isFetching, isError, fetchNextPage } = queryResult;
   const needsMore = shouldAutoFetchGroupedFeed(

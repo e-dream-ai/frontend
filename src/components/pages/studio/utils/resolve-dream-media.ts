@@ -1,12 +1,10 @@
-import {
-  DREAM_QUERY_KEY,
-  getDreamResponse,
-} from "@infinidream/shared/api/dream/query/useDream";
+import { getDreamResponse } from "@infinidream/shared/api/dream/query/useDream";
 import queryClient from "@infinidream/shared/api/query-client";
 import {
   DreamStatusType,
   type Dream,
 } from "@infinidream/shared/types/dream.types";
+import { dreamKeys } from "@infinidream/shared/api/dream/dream.keys";
 
 const POLL_INTERVAL_MS = 2000;
 const MAX_WAIT_MS = 120_000;
@@ -60,7 +58,7 @@ export const resolveDreamMedia = async (
     if (dreamMediaUrl(dream)) {
       // The worker saves the image and any prompt change (Krea's expanded
       // prompt) in one update: refresh the cached dream so open panels show it.
-      queryClient.setQueryData([DREAM_QUERY_KEY, uuid], response);
+      queryClient.setQueryData(dreamKeys.detail(uuid), response);
       return dream;
     }
     if (dream?.status === DreamStatusType.FAILED) return undefined;

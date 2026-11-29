@@ -1,5 +1,5 @@
 import useApiQuery from "../../shared/useApiQuery";
-import { providerKeyKeys } from "../keys";
+import { providerKeyKeys } from "../provider-key.keys";
 import type {
   ProviderKeyStatus,
   ProviderName,

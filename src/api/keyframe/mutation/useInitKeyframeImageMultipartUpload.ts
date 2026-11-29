@@ -44,7 +44,8 @@ export const useInitKeyframeImageMultipartUpload = ({
     ApiResponse<InitKeyframeImageMultipartUploadResponse>,
     Error,
     InitKeyframeImageMultipartUploadFormValues
-  >(initKeyframeImageMultipartUpload({ cancelTokenSource }), {
+  >({
+    mutationFn: initKeyframeImageMultipartUpload({ cancelTokenSource }),
     mutationKey: [INIT_KEYFRAME_IMAGE_MULTIPART_UPLOAD_MUTATION_KEY],
   });
 };

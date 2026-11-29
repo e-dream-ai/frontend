@@ -16,8 +16,8 @@ const getFeatures = () => {
 };
 
 export const useFeatures = () => {
-  return useQuery<ApiResponse<{ features: Feature[] }>, Error>(
-    [FEATURES_QUERY_KEY],
-    getFeatures(),
-  );
+  return useQuery<ApiResponse<{ features: Feature[] }>, Error>({
+    queryKey: [FEATURES_QUERY_KEY],
+    queryFn: getFeatures(),
+  });
 };

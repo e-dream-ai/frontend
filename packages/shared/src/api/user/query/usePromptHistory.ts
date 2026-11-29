@@ -1,9 +1,11 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
 import { axiosClient } from "../../../client/axios.client";
 import { JSON_HEADERS } from "../../../constants/auth.constants";
 import useAuth from "../../../hooks/useAuth";
-import { nextPageByCount } from "../../shared/pagination";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "../../shared/pagination";
 import type { ApiResponse } from "../../../types/api.types";
 import type { Dream } from "../../../types/dream.types";
 import type { PromptHistoryFilters } from "../../../types/prompt-history.types";
@@ -36,16 +38,15 @@ const fetchPage = (
 
 export const usePromptHistory = (filters: PromptHistoryFilters) => {
   const { user } = useAuth();
-  return useInfiniteQuery<PromptHistoryResponse, AxiosError>(
-    [PROMPT_HISTORY_QUERY_KEY, filters],
-    ({ pageParam = 0, signal }) => fetchPage(filters, pageParam * TAKE, signal),
-    {
-      enabled: Boolean(user),
-      staleTime: 30_000,
-      getNextPageParam: nextPageByCount<PromptHistoryResponse>(
-        (page) => page.data?.dreams?.length ?? 0,
-        (page) => page.data?.count ?? 0,
-      ),
-    },
-  );
+  return usePagedInfiniteQuery<PromptHistoryResponse, AxiosError>({
+    queryKey: [PROMPT_HISTORY_QUERY_KEY, filters],
+    queryFn: ({ pageParam, signal }) =>
+      fetchPage(filters, pageParam * TAKE, signal),
+    enabled: Boolean(user),
+    staleTime: 30_000,
+    getNextPageParam: nextPageByCount<PromptHistoryResponse>(
+      (page) => page.data?.dreams?.length ?? 0,
+      (page) => page.data?.count ?? 0,
+    ),
+  });
 };

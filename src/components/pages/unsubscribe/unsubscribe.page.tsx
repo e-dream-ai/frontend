@@ -43,7 +43,7 @@ export const UnsubscribePage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState("");
 
   const { user, isLoading: isAuthLoading } = useAuth();
-  const { mutateAsync, isLoading } = useUnsubscribeMarketing();
+  const { mutateAsync, isPending: isLoading } = useUnsubscribeMarketing();
 
   useEffect(() => {
     if (isAuthLoading) return;

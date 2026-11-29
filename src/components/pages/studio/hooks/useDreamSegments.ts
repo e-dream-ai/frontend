@@ -1,26 +1,12 @@
-import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { DreamQueryOptions } from "@infinidream/shared/api/dream/query/useDream";
 import { useMemo } from "react";
-import {
-  useQueries,
-  type QueryFunctionContext,
-  type UseQueryOptions,
-} from "@tanstack/react-query";
-import {
-  DREAM_QUERY_KEY,
-  getDreamResponse,
-} from "@infinidream/shared/api/dream/query/useDream";
-import type { Dream } from "@infinidream/shared/types/dream.types";
+import { useQueries } from "@tanstack/react-query";
 import type { CrossfadeSegment } from "../components/crossfade-video";
 import { dreamsToSegments } from "../utils/dream-segments";
+import { dreamQuery } from "@infinidream/shared/api/dream/query/useDream";
+import { selectDream } from "@infinidream/shared/api/dream/query/useDream";
 
 const POLL_INTERVAL_MS = 3000;
-
-type DreamQueryOptions = UseQueryOptions<
-  ApiResponse<{ dream: Dream }>,
-  unknown,
-  Dream | undefined,
-  [string, string]
->;
 
 /**
  * Resolves dream UUIDs into playable preview segments, polling each dream
@@ -35,12 +21,10 @@ export function useDreamSegments(uuids: readonly string[]): CrossfadeSegment[] {
   const dreamQueries = useQueries({
     queries: uuids.map(
       (uuid): DreamQueryOptions => ({
-        queryKey: [DREAM_QUERY_KEY, uuid],
-        queryFn: ({ signal }: QueryFunctionContext) =>
-          getDreamResponse(uuid, signal),
-        select: (response) => response.data?.dream,
+        ...dreamQuery(uuid),
+        select: selectDream,
         staleTime: Infinity,
-        refetchInterval: (_data, query) =>
+        refetchInterval: (query) =>
           query.state.data?.data?.dream?.video ? false : POLL_INTERVAL_MS,
         refetchIntervalInBackground: false,
       }),

@@ -23,7 +23,8 @@ export const useUnsubscribeMarketing = () => {
     ApiResponse<UnsubscribeMarketingResponse>,
     Error,
     UnsubscribeMarketingRequest
-  >(unsubscribeMarketing, {
+  >({
+    mutationFn: unsubscribeMarketing,
     mutationKey: [UNSUBSCRIBE_MARKETING_MUTATION_KEY],
   });
 };

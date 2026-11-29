@@ -26,7 +26,7 @@ type ApiKeyCardProps = {
 const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ user }) => {
   const theme = useTheme();
   const { t } = useTranslation();
-  const { data, isLoading: isLoadingApiKey } = useApiKey({ uuid: user?.uuid });
+  const { data, isPending: isLoadingApiKey } = useApiKey({ uuid: user?.uuid });
   const generateApiKeyMutation = useGenerateApiKey({ uuid: user?.uuid });
   const revokeApiKeyMutation = useRevokeApiKey({ uuid: user?.uuid });
 
@@ -37,7 +37,7 @@ const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ user }) => {
         toast.success(
           `${t("components.apikey_card.apikey_successfully_generated")}`,
         );
-        await queryClient.refetchQueries([APIKEY_QUERY_KEY]);
+        await queryClient.refetchQueries({ queryKey: [APIKEY_QUERY_KEY] });
       } else {
         toast.error(`${t("components.apikey_card.error_generating_apikey")}`);
       }
@@ -49,7 +49,7 @@ const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ user }) => {
   const handleRevokeApiKey = async () => {
     try {
       const response = await revokeApiKeyMutation.mutateAsync();
-      await queryClient.refetchQueries([APIKEY_QUERY_KEY]);
+      await queryClient.refetchQueries({ queryKey: [APIKEY_QUERY_KEY] });
       if (response?.success) {
         toast.success(
           `${t("components.apikey_card.apikey_successfully_revoked")}`,

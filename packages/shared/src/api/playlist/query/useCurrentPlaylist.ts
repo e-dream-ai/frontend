@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { JSON_HEADERS } from "../../../constants/auth.constants";
 import type { ApiResponse } from "../../../types/api.types";
@@ -15,11 +16,21 @@ const getCurrentPlaylist = () =>
     })
     .then((res) => res.data);
 
-export const useCurrentPlaylist = () =>
-  useQuery<CurrentPlaylistResponse, Error>(
-    [CURRENT_PLAYLIST_QUERY_KEY],
-    getCurrentPlaylist,
-    { enabled: false },
+export const useCurrentPlaylist = () => {
+  const { data, refetch, isPending, isRefetching } = useQuery({
+    queryKey: [CURRENT_PLAYLIST_QUERY_KEY],
+    queryFn: getCurrentPlaylist,
+    enabled: false,
+  });
+
+  const refreshCurrentPlaylist = useCallback(
+    async () => (await refetch()).data?.data?.playlist,
+    [refetch],
   );
 
-export default useCurrentPlaylist;
+  return {
+    currentPlaylist: data?.data?.playlist,
+    isLoadingCurrentPlaylist: isPending || isRefetching,
+    refreshCurrentPlaylist,
+  };
+};

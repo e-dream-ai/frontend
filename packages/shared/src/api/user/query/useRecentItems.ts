@@ -9,7 +9,7 @@ import type {
   RecentItemType,
 } from "../../../types/recent-item.types";
 
-export const RECENT_ITEMS_QUERY_KEY = "getRecentItems";
+import { recentItemKeys } from "../user.keys";
 
 const RECENT_ITEMS_TAKE = 200;
 
@@ -29,13 +29,11 @@ const selectItems = (response: RecentItemsResponse) =>
 
 export const useRecentItems = (type: RecentItemType) => {
   const { user } = useAuth();
-  return useQuery<RecentItemsResponse, AxiosError, RecentItem[]>(
-    [RECENT_ITEMS_QUERY_KEY, type],
-    ({ signal }) => fetchRecentItems(type, signal),
-    {
-      enabled: Boolean(user),
-      select: selectItems,
-      staleTime: 60_000,
-    },
-  );
+  return useQuery<RecentItemsResponse, AxiosError, RecentItem[]>({
+    queryKey: recentItemKeys.byType(type),
+    queryFn: ({ signal }) => fetchRecentItems(type, signal),
+    enabled: Boolean(user),
+    select: selectItems,
+    staleTime: 60_000,
+  });
 };

@@ -6,7 +6,7 @@ import { ButtonAfter, ButtonBefore, StyledButton } from "./button.styled";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 
-type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonProps = React.ComponentProps<"button"> & {
   children?: React.ReactNode;
   isLoading?: boolean;
   size?: Sizes;
@@ -18,44 +18,34 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 } & SpaceProps &
   TypographyProps;
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  (
-    {
-      children,
-      before,
-      after,
-      isLoading,
-      disabled,
-      size = "md",
-      buttonType = "primary",
-      transparent,
-      ...props
-    },
-    ref,
-  ) => (
-    <StyledButton
-      ref={ref}
-      size={size}
-      disabled={isLoading || disabled}
-      buttonType={buttonType}
-      transparent={transparent}
-      {...props}
-    >
-      {before && (
-        <ButtonBefore className="button-before">{before}</ButtonBefore>
-      )}
-      {children}
-      {after && !isLoading && (
-        <ButtonAfter className="button-after">{after}</ButtonAfter>
-      )}
-      {isLoading && (
-        <ButtonAfter>
-          <FontAwesomeIcon icon={faSpinner} spin />
-        </ButtonAfter>
-      )}
-      <div className="overlay" />
-    </StyledButton>
-  ),
+export const Button = ({
+  children,
+  before,
+  after,
+  isLoading,
+  disabled,
+  size = "md",
+  buttonType = "primary",
+  transparent,
+  ...props
+}: ButtonProps) => (
+  <StyledButton
+    size={size}
+    disabled={isLoading || disabled}
+    buttonType={buttonType}
+    transparent={transparent}
+    {...props}
+  >
+    {before && <ButtonBefore className="button-before">{before}</ButtonBefore>}
+    {children}
+    {after && !isLoading && (
+      <ButtonAfter className="button-after">{after}</ButtonAfter>
+    )}
+    {isLoading && (
+      <ButtonAfter>
+        <FontAwesomeIcon icon={faSpinner} spin />
+      </ButtonAfter>
+    )}
+    <div className="overlay" />
+  </StyledButton>
 );
-
-Button.displayName = "Button";

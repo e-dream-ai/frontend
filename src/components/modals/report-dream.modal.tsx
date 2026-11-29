@@ -33,8 +33,8 @@ export const ReportDreamModal: React.FC<
   ConfirmModalTypes & { dream: Dream }
 > = ({ isOpen = false, onCancel, dream }) => {
   const { t } = useTranslation();
-  const { mutate, isLoading } = useCreateReport();
-  const { data, isLoading: loadingTypes } = useReportTypes();
+  const { mutate, isPending: isLoading } = useCreateReport();
+  const { data, isPending: loadingTypes } = useReportTypes();
 
   const typesOptions = useMemo(
     () =>

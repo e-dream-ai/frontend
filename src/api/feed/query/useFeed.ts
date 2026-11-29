@@ -1,4 +1,7 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "@infinidream/shared/api/shared/pagination";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -72,12 +75,12 @@ export const useFeed = ({ search, userUUID, type, mediaType }: HookParams) => {
     feedItemType = type;
   }
 
-  return useInfiniteQuery<
+  return usePagedInfiniteQuery<
     ApiResponse<{ feed: FeedItem[]; count: number }>,
     Error
-  >(
-    [FEED_QUERY_KEY, search, type, userUUID, mediaType],
-    ({ pageParam = 0 }) =>
+  >({
+    queryKey: [FEED_QUERY_KEY, search, type, userUUID, mediaType],
+    queryFn: ({ pageParam }) =>
       getFeed({
         take,
         skip: pageParam * take,
@@ -88,18 +91,12 @@ export const useFeed = ({ search, userUUID, type, mediaType }: HookParams) => {
         onlyHidden,
         mediaType,
       })(),
-    {
-      enabled: Boolean(user),
-      getNextPageParam: (lastPage, allPages) => {
-        const totalItems = lastPage.data?.count ?? 0;
-        const currentItemCount = allPages.reduce(
-          (total, page) => total + (page?.data?.feed?.length ?? 0),
-          0,
-        );
-
-        // Check if there are more items to load
-        return currentItemCount < totalItems ? allPages.length : undefined;
-      },
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: nextPageByCount<
+      ApiResponse<{ feed: FeedItem[]; count: number }>
+    >(
+      (page) => page.data?.feed?.length ?? 0,
+      (page) => page.data?.count ?? 0,
+    ),
+  });
 };

@@ -16,16 +16,16 @@ import {
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import queryClient from "@infinidream/shared/api/query-client";
-import { DREAM_QUERY_KEY } from "@infinidream/shared/api/dream/query/useDream";
 import { ClickEvent, EventHandler } from "@szhsin/react-menu";
 import { Tooltip } from "react-tooltip";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
 import { User } from "@infinidream/shared/types/auth.types";
 import { Button } from "@infinidream/shared/components/button/button";
 import { PLAYLIST_REFERENCES_QUERY_KEY } from "@/api/playlist/query/usePlaylistReferences";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
+import { dreamKeys } from "@infinidream/shared/api/dream/dream.keys";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 const StyledInput = styled.input`
   background: ${(props) => props.theme.inputBackgroundColor};
@@ -57,7 +57,7 @@ export const PlaylistCheckboxMenu = ({
   const isUserAdmin = useMemo(() => isAdmin(user as User), [user]);
 
   const [playlistSearch, setPlaylistSearch] = useState<string>("");
-  const { data: playlistsData, isLoading: isPlaylistsLoading } = usePlaylists({
+  const { data: playlistsData, isPending: isPlaylistsLoading } = usePlaylists({
     search: playlistSearch,
     scope: isUserAdmin ? "all-on-search" : "user-only",
   });
@@ -187,7 +187,7 @@ const PlaylistMenuItem = ({
   const deletePlaylistItemMutation = useDeletePlaylistItem();
 
   const isLoading =
-    addPlaylistItemMutation.isLoading || deletePlaylistItemMutation.isLoading;
+    addPlaylistItemMutation.isPending || deletePlaylistItemMutation.isPending;
 
   const handleAddPlaylistItem = async () => {
     try {
@@ -203,19 +203,22 @@ const PlaylistMenuItem = ({
          * Refetch queries
          */
         if (type === "dream") {
-          queryClient.refetchQueries([DREAM_QUERY_KEY, targetItem?.uuid]);
+          queryClient.refetchQueries({
+            queryKey: dreamKeys.detail(targetItem?.uuid),
+          });
         } else {
           // Refetch playlist references
-          queryClient.refetchQueries([
-            PLAYLIST_REFERENCES_QUERY_KEY,
-            targetItem?.uuid,
-          ]);
+          queryClient.refetchQueries({
+            queryKey: [PLAYLIST_REFERENCES_QUERY_KEY, targetItem?.uuid],
+          });
         }
 
         /**
          * Reset queries
          */
-        queryClient.resetQueries([PLAYLIST_QUERY_KEY, menuItemPlaylist?.uuid]);
+        queryClient.resetQueries({
+          queryKey: playlistKeys.detail(menuItemPlaylist?.uuid),
+        });
 
         toast.success(
           t(
@@ -246,19 +249,22 @@ const PlaylistMenuItem = ({
          * Refetch queries
          */
         if (type === "dream") {
-          queryClient.refetchQueries([DREAM_QUERY_KEY, targetItem?.uuid]);
+          queryClient.refetchQueries({
+            queryKey: dreamKeys.detail(targetItem?.uuid),
+          });
         } else {
           // Refetch playlist references
-          queryClient.refetchQueries([
-            PLAYLIST_REFERENCES_QUERY_KEY,
-            targetItem?.uuid,
-          ]);
+          queryClient.refetchQueries({
+            queryKey: [PLAYLIST_REFERENCES_QUERY_KEY, targetItem?.uuid],
+          });
         }
 
         /**
          * Reset queries
          */
-        queryClient.resetQueries([PLAYLIST_QUERY_KEY, menuItemPlaylist?.uuid]);
+        queryClient.resetQueries({
+          queryKey: playlistKeys.detail(menuItemPlaylist?.uuid),
+        });
 
         toast.success(
           t(

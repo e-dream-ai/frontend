@@ -7,7 +7,6 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@infinidream/shared/api/dream/query/useDream", () => ({
-  DREAM_QUERY_KEY: "getDream",
   getDreamResponse: mocks.getDreamResponse,
 }));
 

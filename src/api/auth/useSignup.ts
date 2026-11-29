@@ -17,7 +17,8 @@ const signup = async (values: SignupRequestValues) => {
 };
 
 export const useSignup = () => {
-  return useMutation<ApiResponse<object>, Error, SignupRequestValues>(signup, {
+  return useMutation<ApiResponse<object>, Error, SignupRequestValues>({
+    mutationFn: signup,
     mutationKey: [SIGNUP_MUTATION_KEY],
   });
 };

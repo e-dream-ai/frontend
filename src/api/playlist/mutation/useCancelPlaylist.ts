@@ -26,7 +26,8 @@ export const useCancelPlaylist = () => {
     ApiResponse<{ result: { cancelled: number } }>,
     Error,
     string
-  >(cancelPlaylist(), {
+  >({
+    mutationFn: cancelPlaylist(),
     mutationKey: [CANCEL_PLAYLIST_MUTATION_KEY],
   });
 };

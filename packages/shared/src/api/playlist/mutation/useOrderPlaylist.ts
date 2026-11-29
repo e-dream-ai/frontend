@@ -3,22 +3,17 @@ import queryClient from "../../query-client";
 import { JSON_HEADERS } from "../../../constants/auth.constants";
 import type { OrderPlaylistFormValues } from "../../../schemas/order-playlist.schema";
 import type { ApiResponse } from "../../../types/api.types";
-import { PLAYLIST_QUERY_KEY } from "../query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "../query/usePlaylistItems";
-import type { PlaylistItem } from "../../../types/playlist.types";
 import type { ItemOrder } from "../../../types/dnd.types";
 import { axiosClient } from "../../../client/axios.client";
+import { playlistKeys } from "../playlist.keys";
+import type { InfiniteData } from "@tanstack/react-query";
+import type { PlaylistItemsPage } from "../query/usePlaylistItems";
 
 export const ORDER_PLAYLIST_MUTATION_KEY = "orderPlaylist";
 
 export type OrderPlaylistMode = "optimistic" | "server-driven";
 
-type PlaylistItemsQueryData = {
-  pages: Array<{
-    data?: { items: PlaylistItem[]; totalCount: number };
-  }>;
-  pageParams: unknown[];
-};
+type PlaylistItemsQueryData = InfiniteData<PlaylistItemsPage>;
 
 type OrderPlaylistMutationContext = {
   itemsSnapshot?: PlaylistItemsQueryData;
@@ -81,13 +76,14 @@ export const useOrderPlaylist = (
     Error,
     OrderPlaylistFormValues & { mode?: OrderPlaylistMode },
     OrderPlaylistMutationContext
-  >(orderPlaylist(), {
+  >({
+    mutationFn: orderPlaylist(),
     mutationKey: [ORDER_PLAYLIST_MUTATION_KEY, uuid],
     onMutate: async (variables) => {
       const actualMode = variables.mode ?? mode;
       if (actualMode !== "optimistic") return {};
 
-      const queryKey = [PLAYLIST_ITEMS_QUERY_KEY, variables.uuid];
+      const queryKey = playlistKeys.items(variables.uuid);
       await queryClient.cancelQueries({ queryKey });
       const itemsSnapshot =
         queryClient.getQueryData<PlaylistItemsQueryData>(queryKey);
@@ -101,7 +97,7 @@ export const useOrderPlaylist = (
     onError: (_, variables, context) => {
       if (context?.itemsSnapshot) {
         queryClient.setQueryData(
-          [PLAYLIST_ITEMS_QUERY_KEY, variables.uuid],
+          playlistKeys.items(variables.uuid),
           context.itemsSnapshot,
         );
       }
@@ -109,10 +105,10 @@ export const useOrderPlaylist = (
     onSettled: (_data, _error, variables) =>
       Promise.all([
         queryClient.invalidateQueries({
-          queryKey: [PLAYLIST_ITEMS_QUERY_KEY, variables.uuid],
+          queryKey: playlistKeys.items(variables.uuid),
         }),
         queryClient.invalidateQueries({
-          queryKey: [PLAYLIST_QUERY_KEY, variables.uuid],
+          queryKey: playlistKeys.detail(variables.uuid),
         }),
       ]),
   });

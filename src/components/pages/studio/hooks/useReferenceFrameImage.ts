@@ -10,7 +10,7 @@ export function useReferenceFrameImage(frame: FlowReferenceFrame | undefined) {
     replaces: string;
     url: string;
   } | null>(null);
-  const resolvedRef = useRef<string>();
+  const resolvedRef = useRef<string | undefined>(undefined);
 
   const { id, imageUrl, dreamUuid, isLoopFrame } = frame ?? {};
   const src =

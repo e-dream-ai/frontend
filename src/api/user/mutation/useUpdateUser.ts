@@ -29,10 +29,8 @@ type HookProps = {
 };
 
 export const useUpdateUser = ({ uuid }: HookProps) => {
-  return useMutation<ApiResponse<{ user: User }>, Error, ProfileFormRequest>(
-    updateUser({ uuid }),
-    {
-      mutationKey: [UPDATE_USER_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ user: User }>, Error, ProfileFormRequest>({
+    mutationFn: updateUser({ uuid }),
+    mutationKey: [UPDATE_USER_MUTATION_KEY],
+  });
 };

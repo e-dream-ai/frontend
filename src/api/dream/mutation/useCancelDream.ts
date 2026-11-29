@@ -35,7 +35,8 @@ const cancelDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useCancelDream = (uuid?: string) => {
-  return useMutation<CancelDreamResponse, Error>(cancelDream({ uuid }), {
+  return useMutation<CancelDreamResponse, Error>({
+    mutationFn: cancelDream({ uuid }),
     mutationKey: [CANCEL_DREAM_MUTATION_KEY],
   });
 };

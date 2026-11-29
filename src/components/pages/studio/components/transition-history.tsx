@@ -1,17 +1,8 @@
+import type { DreamQueryOptions } from "@infinidream/shared/api/dream/query/useDream";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  useQueries,
-  type QueryFunctionContext,
-  type UseQueryOptions,
-} from "@tanstack/react-query";
+import { useQueries } from "@tanstack/react-query";
 import { useShallow } from "zustand/react/shallow";
 import { LOOP_FRAME_ID, useFlowStore } from "@/stores/flow.store";
-import {
-  DREAM_QUERY_KEY,
-  getDreamResponse,
-} from "@infinidream/shared/api/dream/query/useDream";
-import type { Dream } from "@infinidream/shared/types/dream.types";
-import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import {
   middleFilmstripUrl,
   formatRunTime,
@@ -29,20 +20,15 @@ import {
 import { HISTORY_THUMB, sizedImageUrl } from "../utils/sized-image";
 import { FlowTakeDialog } from "./flow-take-dialog";
 import { isPendingStatus } from "../hooks/mapSocketStatus";
+import { dreamQuery } from "@infinidream/shared/api/dream/query/useDream";
+import { selectDream } from "@infinidream/shared/api/dream/query/useDream";
 
 /**
- * `[DREAM_QUERY_KEY, uuid]` is one cache entry shared with `useDreamSegments`,
+ * `dreamKeys.detail(uuid)` is one cache entry shared with `useDreamSegments`,
  * `useDreamProgress` and `useDream`. They all store the whole ApiResponse, so
  * this query must too — storing an unwrapped Dream here makes the two readers
  * overwrite each other, blanking thumbnails and dropping preview segments.
  */
-type DreamQueryOptions = UseQueryOptions<
-  ApiResponse<{ dream: Dream }>,
-  unknown,
-  Dream | undefined,
-  [string, string]
->;
-
 export function TransitionHistory() {
   const { transitions, selectedIndices, referenceFrames } = useFlowStore(
     useShallow((s) => ({
@@ -70,15 +56,13 @@ export function TransitionHistory() {
   const dreamQueries = useQueries({
     queries: entries.map(
       (entry): DreamQueryOptions => ({
-        queryKey: [DREAM_QUERY_KEY, entry.dreamUuid],
-        queryFn: ({ signal }: QueryFunctionContext) =>
-          getDreamResponse(entry.dreamUuid, signal),
-        select: (response) => response.data?.dream,
+        ...dreamQuery(entry.dreamUuid),
+        select: selectDream,
         staleTime: Infinity,
         // A just-finished dream has no filmstrip until the video service has
         // run. Read the unselected response: the cache holds what the query
         // function returned, not what `select` derived.
-        refetchInterval: (_data, query) =>
+        refetchInterval: (query) =>
           query.state.data?.data?.dream?.filmstrip?.length ? false : 5000,
         refetchIntervalInBackground: false,
       }),

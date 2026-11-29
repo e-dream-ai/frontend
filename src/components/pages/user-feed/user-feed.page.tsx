@@ -60,7 +60,7 @@ export const UserFeedPage: React.FC = () => {
   const {
     data,
     isError,
-    isLoading: isUserLoading,
+    isPending: isUserLoading,
   } = useUser({ uuid: userUUID });
   const user = data?.data?.user;
 

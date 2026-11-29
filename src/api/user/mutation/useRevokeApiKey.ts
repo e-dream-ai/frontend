@@ -28,10 +28,8 @@ type HookProps = {
 };
 
 export const useRevokeApiKey = ({ uuid }: HookProps) => {
-  return useMutation<ApiResponse<{ apikey: ApiKey }>, Error>(
-    revokeApiKey({ uuid }),
-    {
-      mutationKey: [REVOKE_APIKEY_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ apikey: ApiKey }>, Error>({
+    mutationFn: revokeApiKey({ uuid }),
+    mutationKey: [REVOKE_APIKEY_MUTATION_KEY],
+  });
 };

@@ -75,7 +75,7 @@ export const StylePresetsModal: React.FC<Props> = ({ onClose }) => {
   const model = useStudioStore((s) => s.imageGenParams.model);
   const {
     data: presets = NO_PRESETS,
-    isInitialLoading: isLoading,
+    isLoading,
     isError,
   } = useStylePresets(model);
   const { data: recentItems = NO_RECENT_ITEMS } = useRecentItems("style");

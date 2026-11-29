@@ -20,7 +20,8 @@ export const runPlaylistRequest = (uuid: string) =>
     .then((res) => res.data);
 
 export const useRunPlaylist = () => {
-  return useMutation<RunPlaylistResponse, Error, string>(runPlaylistRequest, {
+  return useMutation<RunPlaylistResponse, Error, string>({
+    mutationFn: runPlaylistRequest,
     mutationKey: [RUN_PLAYLIST_MUTATION_KEY],
   });
 };

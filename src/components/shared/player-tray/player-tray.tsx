@@ -34,6 +34,7 @@ import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import { DEVICES_ON_PX } from "@/constants/devices.constants";
+import { useCurrentDream } from "@infinidream/shared/api/dream/query/useCurrentDream";
 
 const formatTimecode = (s: number): string => {
   if (!Number.isFinite(s) || s < 0) return "--:--.--";
@@ -47,16 +48,16 @@ const formatTimecode = (s: number): string => {
 
 export const PlayerTray: React.FC = () => {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const {
-    user,
-    currentDream: authCurrentDream,
-    isLoadingCurrentDream: authLoading,
+    currentDream: queriedDream,
+    isLoadingCurrentDream: isQueriedDreamLoading,
     refreshCurrentDream,
-  } = useAuth();
+  } = useCurrentDream();
   const storeDream = usePlaybackStore((s) => s.currentDream);
   const storeIsLoading = usePlaybackStore((s) => s.isLoadingCurrentDream);
-  const currentDream = storeDream ?? authCurrentDream;
-  const isLoadingCurrentDream = storeIsLoading || authLoading;
+  const currentDream = storeDream ?? queriedDream;
+  const isLoadingCurrentDream = storeIsLoading || isQueriedDreamLoading;
   const { emit, connectedDevicesCount, hasWebPlayer } = useSocket();
   const {
     isWebClientActive,
@@ -80,12 +81,12 @@ export const PlayerTray: React.FC = () => {
   const isDesktop = (width ?? 0) >= DEVICES_ON_PX.TABLET;
   const [isHidden, setIsHidden] = useState<boolean>(false);
 
-  // Trigger refresh if user exists but authCurrentDream is undefined and not loading
+  // Trigger refresh if user exists but queriedDream is undefined and not loading
   useEffect(() => {
-    if (user && !authCurrentDream && !authLoading && refreshCurrentDream) {
+    if (user && !queriedDream && !isQueriedDreamLoading) {
       void refreshCurrentDream();
     }
-  }, [user, authCurrentDream, authLoading, refreshCurrentDream]);
+  }, [user, queriedDream, isQueriedDreamLoading, refreshCurrentDream]);
 
   const navigateToRemoteControl = (): void => {
     navigate(ROUTES.REMOTE_CONTROL);
@@ -682,7 +683,7 @@ const TrackTitle = styled(Text)`
   display: block;
   max-width: 100%;
 
-  :hover {
+  &:hover {
     opacity: 1;
   }
 `;
@@ -692,7 +693,7 @@ const TrackMeta = styled(Text)`
   color: ${(p) => p.theme.textPrimaryColor};
   cursor: pointer;
 
-  :hover {
+  &:hover {
     opacity: 0.8;
   }
 `;
@@ -715,7 +716,7 @@ const IconButton = styled.button`
   transition: color 0.2s ease-in-out;
   color: rgb(252, 217, 183);
 
-  :hover {
+  &:hover {
     color: rgb(0, 208, 219);
   }
 `;
@@ -748,7 +749,7 @@ const TrayReopenButton = styled.button`
   gap: 6px;
   cursor: pointer;
 
-  :hover {
+  &:hover {
     opacity: 0.9;
   }
 `;

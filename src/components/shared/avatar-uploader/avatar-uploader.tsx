@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { fileTypeFromBlob } from "file-type";
 import { HandleChangeFile } from "@/types/media.types";
 import { Avatar } from "@infinidream/shared/components/avatar/avatar";

@@ -24,7 +24,8 @@ export const useDeletePlaylistKeyframe = () => {
     ApiResponse<unknown>,
     Error,
     DeletePlaylistKeyframeFormValues
-  >(deletePlaylistKeyframe(), {
+  >({
+    mutationFn: deletePlaylistKeyframe(),
     mutationKey: [DELETE_PLAYLIST_KEYFRAME_MUTATION_KEY],
   });
 };

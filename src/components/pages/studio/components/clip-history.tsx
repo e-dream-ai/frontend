@@ -1,16 +1,7 @@
+import type { DreamQueryOptions } from "@infinidream/shared/api/dream/query/useDream";
 import { useMemo, useState } from "react";
-import {
-  useQueries,
-  type QueryFunctionContext,
-  type UseQueryOptions,
-} from "@tanstack/react-query";
+import { useQueries } from "@tanstack/react-query";
 import { useStudioStore } from "@/stores/studio.store";
-import {
-  DREAM_QUERY_KEY,
-  getDreamResponse,
-} from "@infinidream/shared/api/dream/query/useDream";
-import type { Dream } from "@infinidream/shared/types/dream.types";
-import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import {
   formatRunTime,
   lastFilmstripUrl,
@@ -34,17 +25,8 @@ import {
 } from "./transition-history.styled";
 import { ClipHistoryGrid, ClipHistoryThumb } from "./generate-tab.styled";
 import { HISTORY_THUMB, sizedImageUrl } from "../utils/sized-image";
-
-/**
- * Must store the whole ApiResponse: `[DREAM_QUERY_KEY, uuid]` is one cache
- * entry shared with `useDreamSegments` and `useDream` (see TransitionHistory).
- */
-type DreamQueryOptions = UseQueryOptions<
-  ApiResponse<{ dream: Dream }>,
-  unknown,
-  Dream | undefined,
-  [string, string]
->;
+import { dreamQuery } from "@infinidream/shared/api/dream/query/useDream";
+import { selectDream } from "@infinidream/shared/api/dream/query/useDream";
 
 /**
  * Clips taken out of the matrix — discarded, or replaced by a re-render —
@@ -133,14 +115,12 @@ export function ClipHistory({
   const dreamQueries = useQueries({
     queries: historyJobs.map(
       (job): DreamQueryOptions => ({
-        queryKey: [DREAM_QUERY_KEY, job.dreamUuid],
-        queryFn: ({ signal }: QueryFunctionContext) =>
-          getDreamResponse(job.dreamUuid, signal),
-        select: (response) => response.data?.dream,
+        ...dreamQuery(job.dreamUuid),
+        select: selectDream,
         staleTime: Infinity,
         // Read the unselected response: the cache holds what the query
         // function returned, not what `select` derived.
-        refetchInterval: (_data, query) =>
+        refetchInterval: (query) =>
           query.state.data?.data?.dream?.filmstrip?.length ? false : 5000,
         refetchIntervalInBackground: false,
       }),

@@ -36,7 +36,8 @@ export const useUpdateThumbnailPlaylist = (uuid?: string) => {
     ApiResponse<{ playlist: Playlist }>,
     Error,
     FileFormValues
-  >(updateThumbnailPlaylist({ uuid }), {
+  >({
+    mutationFn: updateThumbnailPlaylist({ uuid }),
     mutationKey: [UPDATE_THUMBNAIL_PLAYLIST_MUTATION_KEY],
   });
 };

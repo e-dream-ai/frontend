@@ -48,14 +48,12 @@ export const useEnhanceRunPreview = (
     EnhanceRunPreviewResponse,
     AxiosError,
     EnhanceRunSummary | undefined
-  >(
-    [ENHANCE_RUN_PREVIEW_QUERY_KEY, uuid, overrides, refreshKey],
-    getEnhanceRunPreview(uuid, overrides),
-    {
-      select: selectResult,
-      enabled: enabled && Boolean(user) && Boolean(uuid),
-      retry: false,
-      refetchOnWindowFocus: true,
-    },
-  );
+  >({
+    queryKey: [ENHANCE_RUN_PREVIEW_QUERY_KEY, uuid, overrides, refreshKey],
+    queryFn: getEnhanceRunPreview(uuid, overrides),
+    select: selectResult,
+    enabled: enabled && Boolean(user) && Boolean(uuid),
+    retry: false,
+    refetchOnWindowFocus: true,
+  });
 };

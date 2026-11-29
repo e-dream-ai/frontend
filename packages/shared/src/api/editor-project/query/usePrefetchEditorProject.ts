@@ -6,7 +6,7 @@ const HOVER_INTENT_MS = 100;
 
 export const usePrefetchEditorProject = () => {
   const queryClient = useQueryClient();
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const cancel = useCallback(() => {
     if (timerRef.current) {

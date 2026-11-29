@@ -72,7 +72,7 @@ export const MagicPage: React.FC = () => {
     },
   });
 
-  const { mutate, isLoading } = useMagic();
+  const { mutate, isPending: isLoading } = useMagic();
 
   const presentError = (errorCode?: string, retryAfterSeconds?: number) => {
     const info = classifyAuthError(errorCode, retryAfterSeconds);

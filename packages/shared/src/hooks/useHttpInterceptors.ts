@@ -18,7 +18,12 @@ const addClientHeaders = (config: InternalAxiosRequestConfig) => {
 };
 
 const handleUnauthorized = async (error: AxiosError) => {
-  if (error?.response?.status === 401 && handlers && !isHandlingUnauthorized) {
+  if (
+    error?.response?.status === 401 &&
+    !error.config?.skipUnauthorizedHandler &&
+    handlers &&
+    !isHandlingUnauthorized
+  ) {
     isHandlingUnauthorized = true;
     try {
       await handlers.logout();
@@ -30,13 +35,11 @@ const handleUnauthorized = async (error: AxiosError) => {
   return Promise.reject(error);
 };
 
-const installAfterInitialSessionCheck = () => {
+const installInterceptors = () => {
   if (isInstalled) return;
   isInstalled = true;
   axiosClient.interceptors.request.use(addClientHeaders);
-  queueMicrotask(() => {
-    axiosClient.interceptors.response.use(undefined, handleUnauthorized);
-  });
+  axiosClient.interceptors.response.use(undefined, handleUnauthorized);
 };
 
 export const useHttpInterceptors = ({
@@ -47,5 +50,5 @@ export const useHttpInterceptors = ({
     handlers = { logout, onUnauthorized };
   }, [logout, onUnauthorized]);
 
-  useEffect(installAfterInitialSessionCheck, []);
+  useEffect(installInterceptors, []);
 };

@@ -50,7 +50,7 @@ export const SelectPlaylistModal: React.FC<Props> = ({
   const [highlighted, setHighlighted] = useState(selectedPlaylist);
   const {
     data,
-    isLoading,
+    isPending: isLoading,
     isError,
     isFetching,
     refetch,

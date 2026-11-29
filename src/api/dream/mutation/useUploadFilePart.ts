@@ -63,10 +63,12 @@ export const useUploadFilePart = ({
   cancelTokenSource?: CancelTokenSource;
 }) => {
   const { t } = useTranslation();
-  return useMutation<string, Error, MultipartUploadRequest>(
-    uploadFilePart({ t, onChangeUploadPartProgress, cancelTokenSource }),
-    {
-      mutationKey: [UPLOAD_FILE_PART_MUTATION_KEY],
-    },
-  );
+  return useMutation<string, Error, MultipartUploadRequest>({
+    mutationFn: uploadFilePart({
+      t,
+      onChangeUploadPartProgress,
+      cancelTokenSource,
+    }),
+    mutationKey: [UPLOAD_FILE_PART_MUTATION_KEY],
+  });
 };

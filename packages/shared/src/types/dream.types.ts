@@ -69,19 +69,6 @@ export type Frame = {
   url: string;
 };
 
-export type PresignedPost = {
-  url: string;
-  uuid: string;
-  fields: {
-    [key: string]: string;
-  };
-};
-
-export type PresignedPostRequest = {
-  params?: PresignedPost;
-  file?: File;
-};
-
 export type MultipartUpload = {
   urls?: Array<string>;
   dream: Dream;

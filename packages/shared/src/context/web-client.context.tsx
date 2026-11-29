@@ -6,7 +6,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-import useAuth from "../hooks/useAuth";
 import type { Dream } from "../types/dream.types";
 import type { Playlist } from "../types/playlist.types";
 import { useVideoJs } from "../hooks/useVideoJS";
@@ -47,6 +46,8 @@ import { joinPaths } from "../utils/router.util";
 import { setCurrentUserDreamOptimistically } from "../api/dream/utils/dream-utils";
 import { useUserDislikes } from "../api/user/query/useUserDislikes";
 import { useDefaultPlaylist } from "../api/playlist/query/useDefaultPlaylist";
+import { useCurrentDream } from "../api/dream/query/useCurrentDream";
+import { useCurrentPlaylist } from "../api/playlist/query/useCurrentPlaylist";
 
 type WebClientContextType = {
   isWebClientActive: boolean;
@@ -82,12 +83,8 @@ export const WebClientProvider: React.FC<{
   const location = useLocation();
   // socket
   const { emit, socket } = useSocket();
-  const {
-    currentDream,
-    currentPlaylist,
-    refreshCurrentDream,
-    refreshCurrentPlaylist,
-  } = useAuth();
+  const { currentDream, refreshCurrentDream } = useCurrentDream();
+  const { currentPlaylist, refreshCurrentPlaylist } = useCurrentPlaylist();
 
   // videojs
   const {
@@ -115,10 +112,12 @@ export const WebClientProvider: React.FC<{
   );
 
   // Dream and playlist values
-  const playingDreamRef = useRef<Dream>();
-  const playingPlaylistRef = useRef<Playlist>();
+  const playingDreamRef = useRef<Dream | undefined>(undefined);
+  const playingPlaylistRef = useRef<Playlist | undefined>(undefined);
   // Playlist navigation state
-  const playlistNavigationRef = useRef<PlaylistNavigation>();
+  const playlistNavigationRef = useRef<PlaylistNavigation | undefined>(
+    undefined,
+  );
   const playlistHistoryPositionRef = useRef<number>(0);
   // Played dreams to control dreams concatenation -> https://github.com/e-dream-ai/client/issues/89
   const historyRef = useRef<Array<HistoryItem>>([]);

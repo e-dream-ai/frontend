@@ -33,7 +33,7 @@ const UserDreams: React.FC<UserDreamsProps> = ({
 
   const {
     data: feedData,
-    isLoading: isFeedLoading,
+    isPending: isFeedLoading,
     isRefetching: isFeedRefetching,
     fetchNextPage: fetchNextFeedPage,
     hasNextPage: hasNextFeedPage,

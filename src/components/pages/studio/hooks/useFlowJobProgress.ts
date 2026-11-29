@@ -1,18 +1,10 @@
-import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { useDreamRooms } from "@infinidream/shared/hooks/useDreamRooms";
 import { useEffect, useCallback, useMemo, useRef } from "react";
-import { useQueries, type QueryFunctionContext } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import queryClient from "@infinidream/shared/api/query-client";
-import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
 import { useFlowStore } from "@/stores/flow.store";
 import { useSocket } from "@infinidream/shared/hooks/useSocket";
-import {
-  DREAM_QUERY_KEY,
-  fetchDream,
-  getDreamResponse,
-} from "@infinidream/shared/api/dream/query/useDream";
-import type { Dream } from "@infinidream/shared/types/dream.types";
+import { fetchDream } from "@infinidream/shared/api/dream/query/useDream";
 import { JOB_PROGRESS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
 import {
   mapSocketStatus,
@@ -20,6 +12,8 @@ import {
   isPendingStatus,
 } from "./mapSocketStatus";
 import { findTransitionIndexByDream } from "../utils/flow-progress.util";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
+import { useDreamReconcile } from "./useDreamReconcile";
 
 // Safety net only. Joining a dream room replays the dream's real status, so a
 // pending edge recovers on join/reconnect without polling; this covers an event
@@ -38,16 +32,15 @@ export function useFlowJobProgress() {
     toast.error(error);
   }, []);
 
-  const { pendingEntries, pendingUuids } = useMemo(() => {
-    const entries: Array<{ uuid: string; index: number }> = [];
-    transitions.forEach((t, i) => {
-      if (t.dreamUuid && isPendingStatus(t.status)) {
-        entries.push({ uuid: t.dreamUuid, index: i });
-      }
-    });
-    const uuids = entries.map((e) => e.uuid);
-    return { pendingEntries: entries, pendingUuids: uuids };
-  }, [transitions]);
+  const pendingUuids = useMemo(
+    () =>
+      transitions.flatMap((transition) =>
+        transition.dreamUuid && isPendingStatus(transition.status)
+          ? [transition.dreamUuid]
+          : [],
+      ),
+    [transitions],
+  );
 
   const applyStatus = useCallback(
     (uuid: string, rawStatus?: string, progress?: number, stage?: string) => {
@@ -69,7 +62,7 @@ export function useFlowJobProgress() {
 
       useFlowStore.getState().updateTransitionStatus(idx, nextStatus, progress);
       if (nextStatus === "failed" || nextStatus === "processed") {
-        void queryClient.invalidateQueries([USER_QUERY_KEY]);
+        void queryClient.invalidateQueries({ queryKey: userKeys.all() });
       }
       return nextStatus;
     },
@@ -113,32 +106,25 @@ export function useFlowJobProgress() {
 
   useDreamRooms(pendingUuids);
 
-  useQueries({
-    queries: pendingEntries.map((entry) => ({
-      queryKey: [DREAM_QUERY_KEY, entry.uuid],
-      queryFn: ({ signal }: QueryFunctionContext) =>
-        getDreamResponse(entry.uuid, signal),
-      select: (response: ApiResponse<{ dream: Dream }>) => response.data?.dream,
-      refetchInterval: RECONCILE_POLL_MS,
-      refetchIntervalInBackground: false,
-      onSuccess: (dream: Dream | undefined) => {
-        if (!dream) return;
-        // A processed dream is done whatever its last progress snapshot said.
-        const done = dream.status === "processed";
-        const status = done
-          ? dream.status
-          : dream.jobProgress?.status ?? dream.status;
-        const stage = done ? undefined : dream.jobProgress?.stage;
-        if (mapSocketStatus(status, stage) === "failed") {
-          toastFailure(entry.uuid, dream.error);
-        }
-        applyStatus(
-          entry.uuid,
-          status,
-          dream.jobProgress?.progress ?? undefined,
-          stage,
-        );
-      },
-    })),
-  });
+  useDreamReconcile(
+    pendingUuids,
+    { refetchInterval: RECONCILE_POLL_MS, refetchIntervalInBackground: false },
+    (uuid, dream) => {
+      // A processed dream is done whatever its last progress snapshot said.
+      const done = dream.status === "processed";
+      const status = done
+        ? dream.status
+        : dream.jobProgress?.status ?? dream.status;
+      const stage = done ? undefined : dream.jobProgress?.stage;
+      if (mapSocketStatus(status, stage) === "failed") {
+        toastFailure(uuid, dream.error);
+      }
+      applyStatus(
+        uuid,
+        status,
+        dream.jobProgress?.progress ?? undefined,
+        stage,
+      );
+    },
+  );
 }

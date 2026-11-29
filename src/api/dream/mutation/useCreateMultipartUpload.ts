@@ -40,7 +40,8 @@ export const useCreateMultipartUpload = ({
     ApiResponse<MultipartUpload>,
     Error,
     CreateMultipartUploadFormValues
-  >(createMultipartUpload({ cancelTokenSource }), {
+  >({
+    mutationFn: createMultipartUpload({ cancelTokenSource }),
     mutationKey: [CREATE_MULTIPART_UPLOAD_MUTATION_KEY],
   });
 };

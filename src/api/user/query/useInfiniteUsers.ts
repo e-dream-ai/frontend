@@ -1,4 +1,7 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "@infinidream/shared/api/shared/pagination";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -50,22 +53,19 @@ export const useInfiniteUsers = ({
 }: HookParams) => {
   take = PAGINATION.TAKE;
   const { user } = useAuth();
-  return useInfiniteQuery<ApiResponse<{ users: User[]; count: number }>, Error>(
-    [USERS_INFINITE_QUERY_KEY, search, role],
-    ({ pageParam = 0 }) =>
+  return usePagedInfiniteQuery<
+    ApiResponse<{ users: User[]; count: number }>,
+    Error
+  >({
+    queryKey: [USERS_INFINITE_QUERY_KEY, search, role],
+    queryFn: ({ pageParam }) =>
       getInfiniteUsers({ take, skip: pageParam * take, search, role })(),
-    {
-      enabled: Boolean(user),
-      getNextPageParam: (lastPage, allPages) => {
-        const totalItems = lastPage.data?.count ?? 0;
-        const currentItemCount = allPages.reduce(
-          (total, page) => total + (page?.data?.users?.length ?? 0),
-          0,
-        );
-
-        // Check if there are more items to load
-        return currentItemCount < totalItems ? allPages.length : undefined;
-      },
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: nextPageByCount<
+      ApiResponse<{ users: User[]; count: number }>
+    >(
+      (page) => page.data?.users?.length ?? 0,
+      (page) => page.data?.count ?? 0,
+    ),
+  });
 };

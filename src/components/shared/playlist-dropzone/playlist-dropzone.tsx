@@ -1,7 +1,4 @@
 import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
 import queryClient from "@infinidream/shared/api/query-client";
 import { DND_ACTIONS, DND_METADATA } from "@/constants/dnd.constants";
 import { TOAST_DEFAULT_CONFIG } from "@/constants/toast.constants";
@@ -14,6 +11,7 @@ import {
   StyledPlaylistDropzone,
   StyledPlaylistDropzoneContainer,
 } from "./playlist-dropzone.styled";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 // const EVENTS = {
 //   DRAG_ENTER: "dragenter",
@@ -55,12 +53,15 @@ export const AddItemPlaylistDropzone: React.FC<
         {
           onSuccess: (data) => {
             if (data.success) {
-              queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, uuid]);
-              queryClient.invalidateQueries([PLAYLIST_ITEMS_QUERY_KEY, uuid]);
-              queryClient.invalidateQueries([
-                PLAYLIST_KEYFRAMES_QUERY_KEY,
-                uuid,
-              ]);
+              queryClient.invalidateQueries({
+                queryKey: playlistKeys.detail(uuid),
+              });
+              queryClient.invalidateQueries({
+                queryKey: playlistKeys.items(uuid),
+              });
+              queryClient.invalidateQueries({
+                queryKey: playlistKeys.keyframes(uuid),
+              });
               toast.update(toastId, {
                 render: t(
                   "components.playlist_dropzone.playlist_item_successfully_added",

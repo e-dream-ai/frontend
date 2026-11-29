@@ -4,9 +4,8 @@ import type { UpdatePlaylistRequestValues } from "../../../schemas/update-playli
 import type { ApiResponse } from "../../../types/api.types";
 import type { Playlist } from "../../../types/playlist.types";
 import { axiosClient } from "../../../client/axios.client";
-import { PLAYLIST_QUERY_KEY } from "../query/usePlaylist";
-import { PLAYLISTS_QUERY_KEY } from "../query/usePlaylists";
 import { editorProjectKeys } from "../../editor-project/editor-project.keys";
+import { playlistKeys } from "../playlist.keys";
 
 export const UPDATE_PLAYLIST_MUTATION_KEY = "updatePlaylist";
 
@@ -26,13 +25,14 @@ export const useUpdatePlaylist = () => {
     UpdatePlaylistResponse,
     Error,
     UpdatePlaylistRequestValues
-  >(updatePlaylist, {
+  >({
+    mutationFn: updatePlaylist,
     mutationKey: [UPDATE_PLAYLIST_MUTATION_KEY],
     onSuccess: (_data, { uuid }) => {
       void queryClient.invalidateQueries({
-        queryKey: [PLAYLIST_QUERY_KEY, uuid],
+        queryKey: playlistKeys.detail(uuid),
       });
-      void queryClient.invalidateQueries({ queryKey: [PLAYLISTS_QUERY_KEY] });
+      void queryClient.invalidateQueries({ queryKey: playlistKeys.lists() });
       void queryClient.invalidateQueries({ queryKey: editorProjectKeys.all });
     },
   });

@@ -37,14 +37,10 @@ import {
 import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import router from "@/routes/router";
 import { useSearchParams } from "react-router-dom";
-import {
-  PLAYLIST_QUERY_KEY,
-  usePlaylist,
-} from "@infinidream/shared/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
+import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import queryClient from "@infinidream/shared/api/query-client";
 import { ItemCardImage } from "@/components/shared/item-card/item-card-image";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 export const CreateKeyframe: React.FC = () => {
   const { t } = useTranslation();
@@ -63,7 +59,7 @@ export const CreateKeyframe: React.FC = () => {
 
   const {
     mutateAsync: mutateCreateKeyframe,
-    isLoading: isLoadingCreateKeyframe,
+    isPending: isLoadingCreateKeyframe,
   } = useCreateKeyframe();
 
   const updateImageKeyframeMutation = useUpdateImageKeyframe();
@@ -74,7 +70,7 @@ export const CreateKeyframe: React.FC = () => {
    * playlists options data
    */
 
-  const { data: playlistsData, isLoading: isPlaylistsLoading } = usePlaylists({
+  const { data: playlistsData, isPending: isPlaylistsLoading } = usePlaylists({
     search: playlistSearch,
     scope: isUserAdmin ? "all-on-search" : "user-only",
   });
@@ -96,7 +92,7 @@ export const CreateKeyframe: React.FC = () => {
   const isLoading =
     updateImageKeyframeMutation.isLoading ||
     isLoadingCreateKeyframe ||
-    addKeyframeItemMutation.isLoading;
+    addKeyframeItemMutation.isPending;
 
   const {
     register,
@@ -145,12 +141,15 @@ export const CreateKeyframe: React.FC = () => {
           },
         });
 
-        queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, playlistUUID]);
-        queryClient.invalidateQueries([PLAYLIST_ITEMS_QUERY_KEY, playlistUUID]);
-        queryClient.invalidateQueries([
-          PLAYLIST_KEYFRAMES_QUERY_KEY,
-          playlistUUID,
-        ]);
+        queryClient.invalidateQueries({
+          queryKey: playlistKeys.detail(playlistUUID),
+        });
+        queryClient.invalidateQueries({
+          queryKey: playlistKeys.items(playlistUUID),
+        });
+        queryClient.invalidateQueries({
+          queryKey: playlistKeys.keyframes(playlistUUID),
+        });
       }
 
       router.navigate(`${ROUTES.VIEW_KEYFRAME}/${newKeyframe!.uuid}`);
@@ -175,7 +174,7 @@ export const CreateKeyframe: React.FC = () => {
         value: dp.uuid,
       });
       hasSetDefaultPlaylistValue.current = true;
-    } else if (!defaultPlaylistQuery.isLoading) {
+    } else if (!defaultPlaylistQuery.isPending) {
       hasSetDefaultPlaylistValue.current = true;
     }
   }, [setValue, defaultPlaylistQuery]);

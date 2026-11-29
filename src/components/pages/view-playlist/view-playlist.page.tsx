@@ -255,7 +255,7 @@ const ViewPlaylistContent = () => {
   const canOpenStudio = usePermission({
     permission: DREAM_PERMISSIONS.CAN_CREATE_DREAM,
   });
-  const { project: studioProject, isInitialLoading: isStudioLoading } =
+  const { project: studioProject, isLoading: isStudioLoading } =
     useEditorProjectByPlaylist(playlist?.uuid, isOwner || canOpenStudio);
   const isStudioBacked = isStudioLoading || Boolean(studioProject);
   const canReorderItems =

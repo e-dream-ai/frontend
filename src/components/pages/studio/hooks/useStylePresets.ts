@@ -27,23 +27,21 @@ const selectPresets = (response: StylePresetsResponse) =>
 
 export const useStylePresets = (model: ImageModel) => {
   const { user } = useAuth();
-  return useQuery<StylePresetsResponse, AxiosError, StylePreset[]>(
-    [STYLE_PRESETS_QUERY_KEY, model],
-    ({ signal }) => fetchStylePresets(model, signal),
-    {
-      enabled: Boolean(user),
-      select: selectPresets,
-      staleTime: STALE_TIME,
-    },
-  );
+  return useQuery<StylePresetsResponse, AxiosError, StylePreset[]>({
+    queryKey: [STYLE_PRESETS_QUERY_KEY, model],
+    queryFn: ({ signal }) => fetchStylePresets(model, signal),
+    enabled: Boolean(user),
+    select: selectPresets,
+    staleTime: STALE_TIME,
+  });
 };
 
 export const usePrefetchStylePresets = () => {
   const queryClient = useQueryClient();
   return (model: ImageModel) =>
-    queryClient.prefetchQuery(
-      [STYLE_PRESETS_QUERY_KEY, model],
-      ({ signal }) => fetchStylePresets(model, signal),
-      { staleTime: STALE_TIME },
-    );
+    queryClient.prefetchQuery({
+      queryKey: [STYLE_PRESETS_QUERY_KEY, model],
+      queryFn: ({ signal }) => fetchStylePresets(model, signal),
+      staleTime: STALE_TIME,
+    });
 };

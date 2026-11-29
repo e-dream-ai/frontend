@@ -107,11 +107,6 @@ export const StyledButton = styled.button<
   background-color: ${(props) => (props.transparent ? "transparent" : "none")};
   text-wrap: nowrap;
 
-  -webkit-transition:
-    filter linear 0.4s,
-    background-color linear 0.4s,
-    border-color linear 0.4s;
-    opacity linear 0.4s;
   transition:
     filter linear 0.4s,
     background-color linear 0.4s,

@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useStudioStore } from "@/stores/studio.store";
-import { DREAM_QUERY_KEY } from "@infinidream/shared/api/dream/query/useDream";
 import { useModelConstraints } from "@infinidream/shared/api/model/query/useModelConstraints";
 import type { Dream } from "@infinidream/shared/types/dream.types";
 import type { ApiResponse } from "@infinidream/shared/types/api.types";
@@ -26,6 +25,7 @@ import {
   settingsPatch,
   type JobSettings,
 } from "../utils/job-settings";
+import { dreamKeys } from "@infinidream/shared/api/dream/dream.keys";
 
 export type CellScope = { actionId?: string; imageUuid?: string };
 
@@ -76,10 +76,9 @@ export const useMatrixChecks = () => {
     (job: StudioJob) =>
       resolveJobSettings(
         job,
-        queryClient.getQueryData<ApiResponse<{ dream: Dream }>>([
-          DREAM_QUERY_KEY,
-          job.dreamUuid,
-        ])?.data?.dream?.prompt,
+        queryClient.getQueryData<ApiResponse<{ dream: Dream }>>(
+          dreamKeys.detail(job.dreamUuid),
+        )?.data?.dream?.prompt,
       ),
     [queryClient],
   );

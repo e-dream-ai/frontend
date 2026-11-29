@@ -1,12 +1,14 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
 import type { PlaylistKeyframe } from "../../../types/playlist.types";
 import type { ApiResponse } from "../../../types/api.types";
 import useAuth from "../../../hooks/useAuth";
-import { nextPageByCount } from "../../shared/pagination";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "../../shared/pagination";
 import type { PlaylistPagesParams } from "./playlist-pages";
-import { fetchPlaylistPage, playlistPagesKey } from "./playlist-pages";
+import { fetchPlaylistPage } from "./playlist-pages";
 
-export const PLAYLIST_KEYFRAMES_QUERY_KEY = "getPlaylistKeyframes";
+import { playlistKeys } from "../playlist.keys";
 
 type PlaylistKeyframesData = {
   keyframes: PlaylistKeyframe[];
@@ -21,9 +23,9 @@ export const usePlaylistKeyframes = ({
 }: PlaylistPagesParams) => {
   const { user } = useAuth();
 
-  return useInfiniteQuery<PlaylistKeyframesPage, Error>(
-    playlistPagesKey(PLAYLIST_KEYFRAMES_QUERY_KEY, uuid, search, order),
-    ({ pageParam = 0, signal }) =>
+  return usePagedInfiniteQuery<PlaylistKeyframesPage, Error>({
+    queryKey: playlistKeys.keyframes(uuid, { search, order }),
+    queryFn: ({ pageParam, signal }) =>
       fetchPlaylistPage<PlaylistKeyframesData>({
         segment: "keyframes",
         fallbackMessage: "Could not load playlist keyframes",
@@ -33,13 +35,11 @@ export const usePlaylistKeyframes = ({
         order,
         signal,
       }),
-    {
-      enabled: Boolean(user) && Boolean(uuid),
-      getNextPageParam: nextPageByCount<PlaylistKeyframesPage>(
-        (page) => page.data?.keyframes?.length ?? 0,
-        (page) => page.data?.totalCount ?? 0,
-        { stopOnEmptyPage: true },
-      ),
-    },
-  );
+    enabled: Boolean(user) && Boolean(uuid),
+    getNextPageParam: nextPageByCount<PlaylistKeyframesPage>(
+      (page) => page.data?.keyframes?.length ?? 0,
+      (page) => page.data?.totalCount ?? 0,
+      { stopOnEmptyPage: true },
+    ),
+  });
 };

@@ -887,7 +887,7 @@ export const useUploadDreamVideo = ({
    */
   useEffect(() => {
     if (state.toastId) {
-      const progress = (state.totalUploadProgress / 100).toFixed(2);
+      const progress = Number((state.totalUploadProgress / 100).toFixed(2));
       toast.update(state.toastId, {
         progress,
         isLoading: true,
@@ -902,7 +902,7 @@ export const useUploadDreamVideo = ({
   return {
     isLoading: isAnyCreateDreamMutationLoading || state.isLoading,
     isFailed: state.isFailed,
-    isAborting: abortMultipartUploadMutation.isLoading,
+    isAborting: abortMultipartUploadMutation.isPending,
     uploadProgress: state.totalUploadProgress,
     mutateAsync,
     reset,

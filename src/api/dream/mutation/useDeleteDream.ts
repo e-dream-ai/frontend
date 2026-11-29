@@ -28,10 +28,8 @@ const deleteDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useDeleteDream = (uuid?: string) => {
-  return useMutation<ApiResponse<{ dream: Dream }>, Error, unknown>(
-    deleteDream({ uuid }),
-    {
-      mutationKey: [DELETE_DREAM_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ dream: Dream }>, Error, unknown>({
+    mutationFn: deleteDream({ uuid }),
+    mutationKey: [DELETE_DREAM_MUTATION_KEY],
+  });
 };

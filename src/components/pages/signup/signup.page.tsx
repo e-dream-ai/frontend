@@ -67,7 +67,7 @@ export const SignupPage: React.FC = () => {
     },
   });
 
-  const { mutate: mutateSignup, isLoading: isSignupLoading } = useSignup();
+  const { mutate: mutateSignup, isPending: isSignupLoading } = useSignup();
 
   const isLoading = isSignupLoading;
   const termsAccepted = !!watch("terms");

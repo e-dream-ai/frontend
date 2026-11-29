@@ -24,7 +24,7 @@ type VideoJSContextType = {
   isReady: boolean;
   activePlayer: string | null;
   players: PlayerInstance[];
-  videoWrapperRef: RefObject<HTMLDivElement>;
+  videoWrapperRef: RefObject<HTMLDivElement | null>;
   currentTime: number;
   duration: number;
   getActiveVideoElement: () => HTMLVideoElement | null;

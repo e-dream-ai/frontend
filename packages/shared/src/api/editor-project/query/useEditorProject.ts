@@ -30,6 +30,6 @@ export const useEditorProject = (uuid?: string, enabled = true) =>
     {
       enabled: enabled && Boolean(uuid),
       staleTime: Infinity,
-      keepPreviousData: false,
+      placeholderData: undefined,
     },
   );

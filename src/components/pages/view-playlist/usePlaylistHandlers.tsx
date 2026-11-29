@@ -1,7 +1,4 @@
 import queryClient from "@infinidream/shared/api/query-client";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
 import { UpdatePlaylistFormValues } from "@infinidream/shared/schemas/update-playlist.schema";
 import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
 import { toast } from "react-toastify";
@@ -39,6 +36,9 @@ import { emitPlayPlaylist } from "@infinidream/shared/utils/socket.util";
 import { createAddFileHandler } from "@/utils/file.util";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
+import type { InfiniteData } from "@tanstack/react-query";
+import type { PlaylistItemsPage } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
 
 type HookParams = {
   uuid?: string;
@@ -75,12 +75,12 @@ export const usePlaylistHandlers = ({
 
   const isUserAdmin = useMemo(() => isAdmin(user as User), [user]);
 
-  const { mutate: mutatePlaylist, isLoading: isLoadingPlaylistMutation } =
+  const { mutate: mutatePlaylist, isPending: isLoadingPlaylistMutation } =
     useUpdatePlaylist();
 
   const {
     mutate: mutateThumbnailPlaylist,
-    isLoading: isLoadingThumbnailPlaylistMutation,
+    isPending: isLoadingThumbnailPlaylistMutation,
   } = useUpdateThumbnailPlaylist(playlist?.uuid);
 
   const orderPlaylistMutation = useOrderPlaylist(uuid, "optimistic");
@@ -88,7 +88,7 @@ export const usePlaylistHandlers = ({
   const { mutate: mutateDeletePlaylistItem } = useDeletePlaylistItem();
   const { mutate: mutateDeletePlaylistKeyframe } = useDeletePlaylistKeyframe();
 
-  const { mutate: mutateDeletePlaylist, isLoading: isLoadingDeletePlaylist } =
+  const { mutate: mutateDeletePlaylist, isPending: isLoadingDeletePlaylist } =
     useDeletePlaylist();
 
   const {
@@ -113,7 +113,7 @@ export const usePlaylistHandlers = ({
     mutatePlaylist(formatPlaylistRequest(uuid!, data, isUserAdmin), {
       onSuccess: (response) => {
         if (response.success) {
-          queryClient.setQueryData([PLAYLIST_QUERY_KEY, uuid], response);
+          queryClient.setQueryData(playlistKeys.detail(uuid), response);
           reset({ name: response?.data?.playlist.name });
           toast.success(
             `${t("page.view_playlist.playlist_updated_successfully")}`,
@@ -172,9 +172,13 @@ export const usePlaylistHandlers = ({
         {
           onSuccess: (response) => {
             if (response.success) {
-              queryClient.invalidateQueries([PLAYLIST_ITEMS_QUERY_KEY, uuid]);
+              queryClient.invalidateQueries({
+                queryKey: playlistKeys.items(uuid),
+              });
 
-              queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, uuid]);
+              queryClient.invalidateQueries({
+                queryKey: playlistKeys.detail(uuid),
+              });
 
               toast.update(toastId, {
                 render: t(
@@ -223,12 +227,13 @@ export const usePlaylistHandlers = ({
         {
           onSuccess: (response) => {
             if (response.success) {
-              queryClient.invalidateQueries([
-                PLAYLIST_KEYFRAMES_QUERY_KEY,
-                uuid,
-              ]);
+              queryClient.invalidateQueries({
+                queryKey: playlistKeys.keyframes(uuid),
+              });
 
-              queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, uuid]);
+              queryClient.invalidateQueries({
+                queryKey: playlistKeys.detail(uuid),
+              });
 
               toast.update(toastId, {
                 render: t(
@@ -264,12 +269,9 @@ export const usePlaylistHandlers = ({
     };
 
   const handleOrderPlaylist = async (dropItem: SetItemOrder) => {
-    const cacheData = queryClient.getQueryData<{
-      pages: Array<{
-        data?: { items: PlaylistItem[]; totalCount: number };
-      }>;
-      pageParams: unknown[];
-    }>([PLAYLIST_ITEMS_QUERY_KEY, uuid]);
+    const cacheData = queryClient.getQueryData<InfiniteData<PlaylistItemsPage>>(
+      playlistKeys.items(uuid),
+    );
 
     const currentItems =
       cacheData?.pages

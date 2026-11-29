@@ -27,7 +27,7 @@ export const DeleteAccount = () => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
 
-  const isDeleting = deletion.isLoading;
+  const isDeleting = deletion.isPending;
 
   const openConfirmation = () => {
     deletion.reset();

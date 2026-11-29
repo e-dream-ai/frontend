@@ -7,7 +7,7 @@ import type { CreatePlaylistFormValues } from "../../../schemas/create-playlist.
 import type { ApiResponse } from "../../../types/api.types";
 import type { Playlist } from "../../../types/playlist.types";
 import { axiosClient } from "../../../client/axios.client";
-import { PLAYLISTS_QUERY_KEY } from "../query/usePlaylists";
+import { playlistKeys } from "../playlist.keys";
 
 export const CREATE_PLAYLIST_MUTATION_KEY = "createPlaylist";
 
@@ -25,13 +25,11 @@ export const createPlaylistRequest = (params: CreatePlaylistFormValues) =>
 export const useCreatePlaylist = () => {
   const queryClient = useQueryClient();
 
-  return useMutation<CreatePlaylistResponse, Error, CreatePlaylistFormValues>(
-    createPlaylistRequest,
-    {
-      mutationKey: [CREATE_PLAYLIST_MUTATION_KEY],
-      onSuccess: () => {
-        void queryClient.invalidateQueries({ queryKey: [PLAYLISTS_QUERY_KEY] });
-      },
+  return useMutation<CreatePlaylistResponse, Error, CreatePlaylistFormValues>({
+    mutationFn: createPlaylistRequest,
+    mutationKey: [CREATE_PLAYLIST_MUTATION_KEY],
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: playlistKeys.lists() });
     },
-  );
+  });
 };

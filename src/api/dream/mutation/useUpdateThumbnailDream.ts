@@ -32,10 +32,8 @@ const updateThumbnailDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useUpdateThumbnailDream = (uuid?: string) => {
-  return useMutation<ApiResponse<{ dream: Dream }>, Error, FileFormValues>(
-    updateThumbnailDream({ uuid }),
-    {
-      mutationKey: [UPDATE_THUMBNAIL_DREAM_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ dream: Dream }>, Error, FileFormValues>({
+    mutationFn: updateThumbnailDream({ uuid }),
+    mutationKey: [UPDATE_THUMBNAIL_DREAM_MUTATION_KEY],
+  });
 };

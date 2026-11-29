@@ -50,8 +50,13 @@ export const SelectImageDreamModal: React.FC<Props> = ({
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 350);
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useMyImageDreams(debouncedSearch || undefined);
+  const {
+    data,
+    isPending: isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+  } = useMyImageDreams(debouncedSearch || undefined);
 
   const { rootRef, sentinelRef } = useInfiniteScrollSentinel<HTMLDivElement>({
     hasNextPage,

@@ -44,13 +44,13 @@ Husky + lint-staged runs on commit:
 
 ## Architecture
 
-**React 18 SPA** with Vite, TypeScript (strict), and React Router v7.
+**React 19 SPA** with Vite, TypeScript (strict), React Router v7, TanStack Query v5 and styled-components v6.
 
 ### State Management (three layers)
 
 | Layer               | Tool                                     | Purpose                                                                    |
 | ------------------- | ---------------------------------------- | -------------------------------------------------------------------------- |
-| Server state        | React Query v4 (`@tanstack/react-query`) | API data fetching, caching, mutations                                      |
+| Server state        | React Query v5 (`@tanstack/react-query`) | API data fetching, caching, mutations                                      |
 | Global client state | React Context (8 contexts)               | Auth, socket, modals, permissions, video-js, desktop/web client, highlight |
 | Local client state  | Zustand (2 stores)                       | Studio session, playback sync                                              |
 
@@ -65,6 +65,18 @@ Husky + lint-staged runs on commit:
 - A package that the shared code imports must be listed in `packages/shared/package.json` with the same version range as the root `package.json`.
 - The app injects app-specific behaviour into shared providers. `src/providers/auth.provider.tsx` passes `onLogin` (analytics), `onLogoutSuccess` and `onUnauthorized` (redirects) to the shared `AuthProvider`.
 - Use `JSON_HEADERS` from `constants/auth.constants` for JSON requests, and `useApiQuery(queryKey, url, options?)` for GET queries that need the logged-in check.
+
+### Conventions after the React 19 / React Query 5 / styled-components 6 upgrade
+
+- **React Query:** hooks take one options object. On query and mutation results, `isPending` is the old `isLoading` (true while there is no data, including disabled queries); v5's `isLoading` only means "first fetch in flight". Use `placeholderData: keepPreviousData` instead of `keepPreviousData: true`.
+- **Query keys:** build them with the factories in `packages/shared/src/api/*/*.keys.ts` (`dreamKeys`, `playlistKeys`, `userKeys`, `recentItemKeys`, `editorProjectKeys`, `providerKeyKeys`). Shared key constants live in those files, not in hook files. Keep each key's first element unchanged: job progress invalidates by it.
+- **No per-query callbacks:** React Query 5 ignores `onSuccess`/`onError`/`onSettled` on queries without a type error when the options come from `.map()`. React to data in an effect instead (see `useDreamReconcile` in studio).
+- **Infinite queries:** use `usePagedInfiniteQuery` and `nextPageByCount` from `api/shared/pagination`.
+- **Current dream and playlist:** read them with `useCurrentDream()` and `useCurrentPlaylist()`, not from `useAuth()`. The auth context only holds the user, login and logout.
+- **styled-components:** pseudo-selectors need `&` (`&:hover`, not `:hover`). Every app must render the package's `StyledProvider` (`styles/styled-provider`): it supplies the theme, v5-style prop filtering and vendor prefixes that the shared components rely on. Modals also need the package's `ModalRootProvider` (`components/modal/modal-root-provider`); only the package imports `styled-react-modal`.
+- **Refs:** pass `ref` as a normal prop; type DOM wrappers with `React.ComponentProps<"input">` and the like, which already include `ref`. Do not add new `forwardRef` components.
+- **401 handling:** `useHttpInterceptors` logs the user out on any 401, except requests sent with `skipUnauthorizedHandler: true`. Only the first session check on load uses that flag, because the backend answers it with 401 for logged-out visitors.
+- **Toasts:** `react-toastify` v11 injects its own stylesheet; do not import its CSS. `closeOnClick` and `draggable` are set on the container because v11 no longer defaults them.
 
 ### API Layer (`src/api/` and `packages/shared/src/api/`)
 

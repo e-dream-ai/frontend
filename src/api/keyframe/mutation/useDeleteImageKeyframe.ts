@@ -23,10 +23,8 @@ const deleteImageKeyframe = () => {
 };
 
 export const useDeleteImageKeyframe = () => {
-  return useMutation<ApiResponse<unknown>, Error, string>(
-    deleteImageKeyframe(),
-    {
-      mutationKey: [DELETE_IMAGE_KEYFRAME_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<unknown>, Error, string>({
+    mutationFn: deleteImageKeyframe(),
+    mutationKey: [DELETE_IMAGE_KEYFRAME_MUTATION_KEY],
+  });
 };

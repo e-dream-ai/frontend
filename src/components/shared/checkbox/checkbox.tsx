@@ -7,24 +7,21 @@ import {
   StyledCheckbox,
 } from "./checkbox.styled";
 
-type CheckboxProps = React.InputHTMLAttributes<HTMLInputElement> & {
+type CheckboxProps = React.ComponentProps<"input"> & {
   error?: string;
 };
 
-export const Checkbox: React.FC<CheckboxProps> = React.forwardRef<
-  HTMLInputElement,
-  CheckboxProps
->(({ children, error, ...props }, ref) => (
+export const Checkbox = ({ children, error, ...props }: CheckboxProps) => (
   <InputGroup>
     <CheckboxRow>
       <CheckboxContainer>
-        <StyledCheckbox ref={ref} type="checkbox" {...props} />
+        <StyledCheckbox type="checkbox" {...props} />
         <span />
       </CheckboxContainer>
       <CheckboxLabel>{children}</CheckboxLabel>
     </CheckboxRow>
     {error && <InputError>{error}</InputError>}
   </InputGroup>
-));
+);
 
 export default Checkbox;

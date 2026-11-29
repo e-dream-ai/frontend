@@ -34,11 +34,9 @@ export const useInvites = ({ page = 0 }: HookParams) => {
   const take = PAGINATION.TAKE;
   const skip = page * take;
   const { user } = useAuth();
-  return useQuery<ApiResponse<{ invites: Invite[]; count: number }>, Error>(
-    [INVITES_QUERY_KEY, page],
-    getInvites({ take, skip }),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<ApiResponse<{ invites: Invite[]; count: number }>, Error>({
+    queryKey: [INVITES_QUERY_KEY, page],
+    queryFn: getInvites({ take, skip }),
+    enabled: Boolean(user),
+  });
 };

@@ -29,7 +29,8 @@ export const useCreateKeyframe = () => {
     ApiResponse<{ keyframe: Keyframe }>,
     Error,
     CreateKeyframeFormRequest
-  >(createKeyframe(), {
+  >({
+    mutationFn: createKeyframe(),
     mutationKey: [CREATE_KEYFRAME_MUTATION_KEY],
   });
 };

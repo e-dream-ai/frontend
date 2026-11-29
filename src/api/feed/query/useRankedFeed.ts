@@ -1,4 +1,7 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "@infinidream/shared/api/shared/pagination";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -35,25 +38,19 @@ type UseRankedFeedParams = {
 export const useRankedFeed = ({ search }: UseRankedFeedParams = {}) => {
   const take = PAGINATION.TAKE;
   const { user } = useAuth();
-  return useInfiniteQuery<
+  return usePagedInfiniteQuery<
     ApiResponse<{ feed: FeedItem[]; count: number }>,
     Error
-  >(
-    [RANKED_FEED_QUERY_KEY, search],
-    ({ pageParam = 0 }) =>
+  >({
+    queryKey: [RANKED_FEED_QUERY_KEY, search],
+    queryFn: ({ pageParam }) =>
       getRankedFeed({ take, skip: pageParam * take, search })(),
-    {
-      enabled: Boolean(user),
-      getNextPageParam: (lastPage, allPages) => {
-        const totalItems = lastPage.data?.count ?? 0;
-        const currentItemCount = allPages.reduce(
-          (total, page) => total + (page?.data?.feed?.length ?? 0),
-          0,
-        );
-
-        // Check if there are more items to load
-        return currentItemCount < totalItems ? allPages.length : undefined;
-      },
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: nextPageByCount<
+      ApiResponse<{ feed: FeedItem[]; count: number }>
+    >(
+      (page) => page.data?.feed?.length ?? 0,
+      (page) => page.data?.count ?? 0,
+    ),
+  });
 };

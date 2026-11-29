@@ -11,25 +11,18 @@ import useLogout from "../api/auth/useLogout";
 import { toast } from "react-toastify";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { useAuthenticateUser } from "../api/user/query/useAuthenticateUser";
-import type { Dream } from "../types/dream.types";
-import type { Playlist } from "../types/playlist.types";
-import useCurrentDream from "../api/dream/query/useCurrentDream";
-import useCurrentPlaylist from "../api/playlist/query/useCurrentPlaylist";
+import {
+  authenticatedUserQuery,
+  useAuthenticateUser,
+} from "../api/user/query/useAuthenticateUser";
 
 type AuthContextType = {
   user: User | null;
-  currentDream?: Dream;
-  currentPlaylist?: Playlist;
   isLoading: boolean;
   isLoggingOut: boolean;
-  isLoadingCurrentDream: boolean;
-  isLoadingCurrentPlaylist: boolean;
   login: (user: User) => void;
   authenticateUser: () => Promise<void>;
   logout: (options?: LogoutOptions) => Promise<void>;
-  refreshCurrentDream: () => Promise<Dream | undefined>;
-  refreshCurrentPlaylist: () => Promise<Playlist | undefined>;
 };
 
 type LogoutOptions = {
@@ -53,14 +46,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({
   onLogoutSuccess,
   onUnauthorized,
 }) => {
-  const authenticateUserQuery = useAuthenticateUser();
-  const logoutMutation = useLogout();
-  /**
-   * Take `authUserRefetch` and `logoutMutateAsync` from query/mutation since
-   * need to avoid using query/mutation on `useCallback` array deps since causes rerender issues
-   */
-  const { refetch: authUserRefetch } = authenticateUserQuery;
-  const { mutateAsync: logoutMutateAsync } = logoutMutation;
+  const { refetch: authUserRefetch } = useAuthenticateUser();
+  const { mutateAsync: logoutMutateAsync, isPending: isLoggingOut } =
+    useLogout();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
 
@@ -68,28 +56,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({
   const [isSessionVerified, setIsSessionVerified] = useState<boolean>(false);
 
   const [user, setUser] = useState<User | null>(null);
-
-  // current dream
-  const {
-    data: currentDreamData,
-    refetch: refetchCurrentDream,
-    isLoading: isLoadingCD,
-    isRefetching: isRefetchingCD,
-  } = useCurrentDream();
-  const currentDream = currentDreamData?.data?.dream;
-  const isLoadingCurrentDream = isLoadingCD || isRefetchingCD;
-
-  // current playlist
-  const {
-    data: currentPlaylistData,
-    refetch: refetchCurrentPlaylist,
-    isLoading: isLoadingCP,
-    isRefetching: isRefetchingCP,
-  } = useCurrentPlaylist();
-  const currentPlaylist = currentPlaylistData?.data?.playlist;
-  const isLoadingCurrentPlaylist = isLoadingCP || isRefetchingCP;
-
-  const isLoggingOut = logoutMutation.isLoading;
 
   const login = useCallback(
     (user: User) => {
@@ -117,9 +83,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({
   }, [t, logoutMutateAsync, onLogoutSuccess]);
 
   const logout = useCallback(
-    async (options: LogoutOptions = { callFetchLogout: false }) => {
-      const { callFetchLogout = true } = options;
-
+    async ({ callFetchLogout = false }: LogoutOptions = {}) => {
       if (callFetchLogout) {
         await fetchLogout();
       }
@@ -130,72 +94,53 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({
     [fetchLogout, queryClient],
   );
 
-  const authenticateUser = useCallback(async () => {
-    try {
-      setIsLoading(true);
-      const authenticateUserRequest = await authUserRefetch();
-      const fetchedUser = authenticateUserRequest.data?.data?.user;
-
-      if (fetchedUser) {
-        login(fetchedUser);
+  const runSessionCheck = useCallback(
+    async (fetchUser: () => Promise<User | undefined>) => {
+      try {
+        setIsLoading(true);
+        const fetchedUser = await fetchUser();
+        if (fetchedUser) {
+          login(fetchedUser);
+        }
+      } catch {
+        logout();
       }
       setIsLoading(false);
       setIsSessionVerified(true);
-    } catch {
-      logout();
-      setIsLoading(false);
-      setIsSessionVerified(true);
-    }
-  }, [authUserRefetch, login, logout]);
+    },
+    [login, logout],
+  );
 
-  const refreshCurrentDream = useCallback(async () => {
-    const refetchData = await refetchCurrentDream();
-    return refetchData?.data?.data?.dream;
-  }, [refetchCurrentDream]);
-
-  const refreshCurrentPlaylist = useCallback(async () => {
-    const refetchData = await refetchCurrentPlaylist();
-    return refetchData?.data?.data?.playlist;
-  }, [refetchCurrentPlaylist]);
+  const authenticateUser = useCallback(
+    () =>
+      runSessionCheck(async () => (await authUserRefetch()).data?.data?.user),
+    [runSessionCheck, authUserRefetch],
+  );
 
   useHttpInterceptors({ logout, onUnauthorized });
 
   useEffect(() => {
-    // If sesion is not verified, authenticateUser
-    if (!isSessionVerified) {
-      authenticateUser();
-    }
-  }, [isSessionVerified, authenticateUser]);
+    if (isSessionVerified) return;
+    runSessionCheck(() =>
+      queryClient
+        .fetchQuery(authenticatedUserQuery({ skipUnauthorizedHandler: true }))
+        .then(
+          (response) => response.data?.user,
+          () => undefined,
+        ),
+    );
+  }, [isSessionVerified, queryClient, runSessionCheck]);
 
   const memoedValue = useMemo(
     () => ({
       user,
       isLoading,
       isLoggingOut,
-      isLoadingCurrentDream,
-      isLoadingCurrentPlaylist,
-      currentDream,
-      currentPlaylist,
-      refreshCurrentDream,
-      refreshCurrentPlaylist,
       login,
       authenticateUser,
       logout,
     }),
-    [
-      user,
-      isLoading,
-      isLoggingOut,
-      isLoadingCurrentDream,
-      isLoadingCurrentPlaylist,
-      currentDream,
-      currentPlaylist,
-      refreshCurrentDream,
-      refreshCurrentPlaylist,
-      login,
-      authenticateUser,
-      logout,
-    ],
+    [user, isLoading, isLoggingOut, login, authenticateUser, logout],
   );
 
   return (

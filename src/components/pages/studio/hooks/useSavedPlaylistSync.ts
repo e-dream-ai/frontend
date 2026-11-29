@@ -6,13 +6,9 @@ import { useFlowStore } from "@/stores/flow.store";
 import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
 import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
-import {
-  PLAYLIST_ITEMS_QUERY_KEY,
-  fetchAllPlaylistItems,
-} from "@infinidream/shared/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
+import { fetchAllPlaylistItems } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
 import { syncFlowPlaylistKeyframes } from "@/components/pages/studio/utils/flow-keyframes";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 const PLAYLIST_PLAYBACK_ITEMS_QUERY_KEY = "getPlaylistPlaybackItems";
 
@@ -66,11 +62,11 @@ export function useSavedPlaylistSync(enabled = true) {
     isSyncingRef.current = true;
 
     const fetchItems = () =>
-      queryClient.fetchQuery(
-        [PLAYLIST_PLAYBACK_ITEMS_QUERY_KEY, savedPlaylistUuid],
-        () => fetchAllPlaylistItems(savedPlaylistUuid),
-        { staleTime: 0 },
-      );
+      queryClient.fetchQuery({
+        queryKey: [PLAYLIST_PLAYBACK_ITEMS_QUERY_KEY, savedPlaylistUuid],
+        queryFn: () => fetchAllPlaylistItems(savedPlaylistUuid),
+        staleTime: 0,
+      });
 
     (async () => {
       try {
@@ -173,18 +169,15 @@ export function useSavedPlaylistSync(enabled = true) {
         }
 
         if (changed || keyframesSynced) {
-          queryClient.invalidateQueries([
-            PLAYLIST_QUERY_KEY,
-            savedPlaylistUuid,
-          ]);
-          queryClient.invalidateQueries([
-            PLAYLIST_ITEMS_QUERY_KEY,
-            savedPlaylistUuid,
-          ]);
-          queryClient.invalidateQueries([
-            PLAYLIST_KEYFRAMES_QUERY_KEY,
-            savedPlaylistUuid,
-          ]);
+          queryClient.invalidateQueries({
+            queryKey: playlistKeys.detail(savedPlaylistUuid),
+          });
+          queryClient.invalidateQueries({
+            queryKey: playlistKeys.items(savedPlaylistUuid),
+          });
+          queryClient.invalidateQueries({
+            queryKey: playlistKeys.keyframes(savedPlaylistUuid),
+          });
         }
 
         setPlaylistDreamsSynced(desiredUuids);

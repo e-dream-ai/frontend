@@ -24,11 +24,9 @@ type HookParams = {
 };
 
 export const useApiKey = ({ uuid }: HookParams) => {
-  return useQuery<ApiResponse<{ apikey: ApiKey }>, Error>(
-    [APIKEY_QUERY_KEY],
-    getApiKey({ uuid }),
-    {
-      enabled: Boolean(uuid),
-    },
-  );
+  return useQuery<ApiResponse<{ apikey: ApiKey }>, Error>({
+    queryKey: [APIKEY_QUERY_KEY],
+    queryFn: getApiKey({ uuid }),
+    enabled: Boolean(uuid),
+  });
 };

@@ -25,7 +25,8 @@ export const useAddPlaylistKeyframe = () => {
     ApiResponse<{ playlist: Playlist }>,
     Error,
     AddPlaylistKeyframeFormValues
-  >(addPlaylistKeyframe(), {
+  >({
+    mutationFn: addPlaylistKeyframe(),
     mutationKey: [ADD_PLAYLIST_KEYFRAME_MUTATION_KEY],
   });
 };

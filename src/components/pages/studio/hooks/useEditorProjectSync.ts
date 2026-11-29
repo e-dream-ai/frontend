@@ -39,7 +39,7 @@ export const useEditorProjectSync = (
   const navigate = useNavigate();
   const adapter = EDITOR_ADAPTERS[mode];
 
-  const { data, isLoading } = useEditorProject(projectUuid);
+  const { data, isPending: isLoading } = useEditorProject(projectUuid);
   const createProject = useCreateEditorProject();
   const updateProject = useUpdateEditorProject();
 
@@ -53,9 +53,9 @@ export const useEditorProjectSync = (
 
   const revisionRef = useRef<number>(0);
   const hydratingRef = useRef(false);
-  const hydratedUuidRef = useRef<string | undefined>();
+  const hydratedUuidRef = useRef<string | undefined>(undefined);
   const creatingRef = useRef(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastSavedRef = useRef<string>("");
   const persistRef = useRef<() => Promise<void>>(async () => {});
 

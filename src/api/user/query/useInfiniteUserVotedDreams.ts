@@ -1,4 +1,4 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { usePagedInfiniteQuery } from "@infinidream/shared/api/shared/pagination";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -53,13 +53,12 @@ export const useInfiniteUserVotedDreams = ({
   const { user } = useAuth();
   const take = PAGINATION.TAKE;
 
-  return useInfiniteQuery<
+  return usePagedInfiniteQuery<
     ApiResponse<{ dreams: Dream[]; count: number }>,
     Error
-  >(
-    [USER_INFINITE_VOTED_DREAMS_QUERY_KEY, type, userUUID, search],
-
-    ({ pageParam = 0 }) =>
+  >({
+    queryKey: [USER_INFINITE_VOTED_DREAMS_QUERY_KEY, type, userUUID, search],
+    queryFn: ({ pageParam }) =>
       getInfiniteUserVotedDreams({
         take,
         skip: pageParam * take,
@@ -67,8 +66,7 @@ export const useInfiniteUserVotedDreams = ({
         type,
         search,
       })(),
-    {
-      enabled: Boolean(user),
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: () => undefined,
+  });
 };

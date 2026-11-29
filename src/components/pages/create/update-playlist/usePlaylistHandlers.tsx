@@ -1,6 +1,5 @@
 import { NSFW } from "@/constants/select.constants";
 import queryClient from "@infinidream/shared/api/query-client";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import {
   UpdatePlaylistFormValues,
   UpdateVideoPlaylistFormValues,
@@ -26,6 +25,7 @@ import { CreateDreamFormValues } from "@/schemas/dream.schema";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
 import { User } from "@infinidream/shared/types/auth.types";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 type HookParams = {
   playlistUUID?: string;
@@ -56,7 +56,7 @@ export const usePlaylistHandlers = ({
   const { user } = useAuth();
   const isUserAdmin = useMemo(() => isAdmin(user as User), [user]);
 
-  const { mutate: mutatePlaylist, isLoading: isLoadingPlaylistMutation } =
+  const { mutate: mutatePlaylist, isPending: isLoadingPlaylistMutation } =
     useUpdatePlaylist();
 
   const {
@@ -95,7 +95,7 @@ export const usePlaylistHandlers = ({
         onSuccess: (response) => {
           if (response.success) {
             queryClient.setQueryData(
-              [PLAYLIST_QUERY_KEY, playlistUUID],
+              playlistKeys.detail(playlistUUID),
               response,
             );
             reset({ playlist: undefined });
@@ -169,7 +169,9 @@ export const usePlaylistHandlers = ({
     /**
      * Reset playlist query
      */
-    await queryClient.resetQueries([PLAYLIST_QUERY_KEY, playlistUUID]);
+    await queryClient.resetQueries({
+      queryKey: playlistKeys.detail(playlistUUID),
+    });
 
     router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlistUUID}`);
     setIsUploadingFiles(false);

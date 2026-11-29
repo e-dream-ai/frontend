@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import usePermission from "@infinidream/shared/hooks/usePermission";
 import React from "react";
 import { Permission } from "@infinidream/shared/types/role.types";

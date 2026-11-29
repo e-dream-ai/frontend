@@ -58,7 +58,7 @@ export const usePlaylistState = ({ control, setValue }: Props) => {
    * playlists options data
    */
 
-  const { data: playlistsData, isLoading: isPlaylistsLoading } = usePlaylists({
+  const { data: playlistsData, isPending: isPlaylistsLoading } = usePlaylists({
     search: playlistSearch,
     scope: isUserAdmin ? "all-on-search" : "user-only",
   });
@@ -101,7 +101,7 @@ export const usePlaylistState = ({ control, setValue }: Props) => {
       });
       setPlaylist(dp);
       hasSetDefaultValue.current = true;
-    } else if (!defaultPlaylistQuery.isLoading) {
+    } else if (!defaultPlaylistQuery.isPending) {
       hasSetDefaultValue.current = true;
     }
   }, [setValue, defaultPlaylistQuery]);
@@ -110,7 +110,7 @@ export const usePlaylistState = ({ control, setValue }: Props) => {
     playlistUUID: selectedPlaylistUUID,
     playlists,
     playlist,
-    isPlaylistsLoading: isPlaylistsLoading || defaultPlaylistQuery.isLoading,
+    isPlaylistsLoading: isPlaylistsLoading || defaultPlaylistQuery.isPending,
     playlistsOptions,
     isUserAdmin,
     playlistSearch,

@@ -1,13 +1,10 @@
 import { useCallback } from "react";
-import {
-  useInfiniteQuery,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { usePagedInfiniteQuery } from "@infinidream/shared/api/shared/pagination";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import type { ApiResponse } from "@infinidream/shared/types/api.types";
-import { PLAYLISTS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylists";
 import useAuth from "@infinidream/shared/hooks/useAuth";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 export interface PlaylistSummary {
   uuid: string;
@@ -69,9 +66,9 @@ export const useInfiniteUserPlaylists = (search: string) => {
   const { user } = useAuth();
   const userUuid = user?.uuid;
 
-  return useInfiniteQuery<PlaylistPage, Error>(
-    [USER_PLAYLISTS_KEY, userUuid, "infinite", search],
-    ({ pageParam = 0, signal }) =>
+  return usePagedInfiniteQuery<PlaylistPage, Error>({
+    queryKey: [USER_PLAYLISTS_KEY, userUuid, "infinite", search],
+    queryFn: ({ pageParam, signal }) =>
       fetchPlaylistPage({
         userUuid,
         take: PICKER_PAGE_SIZE,
@@ -79,12 +76,10 @@ export const useInfiniteUserPlaylists = (search: string) => {
         search,
         signal,
       }),
-    {
-      enabled: Boolean(userUuid),
-      staleTime: 30_000,
-      getNextPageParam: (lastPage) => lastPage.nextOffset,
-    },
-  );
+    enabled: Boolean(userUuid),
+    staleTime: 30_000,
+    getNextPageParam: (lastPage) => lastPage.nextOffset,
+  });
 };
 
 export const useAddPlaylistToCache = () => {
@@ -101,7 +96,7 @@ export const useAddPlaylistToCache = () => {
         playlist,
         ...old.filter((item) => item.uuid !== playlist.uuid),
       ]);
-      void queryClient.invalidateQueries({ queryKey: [PLAYLISTS_QUERY_KEY] });
+      void queryClient.invalidateQueries({ queryKey: playlistKeys.lists() });
       void queryClient.invalidateQueries({
         queryKey: [USER_PLAYLISTS_KEY, userUuid, "infinite"],
       });
@@ -116,12 +111,13 @@ export const useUserPlaylists = () => {
   const { user } = useAuth();
   const userUuid = user?.uuid;
   const addPlaylistToCache = useAddPlaylistToCache();
-  const query = useQuery<PlaylistSummary[], Error>(
-    [USER_PLAYLISTS_KEY, userUuid],
-    async ({ signal }) =>
+  const query = useQuery<PlaylistSummary[], Error>({
+    queryKey: [USER_PLAYLISTS_KEY, userUuid],
+    queryFn: async ({ signal }) =>
       (await fetchPlaylistPage({ userUuid, take: 200, signal })).playlists,
-    { enabled: Boolean(userUuid), staleTime: 30_000 },
-  );
+    enabled: Boolean(userUuid),
+    staleTime: 30_000,
+  });
 
   return {
     ...query,

@@ -60,8 +60,8 @@ export const LoginPage: React.FC = () => {
     resolver: yupResolver(MagicLoginSchema),
   });
 
-  const { mutate, isLoading } = useLogin();
-  const { mutate: mutateMagic, isLoading: isMagicLoading } = useMagic();
+  const { mutate, isPending: isLoading } = useLogin();
+  const { mutate: mutateMagic, isPending: isMagicLoading } = useMagic();
 
   // const handleOpenForgotPasswordModal = () => {
   //   showModal(ModalsKeys.FORGOT_PASSWORD_MODAL);

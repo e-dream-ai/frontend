@@ -20,7 +20,7 @@ const deletePlaylistItem = ({
     .then((res) => res.data);
 
 export const useDeletePlaylistItem = () =>
-  useMutation<DeletePlaylistItemResponse, Error, DeletePlaylistItemFormValues>(
-    deletePlaylistItem,
-    { mutationKey: [DELETE_PLAYLIST_ITEM_MUTATION_KEY] },
-  );
+  useMutation<DeletePlaylistItemResponse, Error, DeletePlaylistItemFormValues>({
+    mutationFn: deletePlaylistItem,
+    mutationKey: [DELETE_PLAYLIST_ITEM_MUTATION_KEY],
+  });

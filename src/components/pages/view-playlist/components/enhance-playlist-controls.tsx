@@ -13,14 +13,12 @@ import {
 } from "@infinidream/shared/types/playlist.types";
 import { useRunPlaylist } from "@infinidream/shared/api/playlist/mutation/useRunPlaylist";
 import { useCancelPlaylist } from "@/api/playlist/mutation/useCancelPlaylist";
-import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
 import {
   ENHANCE_RUN_PREVIEW_QUERY_KEY,
   useEnhanceRunPreview,
 } from "@infinidream/shared/api/playlist/query/useEnhanceRunPreview";
 import { formatEnhanceRunSummary } from "@infinidream/shared/utils/enhance-run-summary";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 interface Props {
   playlist: Playlist;
@@ -59,16 +57,18 @@ export const EnhancePlaylistControls: React.FC<Props> = ({
 
   const invalidatePlaylist = async () => {
     await Promise.all([
-      queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, playlist.uuid]),
-      queryClient.invalidateQueries([PLAYLIST_ITEMS_QUERY_KEY, playlist.uuid]),
-      queryClient.invalidateQueries([
-        PLAYLIST_KEYFRAMES_QUERY_KEY,
-        playlist.uuid,
-      ]),
-      queryClient.invalidateQueries([
-        ENHANCE_RUN_PREVIEW_QUERY_KEY,
-        playlist.uuid,
-      ]),
+      queryClient.invalidateQueries({
+        queryKey: playlistKeys.detail(playlist.uuid),
+      }),
+      queryClient.invalidateQueries({
+        queryKey: playlistKeys.items(playlist.uuid),
+      }),
+      queryClient.invalidateQueries({
+        queryKey: playlistKeys.keyframes(playlist.uuid),
+      }),
+      queryClient.invalidateQueries({
+        queryKey: [ENHANCE_RUN_PREVIEW_QUERY_KEY, playlist.uuid],
+      }),
     ]);
   };
 
@@ -122,8 +122,8 @@ export const EnhancePlaylistControls: React.FC<Props> = ({
           buttonType="danger"
           after={<FontAwesomeIcon icon={faTimes} />}
           onClick={handleCancel}
-          isLoading={cancelPlaylist.isLoading}
-          disabled={runPlaylist.isLoading || cancelPlaylist.isLoading}
+          isLoading={cancelPlaylist.isPending}
+          disabled={runPlaylist.isPending || cancelPlaylist.isPending}
         >
           Cancel
         </Button>
@@ -133,8 +133,8 @@ export const EnhancePlaylistControls: React.FC<Props> = ({
         mr="1rem"
         after={<FontAwesomeIcon icon={faGears} />}
         onClick={() => setConfirmRunOpen(true)}
-        isLoading={runPlaylist.isLoading}
-        disabled={runPlaylist.isLoading || cancelPlaylist.isLoading}
+        isLoading={runPlaylist.isPending}
+        disabled={runPlaylist.isPending || cancelPlaylist.isPending}
       >
         Run enhance
       </Button>
@@ -143,7 +143,7 @@ export const EnhancePlaylistControls: React.FC<Props> = ({
         isOpen={confirmRunOpen}
         onCancel={() => setConfirmRunOpen(false)}
         onConfirm={handleRun}
-        isConfirming={runPlaylist.isLoading}
+        isConfirming={runPlaylist.isPending}
         title="Run enhance playlist"
         confirmText="Run enhance"
         confirmDisabled={planned !== undefined && !planned.hasWork}

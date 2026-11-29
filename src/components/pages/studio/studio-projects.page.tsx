@@ -71,7 +71,11 @@ export const StudioProjectsPage: React.FC = () => {
   const [searchDraft, setSearchDraft] = useState("");
   const search = useDebounce(searchDraft.trim(), 400);
 
-  const { data, isLoading, isPreviousData } = useEditorProjects({
+  const {
+    data,
+    isPending: isLoading,
+    isPlaceholderData,
+  } = useEditorProjects({
     editorId: editorFilter,
     search: search || undefined,
     archived,
@@ -93,7 +97,7 @@ export const StudioProjectsPage: React.FC = () => {
   const closeSelected = useCallback(() => setSelected(null), []);
 
   const projects = data?.data?.projects ?? [];
-  const isSwitching = isLoading || isPreviousData;
+  const isSwitching = isLoading || isPlaceholderData;
   const skeletonCount = projects.length > 0 ? projects.length : SKELETON_COUNT;
   const showCreate = !search && !archived;
 

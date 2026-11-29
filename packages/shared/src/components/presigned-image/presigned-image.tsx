@@ -9,27 +9,26 @@ const fetchThumbnailUrl = (dreamUuid: string, mediaType: string) =>
     .get<{ data?: { url?: string } }>(`/v1/dream/${dreamUuid}/${mediaType}`)
     .then((res) => res.data.data?.url);
 
-interface PresignedImageProps
-  extends React.ImgHTMLAttributes<HTMLImageElement> {
+interface PresignedImageProps extends React.ComponentProps<"img"> {
   dreamUuid: string;
   mediaType?: "thumbnail" | "video";
   resizeOptions?: ResizeOptions;
 }
 
-export const PresignedImage = React.forwardRef<
-  HTMLImageElement,
-  PresignedImageProps
->(({ dreamUuid, mediaType = "thumbnail", resizeOptions, ...imgProps }, ref) => {
-  const { data: presignedUrl } = useQuery(
-    ["dream-thumbnail", dreamUuid, mediaType],
-    () => fetchThumbnailUrl(dreamUuid, mediaType),
-    { staleTime: Infinity },
-  );
+export const PresignedImage = ({
+  dreamUuid,
+  mediaType = "thumbnail",
+  resizeOptions,
+  ...imgProps
+}: PresignedImageProps) => {
+  const { data: presignedUrl } = useQuery({
+    queryKey: ["dream-thumbnail", dreamUuid, mediaType],
+    queryFn: () => fetchThumbnailUrl(dreamUuid, mediaType),
+    staleTime: Infinity,
+  });
 
   const imageUrl = useImage(presignedUrl, resizeOptions);
 
   if (!imageUrl) return null;
-  return <img ref={ref} src={imageUrl} {...imgProps} />;
-});
-
-PresignedImage.displayName = "PresignedImage";
+  return <img src={imageUrl} {...imgProps} />;
+};

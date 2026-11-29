@@ -26,14 +26,12 @@ const invalidateInvite = ({ id }: MutateFunctionParams) => {
 export const useInvalidateInvite = (id: number) => {
   const queryClient = useQueryClient();
 
-  return useMutation<ApiResponse<{ invite: Invite }>, Error>(
-    invalidateInvite({ id }),
-    {
-      mutationKey: [INVALIDATE_INVITE_MUTATION_KEY],
-      onSuccess: () => {
-        // Invalidate and refetch the 'invites' query
-        queryClient.invalidateQueries([INVITES_QUERY_KEY]);
-      },
+  return useMutation<ApiResponse<{ invite: Invite }>, Error>({
+    mutationFn: invalidateInvite({ id }),
+    mutationKey: [INVALIDATE_INVITE_MUTATION_KEY],
+    onSuccess: () => {
+      // Invalidate and refetch the 'invites' query
+      queryClient.invalidateQueries({ queryKey: [INVITES_QUERY_KEY] });
     },
-  );
+  });
 };

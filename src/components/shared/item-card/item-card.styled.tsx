@@ -112,7 +112,7 @@ export const StyledItemCard = styled.li<{
     -webkit-touch-callout: none;
   }
 
-  :hover {
+  &:hover {
     background-color: ${(props) => props.theme.colorBackgroundSecondary};
   }
 `;

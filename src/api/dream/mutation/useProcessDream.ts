@@ -27,10 +27,8 @@ const processDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useProcessDream = (uuid?: string) => {
-  return useMutation<ApiResponse<{ dream: Dream }>, Error>(
-    processDream({ uuid }),
-    {
-      mutationKey: [PROCESS_DREAM_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ dream: Dream }>, Error>({
+    mutationFn: processDream({ uuid }),
+    mutationKey: [PROCESS_DREAM_MUTATION_KEY],
+  });
 };

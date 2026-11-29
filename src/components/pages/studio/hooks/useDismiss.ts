@@ -3,8 +3,8 @@ import { type RefObject, useEffect } from "react";
 type Options = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  containerRef: RefObject<HTMLElement>;
-  triggerRef: RefObject<HTMLElement>;
+  containerRef: RefObject<HTMLElement | null>;
+  triggerRef: RefObject<HTMLElement | null>;
 };
 
 export const useDismiss = ({

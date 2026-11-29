@@ -6,7 +6,7 @@ import type { ApiResponse } from "../../../types/api.types";
 import type { Playlist } from "../../../types/playlist.types";
 import { axiosClient } from "../../../client/axios.client";
 
-export const PLAYLISTS_QUERY_KEY = "getPlaylists";
+import { PLAYLISTS_QUERY_KEY } from "../playlist.keys";
 
 type QueryFunctionParams = {
   take: number;
@@ -47,11 +47,9 @@ export const usePlaylists = ({
     userUUID = user?.uuid;
   }
 
-  return useQuery<PlaylistsResponse, Error>(
-    [PLAYLISTS_QUERY_KEY, userUUID, page, search, take],
-    () => getPlaylists({ take, skip, userUUID, search }),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<PlaylistsResponse, Error>({
+    queryKey: [PLAYLISTS_QUERY_KEY, userUUID, page, search, take],
+    queryFn: () => getPlaylists({ take, skip, userUUID, search }),
+    enabled: Boolean(user),
+  });
 };

@@ -26,12 +26,17 @@ const UserVotedDreams: React.FC<UserVotedDreamsProps> = ({
   const { t } = useTranslation();
   const theme = useTheme();
 
-  const { data, isLoading, isRefetching, fetchNextPage, hasNextPage } =
-    useInfiniteUserVotedDreams({
-      userUUID,
-      type,
-      search,
-    });
+  const {
+    data,
+    isPending: isLoading,
+    isRefetching,
+    fetchNextPage,
+    hasNextPage,
+  } = useInfiniteUserVotedDreams({
+    userUUID,
+    type,
+    search,
+  });
 
   const dreams = useMemo(
     () => data?.pages.flatMap((page) => page.data?.dreams ?? []) ?? [],

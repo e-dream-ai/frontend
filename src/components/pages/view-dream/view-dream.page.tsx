@@ -1,6 +1,6 @@
 import {
   useDreamProgress,
-  DREAM_PROGRESS_QUERY_KEY,
+  getDreamProgressQueryKey,
 } from "@infinidream/shared/hooks/useDreamProgress";
 import { DreamProgress } from "@infinidream/shared/components/dream-progress/dream-progress";
 import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
@@ -8,11 +8,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useDeleteDream } from "@/api/dream/mutation/useDeleteDream";
 import { useUpdateDream } from "@/api/dream/mutation/useUpdateDream";
 import { useUpdateThumbnailDream } from "@/api/dream/mutation/useUpdateThumbnailDream";
-import {
-  DREAM_QUERY_KEY,
-  useDream,
-} from "@infinidream/shared/api/dream/query/useDream";
-import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
+import { useDream } from "@infinidream/shared/api/dream/query/useDream";
 import queryClient from "@infinidream/shared/api/query-client";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { Button, ItemCard, ItemCardList, Row } from "@/components/shared";
@@ -37,6 +33,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import type { Id } from "react-toastify";
 import router from "@/routes/router";
 import UpdateDreamSchema, {
   UpdateDreamFormValues,
@@ -121,6 +118,8 @@ import { useModels } from "@infinidream/shared/api/model/query/useModels";
 import { estimateUnitCostUsd } from "@infinidream/shared/utils/model-cost.util";
 import { useCreditGuard } from "@infinidream/shared/hooks/useCreditGuard";
 import { CostEstimate } from "@infinidream/shared/components/cost-estimate/cost-estimate";
+import { dreamKeys } from "@infinidream/shared/api/dream/dream.keys";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
 
 type Params = { uuid: string };
 
@@ -205,7 +204,7 @@ const formatDreamError = (error?: string | null): string => {
 };
 
 const updateToast = (
-  toastId: React.ReactText,
+  toastId: Id,
   type: "success" | "error",
   message: string,
 ) => {
@@ -244,7 +243,7 @@ const ViewDreamPage: React.FC = () => {
   const unvoteMutation = useUnvoteDream(uuid);
   const remixDreamMutation = useCreateDreamFromPrompt();
 
-  const { data, isLoading: isDreamLoading, refetch, isError } = useDream(uuid);
+  const { data, isPending: isDreamLoading, refetch, isError } = useDream(uuid);
 
   const { data: voteData, refetch: refetchVote } = useDreamVote(uuid);
 
@@ -310,7 +309,7 @@ const ViewDreamPage: React.FC = () => {
     };
   }, [dream, refetch]);
 
-  const { mutate: mutateDream, isLoading: isLoadingDreamMutation } =
+  const { mutate: mutateDream, isPending: isLoadingDreamMutation } =
     useUpdateDream(uuid);
   const processDreamMutation = useProcessDream(uuid);
   const cancelDreamMutation = useCancelDream(uuid);
@@ -321,9 +320,9 @@ const ViewDreamPage: React.FC = () => {
   const { mutate: mutateDeletePlaylistItem } = useDeletePlaylistItem();
   const {
     mutate: mutateThumbnailDream,
-    isLoading: isLoadingThumbnailDreamMutation,
+    isPending: isLoadingThumbnailDreamMutation,
   } = useUpdateThumbnailDream(uuid);
-  const { mutate: mutateDeleteDream, isLoading: isLoadingDeleteDreamMutation } =
+  const { mutate: mutateDeleteDream, isPending: isLoadingDeleteDreamMutation } =
     useDeleteDream(uuid);
 
   const { isAllowedTo } = useContext(PermissionContext);
@@ -335,7 +334,7 @@ const ViewDreamPage: React.FC = () => {
 
   const {
     mutateAsync: processReportMutateAsync,
-    isLoading: isProcessingReport,
+    isPending: isProcessingReport,
   } = useUpdateReport();
 
   const formMethods = useForm<UpdateDreamFormValues>({
@@ -510,7 +509,7 @@ const ViewDreamPage: React.FC = () => {
       onSuccess: (data) => {
         const dream = data?.data?.dream;
         if (data.success) {
-          queryClient.setQueryData([DREAM_QUERY_KEY, dream?.uuid], data);
+          queryClient.setQueryData(dreamKeys.detail(dream?.uuid), data);
           toast.success(t("page.view_dream.dream_updated_successfully"));
           setEditingDreamUuid(null);
         } else {
@@ -548,7 +547,7 @@ const ViewDreamPage: React.FC = () => {
                 return;
               }
               queryClient.setQueryData<ApiResponse<{ dream: Dream }>>(
-                [DREAM_QUERY_KEY, uuid],
+                dreamKeys.detail(uuid),
                 (oldData) => {
                   if (!oldData?.data?.dream) return oldData;
                   const newPlaylistItems =
@@ -614,7 +613,7 @@ const ViewDreamPage: React.FC = () => {
       !dream ||
       dream.uuid !== uuid ||
       !showRemixButton ||
-      remixDreamMutation.isLoading
+      remixDreamMutation.isPending
     ) {
       return;
     }
@@ -639,7 +638,7 @@ const ViewDreamPage: React.FC = () => {
         return;
       }
 
-      queryClient.setQueryData([DREAM_QUERY_KEY, newDream.uuid], response);
+      queryClient.setQueryData(dreamKeys.detail(newDream.uuid), response);
       closeModal();
       setEditingDreamUuid(newDream.uuid);
       navigate(`${ROUTES.VIEW_DREAM}/${newDream.uuid}`);
@@ -749,9 +748,13 @@ const ViewDreamPage: React.FC = () => {
       if (response?.success) {
         toast.success(`${t("page.view_dream.dream_processing_successfully")}`);
         setTumbnail(undefined);
-        void queryClient.invalidateQueries([DREAM_PROGRESS_QUERY_KEY, uuid]);
+        void queryClient.invalidateQueries({
+          queryKey: getDreamProgressQueryKey(uuid),
+        });
         refetch();
-        queryClient.invalidateQueries([USER_QUERY_KEY, user?.uuid]);
+        queryClient.invalidateQueries({
+          queryKey: userKeys.detail(user?.uuid),
+        });
         closeModal();
       } else {
         toast.error(`${t("page.view_dream.error_processing_dream")}`);
@@ -773,7 +776,9 @@ const ViewDreamPage: React.FC = () => {
       }
 
       setTumbnail(undefined);
-      void queryClient.invalidateQueries([DREAM_PROGRESS_QUERY_KEY, uuid]);
+      void queryClient.invalidateQueries({
+        queryKey: getDreamProgressQueryKey(uuid),
+      });
       closeModal();
 
       if (!response.data?.jobFound) {
@@ -791,7 +796,7 @@ const ViewDreamPage: React.FC = () => {
       const cancelledStatus = response.data.dream?.status;
       if (cancelledStatus) {
         queryClient.setQueryData<ApiResponse<{ dream: Dream }>>(
-          [DREAM_QUERY_KEY, uuid],
+          dreamKeys.detail(uuid),
           (oldData) =>
             oldData?.data?.dream
               ? {
@@ -952,7 +957,7 @@ const ViewDreamPage: React.FC = () => {
         isOpen={activeModal === "remix"}
         onCancel={closeModal}
         onConfirm={handleRemixDream}
-        isConfirming={remixDreamMutation.isLoading}
+        isConfirming={remixDreamMutation.isPending}
         title={t("page.view_dream.remix")}
         confirmText={t("page.view_dream.remix")}
         text={<Text>{t("page.view_dream.remix_confirm")}</Text>}
@@ -965,7 +970,7 @@ const ViewDreamPage: React.FC = () => {
         isOpen={activeModal === "process"}
         onCancel={closeModal}
         onConfirm={onConfirmProcessDream}
-        isConfirming={processDreamMutation.isLoading}
+        isConfirming={processDreamMutation.isPending}
         title={t("page.view_dream.confirm_process_modal_title")}
         text={
           <Text>
@@ -984,7 +989,7 @@ const ViewDreamPage: React.FC = () => {
         isOpen={activeModal === "cancel"}
         onCancel={closeModal}
         onConfirm={onConfirmCancelDream}
-        isConfirming={cancelDreamMutation.isLoading}
+        isConfirming={cancelDreamMutation.isPending}
         title={t("page.view_dream.confirm_cancel_modal_title")}
         text={
           <Text>
@@ -1221,7 +1226,7 @@ const ViewDreamPage: React.FC = () => {
                                   type="button"
                                   mx="2"
                                   after={<FontAwesomeIcon icon={faEye} />}
-                                  isLoading={getDreamPreviewMutation.isLoading}
+                                  isLoading={getDreamPreviewMutation.isPending}
                                   onClick={handleGetPreview}
                                 >
                                   {t("page.view_dream.preview")}{" "}
@@ -1232,7 +1237,7 @@ const ViewDreamPage: React.FC = () => {
                                 mx="2"
                                 buttonType="danger"
                                 after={<FontAwesomeIcon icon={faTimes} />}
-                                isLoading={cancelDreamMutation.isLoading}
+                                isLoading={cancelDreamMutation.isPending}
                                 onClick={() => openModal("cancel")}
                               >
                                 {t("page.view_dream.cancel")}{" "}
@@ -1246,7 +1251,7 @@ const ViewDreamPage: React.FC = () => {
                               type="button"
                               mx="2"
                               after={<FontAwesomeIcon icon={faGears} />}
-                              isLoading={processDreamMutation.isLoading}
+                              isLoading={processDreamMutation.isPending}
                               onClick={() => {
                                 if (guardOverBudget()) return;
                                 openModal("process");
@@ -1276,7 +1281,7 @@ const ViewDreamPage: React.FC = () => {
                           type="button"
                           ml="2"
                           after={<FontAwesomeIcon icon={faCopy} />}
-                          isLoading={remixDreamMutation.isLoading}
+                          isLoading={remixDreamMutation.isPending}
                           onClick={() => openModal("remix")}
                         >
                           {t("page.view_dream.remix")}

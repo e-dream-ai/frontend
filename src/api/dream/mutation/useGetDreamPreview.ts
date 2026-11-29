@@ -27,7 +27,8 @@ export const useGetDreamPreview = (uuid?: string) => {
       preview_frame: string | null;
     }>,
     Error
-  >(getDreamPreview({ uuid }), {
+  >({
+    mutationFn: getDreamPreview({ uuid }),
     mutationKey: [GET_DREAM_PREVIEW_MUTATION_KEY],
   });
 };

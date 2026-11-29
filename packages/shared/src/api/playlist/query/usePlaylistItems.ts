@@ -1,17 +1,19 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
 import { JSON_HEADERS } from "../../../constants/auth.constants";
 import type { PlaylistItem } from "../../../types/playlist.types";
 import type { ApiResponse } from "../../../types/api.types";
 import { axiosClient } from "../../../client/axios.client";
 import useAuth from "../../../hooks/useAuth";
-import { nextPageByCount } from "../../shared/pagination";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "../../shared/pagination";
 import type { PlaylistPagesParams } from "./playlist-pages";
-import { fetchPlaylistPage, playlistPagesKey } from "./playlist-pages";
+import { fetchPlaylistPage } from "./playlist-pages";
 
-export const PLAYLIST_ITEMS_QUERY_KEY = "getPlaylistItems";
+import { playlistKeys } from "../playlist.keys";
 
 type PlaylistItemsData = { items: PlaylistItem[]; totalCount: number };
-type PlaylistItemsPage = ApiResponse<PlaylistItemsData>;
+export type PlaylistItemsPage = ApiResponse<PlaylistItemsData>;
 
 export const fetchAllPlaylistItems = async (
   uuid: string,
@@ -30,9 +32,9 @@ export const usePlaylistItems = ({
 }: PlaylistPagesParams) => {
   const { user } = useAuth();
 
-  return useInfiniteQuery<PlaylistItemsPage, Error>(
-    playlistPagesKey(PLAYLIST_ITEMS_QUERY_KEY, uuid, search, order),
-    ({ pageParam = 0, signal }) =>
+  return usePagedInfiniteQuery<PlaylistItemsPage, Error>({
+    queryKey: playlistKeys.items(uuid, { search, order }),
+    queryFn: ({ pageParam, signal }) =>
       fetchPlaylistPage<PlaylistItemsData>({
         segment: "items",
         fallbackMessage: "Could not load playlist items",
@@ -42,13 +44,11 @@ export const usePlaylistItems = ({
         order,
         signal,
       }),
-    {
-      enabled: Boolean(user) && Boolean(uuid),
-      getNextPageParam: nextPageByCount<PlaylistItemsPage>(
-        (page) => page.data?.items?.length ?? 0,
-        (page) => page.data?.totalCount ?? 0,
-        { stopOnEmptyPage: true },
-      ),
-    },
-  );
+    enabled: Boolean(user) && Boolean(uuid),
+    getNextPageParam: nextPageByCount<PlaylistItemsPage>(
+      (page) => page.data?.items?.length ?? 0,
+      (page) => page.data?.totalCount ?? 0,
+      { stopOnEmptyPage: true },
+    ),
+  });
 };

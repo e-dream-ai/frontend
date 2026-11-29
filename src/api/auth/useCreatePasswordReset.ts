@@ -18,12 +18,10 @@ const createPasswordReset = async (values: CreatePasswordResetFormValues) => {
 };
 
 export const useCreatePasswordReset = () => {
-  return useMutation<ApiResponse<User>, Error, CreatePasswordResetFormValues>(
-    createPasswordReset,
-    {
-      mutationKey: [CREATE_PASSWORD_RESET_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<User>, Error, CreatePasswordResetFormValues>({
+    mutationFn: createPasswordReset,
+    mutationKey: [CREATE_PASSWORD_RESET_MUTATION_KEY],
+  });
 };
 
 export default useCreatePasswordReset;

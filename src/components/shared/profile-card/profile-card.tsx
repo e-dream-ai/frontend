@@ -2,7 +2,6 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import queryClient from "@infinidream/shared/api/query-client";
 import { useUpdateUser } from "@/api/user/mutation/useUpdateUser";
 import { useUpdateUserAvatar } from "@/api/user/mutation/useUpdateUserAvatar";
-import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
 import { PROFILE_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import { ROLES_NAMES } from "@infinidream/shared/constants/role.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -77,6 +76,7 @@ import router from "@/routes/router";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { joinPaths } from "@infinidream/shared/utils/router.util";
 import { filterNsfwOption } from "@/utils/select.util";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
 
 type ProfileDetailsProps = {
   user?: Omit<User, "token">;
@@ -327,12 +327,12 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
   const isUserAdmin = useMemo(() => isAdmin(authUser as User), [authUser]);
   const [roleSearch, setRoleSearch] = useState<string>("");
 
-  const { isLoading: isLoadingUpdateUser, mutate: mutateUpdateUser } =
+  const { isPending: isLoadingUpdateUser, mutate: mutateUpdateUser } =
     useUpdateUser({ uuid: user?.uuid });
-  const { isLoading: isLoadingUpdateAvatar, mutate: mutateUpdateAvatar } =
+  const { isPending: isLoadingUpdateAvatar, mutate: mutateUpdateAvatar } =
     useUpdateUserAvatar({ uuid: user?.uuid });
 
-  const { data: rolesData, isLoading: isRolesLoading } = useRoles({
+  const { data: rolesData, isPending: isRolesLoading } = useRoles({
     search: roleSearch,
   });
 
@@ -464,7 +464,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
     mutateUpdateUser(data, {
       onSuccess: async (response) => {
         if (response.success) {
-          await queryClient.refetchQueries([USER_QUERY_KEY, user?.uuid]);
+          await queryClient.refetchQueries({
+            queryKey: userKeys.detail(user?.uuid),
+          });
 
           if (authUser?.id === user?.id) {
             await authenticateUser();

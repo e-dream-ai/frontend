@@ -19,7 +19,7 @@ export const ForgotPasswordModal: React.FC<{
   const { t } = useTranslation();
   const { hideModal } = useModal();
   const handleHideModal = () => hideModal(ModalsKeys.FORGOT_PASSWORD_MODAL);
-  const { mutate, isLoading } = useCreatePasswordReset();
+  const { mutate, isPending: isLoading } = useCreatePasswordReset();
 
   const {
     register,

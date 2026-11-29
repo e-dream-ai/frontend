@@ -28,7 +28,8 @@ export const useAbortMultipartUpload = () => {
     ApiResponse<{ dream: Dream }>,
     Error,
     AbortMultipartUploadFormValues
-  >(abortMultipartUpload(), {
+  >({
+    mutationFn: abortMultipartUpload(),
     mutationKey: [ABORT_MULTIPART_UPLOAD_MUTATION_KEY],
   });
 };

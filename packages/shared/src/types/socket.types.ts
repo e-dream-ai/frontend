@@ -16,10 +16,3 @@ export type EmitEvents = {
   [PING_REDIS_EVENT]: () => void;
   web_client_status: (data: { active: boolean }) => void;
 };
-
-export type EmitListener = {
-  [Ev in keyof EmitEvents]: (
-    event: Ev,
-    ...args: Parameters<EmitEvents[Ev]>
-  ) => void;
-}[keyof EmitEvents];

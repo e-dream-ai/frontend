@@ -26,11 +26,12 @@ export const useUpdateFeature = () => {
     ApiResponse<{ feature: Feature }>,
     Error,
     UpdateFeatureRequestValues
-  >(updateFeature(), {
+  >({
+    mutationFn: updateFeature(),
     mutationKey: [UPDATE_FEATURE_MUTATION_KEY],
     onSuccess: () => {
       // Invalidate and refetch the 'invites' query
-      queryClient.invalidateQueries([FEATURES_QUERY_KEY]);
+      queryClient.invalidateQueries({ queryKey: [FEATURES_QUERY_KEY] });
     },
   });
 };

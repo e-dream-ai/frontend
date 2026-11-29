@@ -3,6 +3,7 @@ import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 
 export const ToastRow = styled.div`
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   gap: 12px;

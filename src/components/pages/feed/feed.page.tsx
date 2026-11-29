@@ -77,7 +77,7 @@ export const FeedPage: React.FC = () => {
 
   const {
     data: feedData,
-    isLoading: isFeedLoading,
+    isPending: isFeedLoading,
     fetchNextPage: fetchNextFeedPage,
     hasNextPage: hasNextFeedPage,
     isFetchingNextPage,
@@ -110,7 +110,7 @@ export const FeedPage: React.FC = () => {
 
   const {
     data: usersData,
-    isLoading: isUsersLoading,
+    isPending: isUsersLoading,
     fetchNextPage: fetchNextUsersPage,
     hasNextPage: hasNextUsersPage,
   } = useInfiniteUsers({

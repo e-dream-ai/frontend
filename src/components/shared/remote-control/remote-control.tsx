@@ -59,6 +59,7 @@ import { usePlaybackStore } from "@/stores/playback.store";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { ReportDreamModal } from "@/components/modals/report-dream.modal";
 import { toast } from "react-toastify";
+import { useCurrentDream } from "@infinidream/shared/api/dream/query/useCurrentDream";
 
 const formatTimecode = (s: number): string => {
   if (!Number.isFinite(s) || s < 0) return "--:--.--";
@@ -86,16 +87,16 @@ const isTypingTarget = (target: EventTarget | null): boolean => {
 export const RemoteControl: React.FC = () => {
   const { t } = useTranslation();
   const { emit, connectedDevicesCount, hasWebPlayer } = useSocket();
+  const { user } = useAuth();
   const {
-    user,
-    currentDream: authCurrentDream,
-    isLoadingCurrentDream: authLoading,
+    currentDream: queriedDream,
+    isLoadingCurrentDream: isQueriedDreamLoading,
     refreshCurrentDream,
-  } = useAuth();
+  } = useCurrentDream();
   const storeDream = usePlaybackStore((s) => s.currentDream);
   const storeIsLoading = usePlaybackStore((s) => s.isLoadingCurrentDream);
-  const currentDream = storeDream ?? authCurrentDream;
-  const isLoadingCurrentDream = storeIsLoading || authLoading;
+  const currentDream = storeDream ?? queriedDream;
+  const isLoadingCurrentDream = storeIsLoading || isQueriedDreamLoading;
   const {
     isWebClientActive,
     isCreditOverlayVisible,
@@ -126,10 +127,10 @@ export const RemoteControl: React.FC = () => {
   );
 
   useEffect(() => {
-    if (user && !authCurrentDream && !authLoading && refreshCurrentDream) {
+    if (user && !queriedDream && !isQueriedDreamLoading) {
       void refreshCurrentDream();
     }
-  }, [user, authCurrentDream, authLoading, refreshCurrentDream]);
+  }, [user, queriedDream, isQueriedDreamLoading, refreshCurrentDream]);
 
   const title = currentDream?.name ?? t("components.current_dream.title");
   const artist = currentDream?.user?.name ?? t("common.unknown_author");

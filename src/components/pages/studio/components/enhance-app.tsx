@@ -12,7 +12,6 @@ import type { PlaylistSummary } from "../hooks/useUserPlaylists";
 import { useEnhanceStore } from "@/stores/enhance.store";
 import type { EditorProjectPlaylistRef } from "@infinidream/shared/types/editor-project.types";
 import {
-  PLAYLIST_QUERY_KEY,
   playlistQueryOptions,
   usePlaylist,
 } from "@infinidream/shared/api/playlist/query/usePlaylist";
@@ -58,6 +57,7 @@ import {
   SpinningIcon,
   TitleRow,
 } from "./enhance-app.styled";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 type Props = {
   playlist: EditorProjectPlaylistRef | null;
@@ -129,9 +129,9 @@ export const EnhanceApp: React.FC<Props> = ({ playlist, onCreated }) => {
   const name = nameOverride ?? "";
   const isNoOp = isNoOpEnhance(upscaleFactor, interpolationFactor);
   const isBusy =
-    createEnhancePlaylist.isLoading ||
-    updatePlaylist.isLoading ||
-    runPlaylist.isLoading;
+    createEnhancePlaylist.isPending ||
+    updatePlaylist.isPending ||
+    runPlaylist.isPending;
   const canRun = Boolean(selected) && !isNoOp && !isBusy;
   const canCreate = canRun && name.trim().length > 0;
 
@@ -209,11 +209,12 @@ export const EnhanceApp: React.FC<Props> = ({ playlist, onCreated }) => {
       );
 
       await Promise.all([
-        queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, playlist.uuid]),
-        queryClient.invalidateQueries([
-          ENHANCE_RUN_PREVIEW_QUERY_KEY,
-          playlist.uuid,
-        ]),
+        queryClient.invalidateQueries({
+          queryKey: playlistKeys.detail(playlist.uuid),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [ENHANCE_RUN_PREVIEW_QUERY_KEY, playlist.uuid],
+        }),
       ]);
     } catch (err) {
       Bugsnag.notify(err as Error);

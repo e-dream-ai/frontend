@@ -27,13 +27,11 @@ export const useModels = <TData = ModelsResponse>({
   select,
 }: HookParams<TData> = {}) => {
   const { user } = useAuth();
-  return useQuery<ModelsResponse, Error, TData>(
-    [MODELS_QUERY_KEY, mediaType ?? "all"],
-    () => getModels(mediaType),
-    {
-      enabled: Boolean(user),
-      staleTime: Infinity,
-      select,
-    },
-  );
+  return useQuery<ModelsResponse, Error, TData>({
+    queryKey: [MODELS_QUERY_KEY, mediaType ?? "all"],
+    queryFn: () => getModels(mediaType),
+    enabled: Boolean(user),
+    staleTime: Infinity,
+    select,
+  });
 };

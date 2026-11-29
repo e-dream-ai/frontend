@@ -25,7 +25,7 @@ export const KeyframeSelect = ({
 }: KeyframeSelectProps) => {
   const [keyframeSearch, setKeyframeSearch] = useState<string>("");
 
-  const { data: keyframesData, isLoading: isKeyframesLoading } = useKeyframes({
+  const { data: keyframesData, isPending: isKeyframesLoading } = useKeyframes({
     search: keyframeSearch,
   });
 

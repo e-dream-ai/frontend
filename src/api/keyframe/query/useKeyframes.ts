@@ -45,9 +45,9 @@ export const useKeyframes = ({
   const skip = page * take;
   const { user } = useAuth();
   return useQuery<ApiResponse<{ keyframes: Keyframe[]; count: number }>, Error>(
-    [KEYFRAMES_QUERY_KEY, page, search, take],
-    getKeyframes({ take, skip, search }),
     {
+      queryKey: [KEYFRAMES_QUERY_KEY, page, search, take],
+      queryFn: getKeyframes({ take, skip, search }),
       enabled: Boolean(user),
     },
   );

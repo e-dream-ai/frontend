@@ -12,7 +12,7 @@ import socketIO from "socket.io-client";
 import useAuth from "../hooks/useAuth";
 import { SOCKET_URL } from "../constants/api.constants";
 import { SOCKET_AUTH_ERROR_MESSAGES } from "../constants/auth.constants";
-import type { EmitEvents, EmitListener } from "../types/socket.types";
+import type { EmitEvents } from "../types/socket.types";
 
 type SocketContextType = {
   socket?: Socket | null;
@@ -23,8 +23,6 @@ type SocketContextType = {
     ev: Ev,
     ...args: Parameters<EmitEvents[Ev]>
   ) => void;
-  addEmitListener: (listener: EmitListener) => void;
-  removeEmitListener: (listener: EmitListener) => void;
 };
 
 export const SocketContext = createContext<SocketContextType>(
@@ -69,16 +67,14 @@ export const SocketProvider: React.FC<{
   const [hasWebPlayer, setHasWebPlayer] = useState<boolean>(false);
 
   // ref to save socket instance
-  const socketRef = useRef<Socket | null>();
+  const socketRef = useRef<Socket | null | undefined>(undefined);
 
   // latest cookie-refresh handler, called from the stable socket listeners
-  const refreshAuthRef = useRef<() => void>();
+  const refreshAuthRef = useRef<(() => void) | undefined>(undefined);
 
   // guards so re-auth can't run concurrently or too often
   const reauthInFlight = useRef(false);
   const lastReauthAt = useRef(0);
-
-  const emitListeners = React.useRef<Set<EmitListener>>(new Set());
 
   const generateSocketInstance = useCallback(() => {
     const newSocket = socketIO(`${SOCKET_URL}/${REMOTE_CONTROL_NAMESPACE}`, {
@@ -157,25 +153,11 @@ export const SocketProvider: React.FC<{
     socket.connect();
   }, []);
 
-  const addEmitListener = useCallback((listener: EmitListener) => {
-    emitListeners.current.add(listener);
-  }, []);
-
-  const removeEmitListener = useCallback((listener: EmitListener) => {
-    emitListeners.current.delete(listener);
-  }, []);
-
   const emit = useCallback(
     <Ev extends keyof EmitEvents>(
       ev: Ev,
       ...args: Parameters<EmitEvents[Ev]>
     ) => {
-      // notify listeners
-      emitListeners.current.forEach((listener) => {
-        // @ts-expect-error unknonw type error on args
-        listener(ev, ...args);
-      });
-      // emit to socket
       socketRef.current?.emit(ev, ...args);
     },
     [],
@@ -220,18 +202,8 @@ export const SocketProvider: React.FC<{
       connectedDevicesCount,
       hasWebPlayer,
       emit,
-      addEmitListener,
-      removeEmitListener,
     }),
-    [
-      socket,
-      isConnected,
-      connectedDevicesCount,
-      hasWebPlayer,
-      emit,
-      addEmitListener,
-      removeEmitListener,
-    ],
+    [socket, isConnected, connectedDevicesCount, hasWebPlayer, emit],
   );
 
   return (

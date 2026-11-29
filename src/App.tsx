@@ -6,7 +6,6 @@ import { RouterProvider } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import { router } from "@/routes/router";
 import TagManager from "react-gtm-module";
-import "react-toastify/dist/ReactToastify.css";
 
 const App = () => {
   /**
@@ -33,6 +32,8 @@ const App = () => {
         theme="dark"
         position="bottom-right"
         autoClose={AUTO_CLOSE_MS}
+        closeOnClick
+        draggable
       />
       <RouterProvider router={router} />
     </>

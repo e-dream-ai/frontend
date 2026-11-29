@@ -32,10 +32,8 @@ type HookProps = {
 };
 
 export const useGenerateApiKey = ({ uuid }: HookProps) => {
-  return useMutation<ApiResponse<{ apikey: ApiKey }>, Error>(
-    generateApiKey({ uuid }),
-    {
-      mutationKey: [GENERATE_APIKEY_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ apikey: ApiKey }>, Error>({
+    mutationFn: generateApiKey({ uuid }),
+    mutationKey: [GENERATE_APIKEY_MUTATION_KEY],
+  });
 };

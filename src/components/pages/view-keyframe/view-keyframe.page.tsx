@@ -69,27 +69,27 @@ export const ViewKeyframePage = () => {
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] =
     useState<boolean>(false);
 
-  const { data, isLoading: isKeyframeLoading, isError } = useKeyframe(uuid);
+  const { data, isPending: isKeyframeLoading, isError } = useKeyframe(uuid);
   const keyframe = data?.data?.keyframe;
   const imageUrl = useImage(keyframe?.image, {
     width: 500,
     fit: "cover",
   });
 
-  const { data: usersData, isLoading: isUsersLoading } = useUsers({
+  const { data: usersData, isPending: isUsersLoading } = useUsers({
     search: userSearch,
   });
 
   const updateKeyframeMutation = useUpdateKeyframe();
   const updateImageKeyframeMutation = useUpdateImageKeyframe();
-  const { mutate: mutateDeleteKeyframe, isLoading: isLoadingDeleteKeyframe } =
+  const { mutate: mutateDeleteKeyframe, isPending: isLoadingDeleteKeyframe } =
     useDeleteKeyframe();
   const deleteImageKeyframeMutation = useDeleteImageKeyframe();
 
   const isLoading =
-    updateKeyframeMutation.isLoading ||
+    updateKeyframeMutation.isPending ||
     updateImageKeyframeMutation.isLoading ||
-    deleteImageKeyframeMutation.isLoading;
+    deleteImageKeyframeMutation.isPending;
 
   const usersOptions = (usersData?.data?.users ?? [])
     .filter((user) => user.name)

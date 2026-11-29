@@ -32,10 +32,8 @@ const updateUserAvatar = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useUpdateUserAvatar = ({ uuid }: { uuid?: string }) => {
-  return useMutation<ApiResponse<{ user: User }>, Error, FileFormValues>(
-    updateUserAvatar({ uuid }),
-    {
-      mutationKey: [UPDATE_USER_AVATAR_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ user: User }>, Error, FileFormValues>({
+    mutationFn: updateUserAvatar({ uuid }),
+    mutationKey: [UPDATE_USER_AVATAR_MUTATION_KEY],
+  });
 };

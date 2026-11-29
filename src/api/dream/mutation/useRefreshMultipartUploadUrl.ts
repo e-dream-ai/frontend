@@ -41,7 +41,8 @@ export const useRefreshMultipartUploadUrl = ({
     ApiResponse<RefreshMultipartUpload>,
     Error,
     RefreshMultipartUploadUrlFormValues
-  >(refreshMultipartUploadUrl({ cancelTokenSource }), {
+  >({
+    mutationFn: refreshMultipartUploadUrl({ cancelTokenSource }),
     mutationKey: [REFRESH_MULTIPART_UPLOAD_URL_MUTATION_KEY],
   });
 };

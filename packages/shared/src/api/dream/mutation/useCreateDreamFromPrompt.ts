@@ -33,10 +33,11 @@ export const useCreateDreamFromPrompt = () => {
     ApiResponse<{ dream: Dream }>,
     Error,
     CreateDreamFromPromptParams
-  >(createDreamFromPrompt, {
+  >({
+    mutationFn: createDreamFromPrompt,
     mutationKey: ["createDreamFromPrompt"],
     onSuccess: () => {
-      queryClient.invalidateQueries([MY_DREAMS_QUERY_KEY]);
+      queryClient.invalidateQueries({ queryKey: [MY_DREAMS_QUERY_KEY] });
     },
   });
 };

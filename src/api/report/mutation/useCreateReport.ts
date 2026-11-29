@@ -29,7 +29,5 @@ export const useCreateReport = () => {
     ApiResponse<{ report: Report }>,
     Error,
     CreateReportFormRequest
-  >(createReport(), {
-    mutationKey: [CREATE_REPORT_MUTATION_KEY],
-  });
+  >({ mutationFn: createReport(), mutationKey: [CREATE_REPORT_MUTATION_KEY] });
 };

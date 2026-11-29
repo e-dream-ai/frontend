@@ -10,7 +10,7 @@ export type GroupedFeedResponse = {
 };
 
 type GroupedFeedPage = ApiResponse<GroupedFeedResponse>;
-type GroupedFeedData = InfiniteData<GroupedFeedPage>;
+export type GroupedFeedData = InfiniteData<GroupedFeedPage>;
 
 export const getGroupedFeedNextPageParam = (
   lastPage: GroupedFeedPage,

@@ -43,7 +43,8 @@ export const useCompleteKeyframeImageMultipartUpload = ({
     ApiResponse<unknown>,
     Error,
     CompleteKeyframeImageMultipartUploadFormValues
-  >(completeKeyframeImageMultipartUpload({ cancelTokenSource }), {
+  >({
+    mutationFn: completeKeyframeImageMultipartUpload({ cancelTokenSource }),
     mutationKey: [COMPLETE_KEYFRAME_IMAGE_MULTIPART_UPLOAD_MUTATION_KEY],
   });
 };
