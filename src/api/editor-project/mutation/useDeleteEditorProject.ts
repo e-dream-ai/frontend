@@ -1,15 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { editorProjectKeys } from "@/api/editor-project/editor-project.keys";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { editorProjectKeys } from "@infinidream/shared/api/editor-project/editor-project.keys";
 
 export const DELETE_EDITOR_PROJECT_MUTATION_KEY = "deleteEditorProject";
 
 const deleteEditorProject = async (uuid: string) =>
   axiosClient
     .delete(`/v2/editor-projects/${uuid}`, {
-      headers: getRequestHeaders({ contentType: ContentType.json }),
+      headers: JSON_HEADERS,
     })
     .then((res) => res.data);
 

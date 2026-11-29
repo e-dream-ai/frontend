@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { PresignedPostRequest } from "@/types/dream.types";
-import { FILE_FORM } from "@/constants/file.constants";
+import { PresignedPostRequest } from "@infinidream/shared/types/dream.types";
+import { FILE_FORM } from "@infinidream/shared/constants/file.constants";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import axios from "axios";

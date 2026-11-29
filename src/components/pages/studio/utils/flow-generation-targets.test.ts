@@ -3,7 +3,7 @@ import type {
   FlowReferenceFrame,
   FlowTransition,
   TransitionStatus,
-} from "@/types/flow.types";
+} from "@infinidream/shared/types/flow.types";
 import {
   resolveGenerationTargets,
   resolveSelectedTargets,

@@ -7,7 +7,10 @@ import {
   transitionKey,
   type PersistedActionState,
 } from "./editor-project-state";
-import type { FlowReferenceFrame, FlowTransition } from "@/types/flow.types";
+import type {
+  FlowReferenceFrame,
+  FlowTransition,
+} from "@infinidream/shared/types/flow.types";
 
 const frame = (id: string): FlowReferenceFrame => ({
   id,

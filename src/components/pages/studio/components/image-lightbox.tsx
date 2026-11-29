@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
-import type { StudioImage } from "@/types/studio.types";
-import { PresignedImage } from "@/components/shared/presigned-image";
+import type { StudioImage } from "@infinidream/shared/types/studio.types";
+import { PresignedImage } from "@infinidream/shared/components/presigned-image/presigned-image";
 import { StudioLightbox } from "./studio-lightbox";
 import { ImageDetails } from "./image-details";
 

@@ -1,4 +1,7 @@
-import { isStudioImageModel, type ImageModel } from "@/types/studio.types";
+import {
+  isStudioImageModel,
+  type ImageModel,
+} from "@infinidream/shared/types/studio.types";
 
 /** How a reference frame was made, as far as its dream records it. */
 export type ImageOrigin =

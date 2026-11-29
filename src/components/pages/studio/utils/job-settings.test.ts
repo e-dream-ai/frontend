@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { VideoGenParams } from "../../../../types/studio.types";
+import type { VideoGenParams } from "@infinidream/shared/types/studio.types";
 import {
   settingsDiffer,
   settingsFromDreamPrompt,

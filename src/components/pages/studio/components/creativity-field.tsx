@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { OptionConstraint } from "@/types/model.types";
+import type { OptionConstraint } from "@infinidream/shared/types/model.types";
 import {
   FieldRow,
   FieldGroup,

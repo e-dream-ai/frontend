@@ -1,4 +1,4 @@
-import type { VideoModel } from "@/types/studio.types";
+import type { VideoModel } from "@infinidream/shared/types/studio.types";
 
 /** How each video model is named in the studio. */
 export const VIDEO_MODEL_LABELS: Record<VideoModel, string> = {

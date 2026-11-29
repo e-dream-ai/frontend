@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 import { Panel, Body } from "./select-modal.styled";
 
 export const ArchivedPanel = styled(Panel)`

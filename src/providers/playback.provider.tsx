@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect } from "react";
-import useSocket from "@/hooks/useSocket";
-import { NEW_REMOTE_CONTROL_EVENT } from "@/constants/remote-control.constants";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import { NEW_REMOTE_CONTROL_EVENT } from "@infinidream/shared/constants/remote-control.constants";
 import { usePlaybackStore } from "@/stores/playback.store";
-import useAuth from "@/hooks/useAuth";
-import { axiosClient } from "@/client/axios.client";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { Dream } from "@/types/dream.types";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { Dream } from "@infinidream/shared/types/dream.types";
 
 export const PlaybackSyncProvider: React.FC<{ children?: React.ReactNode }> = ({
   children,
@@ -22,11 +22,11 @@ export const PlaybackSyncProvider: React.FC<{ children?: React.ReactNode }> = ({
       const res = await axiosClient.get<{ data: { dream?: Dream } }>(
         `/v2/auth/dream/current`,
         {
-          headers: getRequestHeaders({ contentType: ContentType.json }),
+          headers: JSON_HEADERS,
         },
       );
       setCurrentDream(res?.data?.data?.dream);
-    } catch (_) {
+    } catch {
       // ignore
     } finally {
       setIsLoading(false);

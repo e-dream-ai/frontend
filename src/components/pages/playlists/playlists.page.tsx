@@ -4,10 +4,10 @@ import Container from "@/components/shared/container/container";
 import { Paginate } from "@/components/shared/paginate/paginate";
 import { Section } from "@/components/shared/section/section";
 import { Spinner } from "@/components/shared/spinner/spinner";
-import { PAGINATION } from "@/constants/pagination.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Playlist } from "@/types/playlist.types";
+import { Playlist } from "@infinidream/shared/types/playlist.types";
 import { usePaginateProps } from "@/hooks/usePaginateProps";
 
 const SECTION_ID = "playlists";

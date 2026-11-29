@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import {
   PREVIEW_FRAME_POLL_MS,
   useDreamPreviewFrame,
-} from "@/api/dream/query/useDreamPreviewFrame";
+} from "@infinidream/shared/api/dream/query/useDreamPreviewFrame";
 import type {
   DeforumClip,
   DeforumRender,
   DeforumRenderKind,
-} from "@/types/deforum.types";
+} from "@infinidream/shared/types/deforum.types";
 import { renderFrames } from "../utils/deforum-params";
 import {
   LiveCaption,

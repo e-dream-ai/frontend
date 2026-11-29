@@ -5,7 +5,7 @@ import {
   describePlaylistResolution,
   describeEnhanceResult,
 } from "./enhance-media";
-import type { PlaylistMediaSummary } from "../../../../types/playlist.types";
+import type { PlaylistMediaSummary } from "@infinidream/shared/types/playlist.types";
 
 const media = (
   overrides: Partial<PlaylistMediaSummary> = {},

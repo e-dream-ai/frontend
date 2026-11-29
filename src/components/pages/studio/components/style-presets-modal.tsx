@@ -1,9 +1,9 @@
 import React, { useDeferredValue, useMemo, useState } from "react";
 import { useStudioStore } from "@/stores/studio.store";
-import { useRecentItems } from "@/api/user/query/useRecentItems";
-import { useTouchRecentItem } from "@/api/user/mutation/useTouchRecentItem";
-import type { RecentItem } from "@/types/recent-item.types";
-import type { StylePreset } from "@/types/style-preset.types";
+import { useRecentItems } from "@infinidream/shared/api/user/query/useRecentItems";
+import { useTouchRecentItem } from "@infinidream/shared/api/user/mutation/useTouchRecentItem";
+import type { RecentItem } from "@infinidream/shared/types/recent-item.types";
+import type { StylePreset } from "@infinidream/shared/types/style-preset.types";
 import { useListStepper } from "../hooks/useListStepper";
 import { useStylePresets } from "../hooks/useStylePresets";
 import {

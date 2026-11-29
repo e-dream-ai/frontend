@@ -1,4 +1,4 @@
-import { DesktopClientProvider as DCP } from "@/context/desktop-client.context";
+import { DesktopClientProvider as DCP } from "@infinidream/shared/context/desktop-client.context";
 
 export const DesktopClientProvider: React.FC<{
   children?: React.ReactNode;

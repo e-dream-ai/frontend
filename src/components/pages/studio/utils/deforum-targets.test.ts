@@ -3,7 +3,7 @@ import type {
   DeforumClip,
   DeforumRender,
   DeforumRenderStatus,
-} from "@/types/deforum.types";
+} from "@infinidream/shared/types/deforum.types";
 import {
   deforumPlaylistDreams,
   latestRender,

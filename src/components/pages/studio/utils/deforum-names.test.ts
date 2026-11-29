@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DeforumClip } from "../../../../types/deforum.types";
+import type { DeforumClip } from "@infinidream/shared/types/deforum.types";
 import { deforumClipNames } from "./deforum-names";
 
 const clip = (...texts: string[]): DeforumClip =>

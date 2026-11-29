@@ -3,7 +3,9 @@ import { useEffect } from "react";
 import ReactGA from "react-ga4";
 import { StudioPage } from "./studio.page";
 
-export const StudioLayout = () => {
+export const StudioLayout: React.FC<{ notFound: React.ReactNode }> = ({
+  notFound,
+}) => {
   useEffect(() => {
     ReactGA.send({
       hitType: "pageview",
@@ -11,5 +13,5 @@ export const StudioLayout = () => {
     });
   }, []);
 
-  return <StudioPage />;
+  return <StudioPage notFound={notFound} />;
 };

@@ -1,4 +1,4 @@
-import type { ModelCatalogEntry } from "@/types/model.types";
+import type { ModelCatalogEntry } from "@infinidream/shared/types/model.types";
 
 type NegativePromptSupport =
   | { enabled: true; hint: null }

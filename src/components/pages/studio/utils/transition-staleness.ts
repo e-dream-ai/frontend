@@ -1,4 +1,7 @@
-import type { FlowTransition, TransitionSettings } from "@/types/flow.types";
+import type {
+  FlowTransition,
+  TransitionSettings,
+} from "@infinidream/shared/types/flow.types";
 import { fieldComparisonKey } from "./transition-field-values";
 
 /** Two settings snapshots describing the same render. LoRA compares by path. */

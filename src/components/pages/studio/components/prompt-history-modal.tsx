@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { useStudioStore } from "@/stores/studio.store";
-import { useModels } from "@/api/model/query/useModels";
-import { usePromptHistory } from "@/api/user/query/usePromptHistory";
-import { useTouchRecentItem } from "@/api/user/mutation/useTouchRecentItem";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useInfiniteScrollSentinel } from "@/hooks/useInfiniteScrollSentinel";
-import type { PromptHistorySort } from "@/types/prompt-history.types";
+import { useModels } from "@infinidream/shared/api/model/query/useModels";
+import { usePromptHistory } from "@infinidream/shared/api/user/query/usePromptHistory";
+import { useTouchRecentItem } from "@infinidream/shared/api/user/mutation/useTouchRecentItem";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
+import { useInfiniteScrollSentinel } from "@infinidream/shared/hooks/useInfiniteScrollSentinel";
+import type { PromptHistorySort } from "@infinidream/shared/types/prompt-history.types";
 import { useListStepper } from "../hooks/useListStepper";
 import { applyImageOrigin } from "../utils/apply-image-origin";
 import { imageSettings } from "../utils/image-prompt";

@@ -54,14 +54,26 @@ Husky + lint-staged runs on commit:
 | Global client state | React Context (8 contexts)               | Auth, socket, modals, permissions, video-js, desktop/web client, highlight |
 | Local client state  | Zustand (2 stores)                       | Studio session, playback sync                                              |
 
-### API Layer (`src/api/`)
+### Shared package (`packages/shared`)
+
+`@infinidream/shared` is a pnpm workspace package that holds the code studio and the main app both use. It lives under `packages/shared/src/` in these folders: `api`, `client`, `components`, `constants`, `context`, `hooks`, `icons`, `schemas`, `styles`, `types`, `utils`.
+
+- Import it by deep path to a file: `@infinidream/shared/api/auth/useLogout`. There are no barrel or `index.ts` files, and directory imports do not resolve.
+- It is source-only. Vite and vitest compile it, and there is no build step. Resolution goes through the `exports` field in `packages/shared/package.json`, not through a tsconfig path.
+- Code in `packages/` must never import app code. Inside the package use relative imports. `pnpm type-check` also compiles the package on its own (`packages/shared/tsconfig.json`), and an ESLint rule blocks `@/` and paths that leave the package.
+- Type-only imports in the package must use `import type` (ESLint enforces it).
+- A package that the shared code imports must be listed in `packages/shared/package.json` with the same version range as the root `package.json`.
+- The app injects app-specific behaviour into shared providers. `src/providers/auth.provider.tsx` passes `onLogin` (analytics), `onLogoutSuccess` and `onUnauthorized` (redirects) to the shared `AuthProvider`.
+- Use `JSON_HEADERS` from `constants/auth.constants` for JSON requests, and `useApiQuery(queryKey, url, options?)` for GET queries that need the logged-in check.
+
+### API Layer (`src/api/` and `packages/shared/src/api/`)
 
 Each domain (dream, auth, user, playlist, etc.) has:
 
 - `query/` — React Query `useQuery` hooks for reads
 - `mutation/` — React Query `useMutation` hooks for writes
 
-All use the shared Axios client (`src/client/axios.client.ts`) with cookie-based auth (`withCredentials: true`). HTTP interceptors handle 401 → logout.
+All use the shared Axios client (`packages/shared/src/client/axios.client.ts`) with cookie-based auth (`withCredentials: true`). HTTP interceptors handle 401 → logout.
 
 ### Provider Composition (`src/providers/providers.tsx`)
 
@@ -102,7 +114,7 @@ React Hook Form + Yup schemas (`src/schemas/`). Schemas are co-located by featur
 - **Prettier**: 2-space indent, semicolons, double quotes
 - **ESLint**: react, react-hooks, import, jsx-a11y, @typescript-eslint, prettier integration
 - **Unused vars**: error (args prefixed with `_` are exempt)
-- **Path alias**: `@/*` maps to `src/*`
+- **Path alias**: `@/*` maps to `src/*`, and `@infinidream/shared/*` maps to `packages/shared/src/*`
 
 ## Environment Variables
 

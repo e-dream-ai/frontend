@@ -1,6 +1,6 @@
-import { usePlaylist } from "@/api/playlist/query/usePlaylist";
-import type { Playlist } from "@/types/playlist.types";
-import { secondsToTimeFormat } from "@/utils/video.utils";
+import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import { secondsToTimeFormat } from "@infinidream/shared/utils/video.utils";
 import {
   describePlaylistFps,
   describePlaylistResolution,

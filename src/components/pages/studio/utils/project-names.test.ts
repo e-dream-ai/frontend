@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
-import type { DeforumClip, DeforumSettings } from "@/types/deforum.types";
-import type { FlowTransition, TransitionSettings } from "@/types/flow.types";
+import type {
+  DeforumClip,
+  DeforumSettings,
+} from "@infinidream/shared/types/deforum.types";
+import type {
+  FlowTransition,
+  TransitionSettings,
+} from "@infinidream/shared/types/flow.types";
 import type {
   StudioAction,
   StudioImage,
   StudioJob,
-} from "@/types/studio.types";
+} from "@infinidream/shared/types/studio.types";
 import {
   firstActionPrompt,
   firstDeforumPrompt,

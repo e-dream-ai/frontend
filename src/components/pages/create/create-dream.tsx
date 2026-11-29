@@ -17,21 +17,21 @@ import {
   Row,
   TextArea,
 } from "@/components/shared";
-import ProgressBar from "@/components/shared/progress-bar/progress-bar";
+import ProgressBar from "@infinidream/shared/components/progress-bar/progress-bar";
 import { HandleChangeFile } from "@/types/media.types";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import Text from "@/components/shared/text/text";
 import {
   generateFileState,
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import {
   ALLOWED_VIDEO_TYPES,
   FileState,
   MAX_FILE_SIZE_MB,
-} from "@/constants/file.constants";
-import { ROUTES } from "@/constants/routes.constants";
+} from "@infinidream/shared/constants/file.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Video } from "./create.styled";
 import {
   generateDreamVideoFormRequest,
@@ -48,10 +48,10 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { Tooltip } from "react-tooltip";
 import { CCBY_ID } from "@/constants/terms-of-service";
 import Restricted from "@/components/shared/restricted/restricted";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
-import useAuth from "@/hooks/useAuth";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { hasOptedIntoNsfw, isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 
 export const CreateDream: React.FC = () => {
   const { t } = useTranslation();

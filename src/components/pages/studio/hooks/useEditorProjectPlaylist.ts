@@ -1,15 +1,15 @@
 import { useCallback, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import Bugsnag from "@bugsnag/js";
-import { useCreatePlaylist } from "@/api/playlist/mutation/useCreatePlaylist";
-import { useUpdatePlaylist } from "@/api/playlist/mutation/useUpdatePlaylist";
+import { useCreatePlaylist } from "@infinidream/shared/api/playlist/mutation/useCreatePlaylist";
+import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
 import {
   ADD_PLAYLIST_ITEMS_BATCH_SIZE,
   useAddPlaylistItems,
-} from "@/api/playlist/mutation/useAddPlaylistItems";
-import { fetchAllPlaylistItems } from "@/api/playlist/query/usePlaylistItems";
-import type { EditorProjectPlaylistRef } from "@/types/editor-project.types";
-import type { StudioMode } from "@/types/flow.types";
+} from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItems";
+import { fetchAllPlaylistItems } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import type { EditorProjectPlaylistRef } from "@infinidream/shared/types/editor-project.types";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 import { SAVE_ADAPTERS } from "../utils/save-adapters";
 
 export type PlaylistSaveStatus = "idle" | "saving";

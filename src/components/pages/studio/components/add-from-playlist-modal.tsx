@@ -1,7 +1,7 @@
-import { DreamProgressOverlay } from "@/components/shared/dream-progress/dream-progress";
+import { DreamProgressOverlay } from "@infinidream/shared/components/dream-progress/dream-progress";
 import React, { useState, useMemo, useCallback } from "react";
 import { useStudioStore } from "@/stores/studio.store";
-import type { StudioImage } from "@/types/studio.types";
+import type { StudioImage } from "@infinidream/shared/types/studio.types";
 import { useUserPlaylists } from "../hooks/useUserPlaylists";
 import { usePlaylistImageDreams } from "../hooks/usePlaylistImageDreams";
 import { useUuidSelection } from "../hooks/useUuidSelection";
@@ -11,7 +11,7 @@ import {
   NavButton,
   SecondaryNavButton,
 } from "./images-tab.styled";
-import { PresignedImage } from "@/components/shared/presigned-image";
+import { PresignedImage } from "@infinidream/shared/components/presigned-image/presigned-image";
 import {
   ModalOverlay,
   ModalContent,

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import type { DeforumSettings } from "@/types/deforum.types";
+import type { DeforumSettings } from "@infinidream/shared/types/deforum.types";
 import {
   DEFORUM_HISTORY_MAX_BYTES,
   selectDeforumProject,

@@ -1,6 +1,12 @@
-import { DREAM_QUERY_KEY, getDreamResponse } from "@/api/dream/query/useDream";
-import queryClient from "@/api/query-client";
-import { DreamStatusType, type Dream } from "@/types/dream.types";
+import {
+  DREAM_QUERY_KEY,
+  getDreamResponse,
+} from "@infinidream/shared/api/dream/query/useDream";
+import queryClient from "@infinidream/shared/api/query-client";
+import {
+  DreamStatusType,
+  type Dream,
+} from "@infinidream/shared/types/dream.types";
 
 const POLL_INTERVAL_MS = 2000;
 const MAX_WAIT_MS = 120_000;

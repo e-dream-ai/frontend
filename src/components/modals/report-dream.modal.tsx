@@ -15,7 +15,7 @@ import {
   CreateReportFormValues,
   CreateReportSchema,
 } from "@/schemas/create-report.schema";
-import { ConfirmModalTypes, ModalComponent } from "@/types/modal.types";
+import { ConfirmModalTypes } from "@infinidream/shared/types/modal.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAngleRight,
@@ -26,11 +26,11 @@ import {
 import { useCreateReport } from "@/api/report/mutation/useCreateReport";
 import { UNLICENSED_TYPE_ID } from "@/constants/report.constants";
 import { useReportTypes } from "@/api/report/query/useReportTypes";
-import { Dream } from "@/types/dream.types";
+import { Dream } from "@infinidream/shared/types/dream.types";
 import { removeEmptyString } from "@/utils/string.util";
 
 export const ReportDreamModal: React.FC<
-  ModalComponent<ConfirmModalTypes> & { dream: Dream }
+  ConfirmModalTypes & { dream: Dream }
 > = ({ isOpen = false, onCancel, dream }) => {
   const { t } = useTranslation();
   const { mutate, isLoading } = useCreateReport();

@@ -8,7 +8,7 @@ import { CreateDream } from "./create-dream";
 import { CreatePlaylist } from "./create-playlist";
 import { UpdatePlaylist } from "./update-playlist/update-playlist";
 import { CreateKeyframe } from "./create-keyframe";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import Restricted from "@/components/shared/restricted/restricted";
 import Text from "@/components/shared/text/text";
 import { Anchor } from "@/components/shared";
@@ -16,8 +16,8 @@ import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import {
   CREATE_ROUTES,
   FULL_CREATE_ROUTES,
-} from "@/constants/routes.constants";
-import usePermission from "@/hooks/usePermission";
+} from "@infinidream/shared/constants/routes.constants";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 
 enum CREATE_TYPE {
   DREAM = 0,

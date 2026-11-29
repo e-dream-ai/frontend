@@ -1,15 +1,19 @@
-import type { JobStage } from "@/types/job-progress.types";
-import { ApiResponse } from "@/types/api.types";
+import type { JobStage } from "@infinidream/shared/types/job-progress.types";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
 import {
   Dream,
   DreamMediaType,
   DreamProcessingPhase,
   DreamStatusType,
-} from "@/types/dream.types";
+} from "@infinidream/shared/types/dream.types";
 import { formatFileSize } from "./file.util";
-import { formatEta, framesToSeconds, secondsToTimeFormat } from "./video.utils";
+import {
+  formatEta,
+  framesToSeconds,
+  secondsToTimeFormat,
+} from "@infinidream/shared/utils/video.utils";
 import { getUserName } from "./user.util";
-import { FORMAT } from "@/constants/moment.constants";
+import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import moment from "moment";
 import { TFunction } from "i18next";
 import { CCA_LICENSE, HIDDEN, NSFW } from "@/constants/select.constants";

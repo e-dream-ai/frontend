@@ -2,7 +2,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import useConfirmForgotPassword from "@/api/auth/useConfirmForgotPassword";
 import { Button, Input, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";

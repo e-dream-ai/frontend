@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef } from "react";
-import type { GuidanceConstraint } from "@/types/model.types";
+import type { GuidanceConstraint } from "@infinidream/shared/types/model.types";
 import {
   GUIDANCE_TITLE,
   clampGuidance,

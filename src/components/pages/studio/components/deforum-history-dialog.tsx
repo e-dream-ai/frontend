@@ -1,4 +1,4 @@
-import type { RemovedDeforumClip } from "@/types/deforum.types";
+import type { RemovedDeforumClip } from "@infinidream/shared/types/deforum.types";
 import { useStudioEditLock } from "../hooks/useStudioEditLock";
 import { useLightboxA11y } from "../hooks/useLightboxA11y";
 import { useDeforumLiveFrame } from "../hooks/useDeforumLiveFrame";

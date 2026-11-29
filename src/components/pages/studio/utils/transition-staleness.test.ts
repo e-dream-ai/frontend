@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import type { FlowTransition, TransitionSettings } from "@/types/flow.types";
+import type {
+  FlowTransition,
+  TransitionSettings,
+} from "@infinidream/shared/types/flow.types";
 import { isTransitionStale, settingsMatch } from "./transition-staleness";
 // Relative, not "@/": the alias does not resolve for value imports in tests.
 import { DEFAULT_TRANSITION_SETTINGS } from "../constants/default-transition-settings";

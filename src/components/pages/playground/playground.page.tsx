@@ -6,8 +6,8 @@ import {
   GOOD_BYE_EVENT,
   PING_REDIS_EVENT,
   PING_EVENT,
-} from "@/constants/remote-control.constants";
-import useSocket from "@/hooks/useSocket";
+} from "@infinidream/shared/constants/remote-control.constants";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 
 export const PlaygroundPage: React.FC = () => {
   const { t } = useTranslation();

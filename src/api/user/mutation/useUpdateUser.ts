@@ -1,9 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
 import { ProfileFormRequest } from "@/schemas/profile.schema";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const UPDATE_USER_MUTATION_KEY = "updateUser";
 

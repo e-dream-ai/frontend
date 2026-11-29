@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { Feature } from "@/types/feature.types";
 import { UpdateFeatureRequestValues } from "@/schemas/feature.schema";
 import { FEATURES_QUERY_KEY } from "../query/useFeatures";
@@ -12,9 +12,7 @@ const updateFeature = () => {
   return async (values: UpdateFeatureRequestValues) => {
     return axiosClient
       .put(`/v1/feature`, values, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => {
         return res.data;

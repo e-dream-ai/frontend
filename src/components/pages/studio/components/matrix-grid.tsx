@@ -4,9 +4,9 @@ import type {
   StudioAction,
   StudioImage,
   StudioJob,
-} from "@/types/studio.types";
-import { PresignedImage } from "@/components/shared/presigned-image";
-import { DreamProgressOverlay } from "@/components/shared/dream-progress/dream-progress";
+} from "@infinidream/shared/types/studio.types";
+import { PresignedImage } from "@infinidream/shared/components/presigned-image/presigned-image";
+import { DreamProgressOverlay } from "@infinidream/shared/components/dream-progress/dream-progress";
 import {
   comboKeyOf,
   isAnimatableFrame,

@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import type { FlowTransition, TransitionSettings } from "@/types/flow.types";
+import type {
+  FlowTransition,
+  TransitionSettings,
+} from "@infinidream/shared/types/flow.types";
 import {
   fieldComparisonKey,
   forcedFieldPatch,

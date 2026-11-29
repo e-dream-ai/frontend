@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Row, { Column } from "../row/row";
+import { Column, Row } from "@infinidream/shared/components/row/row";
 
 const OfflineHandler: React.FC<{
   children?: React.ReactNode;

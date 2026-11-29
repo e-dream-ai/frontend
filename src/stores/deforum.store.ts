@@ -8,7 +8,7 @@ import type {
   DeforumRenderStatus,
   DeforumSettings,
   RemovedDeforumClip,
-} from "@/types/deforum.types";
+} from "@infinidream/shared/types/deforum.types";
 import {
   DEFAULT_DEFORUM_SETTINGS,
   randomDeforumSeed,

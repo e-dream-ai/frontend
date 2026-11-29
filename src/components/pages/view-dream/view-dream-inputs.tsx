@@ -12,7 +12,7 @@ import {
   ALLOWED_IMAGE_TYPES,
   MAX_FILE_SIZE_MB,
   MAX_IMAGE_FILE_SIZE_MB,
-} from "@/constants/file.constants";
+} from "@infinidream/shared/constants/file.constants";
 import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { UpdateDreamFormValues } from "@/schemas/update-dream.schema";
@@ -21,16 +21,16 @@ import {
   DreamMediaType,
   DreamProcessingPhase,
   DreamStatusType,
-} from "@/types/dream.types";
+} from "@infinidream/shared/types/dream.types";
 import { HandleChangeFile, type MultiMediaState } from "@/types/media.types";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { isUuid } from "@/utils/string.util";
 import { StudioBadge } from "@/components/shared/studio-badge";
-import type { EditorProjectSummary } from "@/types/editor-project.types";
-import { ROUTES } from "@/constants/routes.constants";
+import type { EditorProjectSummary } from "@infinidream/shared/types/editor-project.types";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Video, VideoPlaceholder } from "./view-dream.styled";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -56,33 +56,33 @@ import {
   faThumbsUp,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import Restricted from "@/components/shared/restricted/restricted";
 import Select from "@/components/shared/select/select";
-import usePermission from "@/hooks/usePermission";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 import { useMemo, useState } from "react";
 import { useUsers } from "@/api/user/query/useUsers";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 import {
   getCcaLicenceOptions,
   getHiddenOptions,
   getNsfwOptions,
 } from "@/constants/select.constants";
-import { useImage } from "@/hooks/useImage";
-import { Avatar } from "@/components/shared/avatar/avatar";
+import { useImage } from "@infinidream/shared/hooks/useImage";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import { FormContainer, FormItem } from "@/components/shared/form/form";
 import {
   getUserProfileRoute,
   getDisplayedOwnerProfileRoute,
-} from "@/utils/router.util";
+} from "@infinidream/shared/utils/router.util";
 import { KeyframeSelect } from "./keyframe-select";
 import { useTooltipPlaces } from "@/hooks/useFormTooltipPlaces";
 import { FormInput } from "@/components/shared/input/input";
 import { FormTextArea } from "@/components/shared/text-area/text-area";
 import { PromptEditor } from "@/components/shared/prompt-editor";
-import { PrimaryTheme } from "@/constants/colors.constants";
+import { PrimaryTheme } from "@infinidream/shared/constants/colors.constants";
 
 export interface JobProgressData {
   jobId: string;

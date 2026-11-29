@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
-import { PresignedImage } from "@/components/shared/presigned-image/presigned-image";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
+import { PresignedImage } from "@infinidream/shared/components/presigned-image/presigned-image";
 
 export const ReferenceField = styled.div`
   margin-top: 16px;

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { StudioImage, StudioJob } from "../../../../types/studio.types";
+import type {
+  StudioImage,
+  StudioJob,
+} from "@infinidream/shared/types/studio.types";
 import {
   findCellJob,
   isCellChecked,

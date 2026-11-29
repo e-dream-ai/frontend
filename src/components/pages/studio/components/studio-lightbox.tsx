@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { canStep } from "@/utils/lightbox.util";
+import { canStep } from "@infinidream/shared/utils/lightbox.util";
 import { useLightboxA11y } from "../hooks/useLightboxA11y";
 import {
   Overlay,

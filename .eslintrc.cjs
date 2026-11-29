@@ -15,4 +15,26 @@ module.exports = {
       { allowConstantExport: true },
     ],
   },
+  overrides: [
+    {
+      files: ["packages/**/*.{ts,tsx}"],
+      rules: {
+        "@typescript-eslint/consistent-type-imports": [
+          "error",
+          { fixStyle: "separate-type-imports", disallowTypeAnnotations: false },
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              {
+                group: ["@/*", "**/src/**"],
+                message: "Code in packages/ must not import app code.",
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ],
 };

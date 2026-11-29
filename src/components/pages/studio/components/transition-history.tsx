@@ -6,9 +6,12 @@ import {
 } from "@tanstack/react-query";
 import { useShallow } from "zustand/react/shallow";
 import { LOOP_FRAME_ID, useFlowStore } from "@/stores/flow.store";
-import { DREAM_QUERY_KEY, getDreamResponse } from "@/api/dream/query/useDream";
-import type { Dream } from "@/types/dream.types";
-import type { ApiResponse } from "@/types/api.types";
+import {
+  DREAM_QUERY_KEY,
+  getDreamResponse,
+} from "@infinidream/shared/api/dream/query/useDream";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import {
   middleFilmstripUrl,
   formatRunTime,

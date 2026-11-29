@@ -1,6 +1,6 @@
-import { DreamProgressOverlay } from "@/components/shared/dream-progress/dream-progress";
+import { DreamProgressOverlay } from "@infinidream/shared/components/dream-progress/dream-progress";
 import React, { memo } from "react";
-import { Dream } from "@/types/dream.types";
+import { Dream } from "@infinidream/shared/types/dream.types";
 import { mediaAspectRatio } from "../utils/media-aspect-ratio";
 import {
   Card,

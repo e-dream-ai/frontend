@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildVideoAlgoParams } from "./build-video-algo-params";
-import type { StudioAction } from "@/types/studio.types";
+import type { StudioAction } from "@infinidream/shared/types/studio.types";
 
 const makeAction = (overrides: Partial<StudioAction> = {}): StudioAction => ({
   id: "act1",

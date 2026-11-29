@@ -1,6 +1,6 @@
 import { useStudioEditLock } from "../hooks/useStudioEditLock";
-import type { Dream } from "@/types/dream.types";
-import type { StudioJob } from "@/types/studio.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { StudioJob } from "@infinidream/shared/types/studio.types";
 import { useLightboxA11y } from "../hooks/useLightboxA11y";
 import { resolveJobSettings } from "../utils/job-settings";
 import { mediaAspectRatio } from "../utils/media-aspect-ratio";

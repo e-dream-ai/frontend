@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { PAGINATION } from "@/constants/pagination.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { Invite } from "@/types/invite.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { Invite } from "@infinidream/shared/types/invite.types";
 
 export const INVITES_QUERY_KEY = "getInvites";
 
@@ -21,9 +21,7 @@ const getInvites = ({ take, skip }: QueryFunctionParams) => {
           take,
           skip,
         },
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };

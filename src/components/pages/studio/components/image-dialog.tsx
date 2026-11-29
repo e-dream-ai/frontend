@@ -1,6 +1,6 @@
 import { useStudioEditLock } from "../hooks/useStudioEditLock";
-import type { StudioImage } from "@/types/studio.types";
-import { PresignedImage } from "@/components/shared/presigned-image";
+import type { StudioImage } from "@infinidream/shared/types/studio.types";
+import { PresignedImage } from "@infinidream/shared/components/presigned-image/presigned-image";
 import { useLightboxA11y } from "../hooks/useLightboxA11y";
 import { useImageOrigin } from "../hooks/useImageOrigin";
 import {

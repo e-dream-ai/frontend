@@ -1,15 +1,15 @@
 import { useEffect } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { PAGINATION } from "@/constants/pagination.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
 import {
   FeedItemFilterType,
   FeedOrphansFilter,
   RequestFeedItemType,
 } from "@/types/feed.types";
-import { axiosClient } from "@/client/axios.client";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 import {
   dedupeGroupedFeedPages,
   getGroupedFeedNextPageParam,
@@ -60,9 +60,7 @@ const getGroupedFeed = ({
           mediaType,
           orphans,
         },
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };

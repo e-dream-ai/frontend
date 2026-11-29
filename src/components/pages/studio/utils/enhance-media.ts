@@ -1,4 +1,4 @@
-import type { PlaylistMediaSummary } from "@/types/playlist.types";
+import type { PlaylistMediaSummary } from "@infinidream/shared/types/playlist.types";
 import type {
   InterpolationFactor,
   UpscaleFactor,

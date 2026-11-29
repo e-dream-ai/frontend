@@ -1,4 +1,7 @@
-import type { StudioAction, VideoModel } from "@/types/studio.types";
+import type {
+  StudioAction,
+  VideoModel,
+} from "@infinidream/shared/types/studio.types";
 import { hasActionLoras } from "../constants/duration-options";
 import { actionLorasFitModel } from "../constants/lora-options";
 import { GUIDANCE_PARAM } from "../constants/guidance-options";

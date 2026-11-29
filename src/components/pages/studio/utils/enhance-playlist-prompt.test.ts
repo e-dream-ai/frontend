@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildEnhancePlaylistPrompt } from "./enhance-playlist-prompt";
-import { parseEnhancePlaylistPrompt } from "../../../../types/playlist.types";
+import { parseEnhancePlaylistPrompt } from "@infinidream/shared/types/playlist.types";
 
 describe("buildEnhancePlaylistPrompt", () => {
   const prompt = buildEnhancePlaylistPrompt({

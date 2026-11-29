@@ -4,9 +4,9 @@ import useUnsubscribeMarketing, {
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
 import { Anchor, Button, Row, Text } from "@/components/shared";
-import { ROUTES } from "@/constants/routes.constants";
-import { ApiResponse } from "@/types/api.types";
-import useAuth from "@/hooks/useAuth";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import axios, { AxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

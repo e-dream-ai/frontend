@@ -2,9 +2,9 @@ import { Anchor, Button, Row } from "@/components/shared";
 import { Card } from "@/components/shared/card/card";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import Play from "@/icons/play";
-import PlaylistPlay from "@/icons/playlist-play";
+import PlaylistPlay from "@infinidream/shared/icons/playlist-play";
 import router from "@/routes/router";
 import styled from "styled-components";
 

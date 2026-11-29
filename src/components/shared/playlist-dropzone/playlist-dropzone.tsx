@@ -1,14 +1,14 @@
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@/api/playlist/query/usePlaylistKeyframes";
-import queryClient from "@/api/query-client";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
+import queryClient from "@infinidream/shared/api/query-client";
 import { DND_ACTIONS, DND_METADATA } from "@/constants/dnd.constants";
 import { TOAST_DEFAULT_CONFIG } from "@/constants/toast.constants";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import Row, { Column } from "../row/row";
+import { Column, Row } from "@infinidream/shared/components/row/row";
 import {
   PlaylistDropzoneIcon,
   StyledPlaylistDropzone,

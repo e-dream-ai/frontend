@@ -1,16 +1,16 @@
-import { PlaylistProgress } from "@/components/shared/dream-progress/playlist-progress";
+import { PlaylistProgress } from "@infinidream/shared/components/dream-progress/playlist-progress";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, ItemCardList, Row } from "@/components/shared";
 import { EnhancePlaylistControls } from "./components/enhance-playlist-controls";
 import { PlaylistBrowseList } from "./components/playlist-browse-list";
 import { OpenInStudio } from "@/components/shared/open-in-studio";
 import { StudioBadge } from "@/components/shared/studio-badge";
-import { useEditorProjectByPlaylist } from "@/api/editor-project/query/useEditorProjects";
-import usePermission from "@/hooks/usePermission";
+import { useEditorProjectByPlaylist } from "@infinidream/shared/api/editor-project/query/useEditorProjects";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 import Container from "@/components/shared/container/container";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import { Section } from "@/components/shared/section/section";
-import { DreamStatusType } from "@/types/dream.types";
+import { DreamStatusType } from "@infinidream/shared/types/dream.types";
 import {
   Fragment,
   useCallback,
@@ -24,8 +24,8 @@ import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import UpdatePlaylistSchema, {
   UpdatePlaylistFormValues,
-} from "@/schemas/update-playlist.schema";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+} from "@infinidream/shared/schemas/update-playlist.schema";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { ItemCard } from "@/components/shared";
 import Restricted from "@/components/shared/restricted/restricted";
 import { Spinner } from "@/components/shared/spinner/spinner";
@@ -34,12 +34,12 @@ import { ThumbnailInput } from "@/components/shared/thumbnail-input/thumbnail-in
 import {
   DREAM_PERMISSIONS,
   PLAYLIST_PERMISSIONS,
-} from "@/constants/permissions.constants";
-import { ROUTES } from "@/constants/routes.constants";
-import useAuth from "@/hooks/useAuth";
+} from "@infinidream/shared/constants/permissions.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { HandleChangeFile } from "@/types/media.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import PlaylistPlay from "@/icons/playlist-play";
+import PlaylistPlay from "@infinidream/shared/icons/playlist-play";
 import {
   faAlignLeft,
   faCalendar,
@@ -59,14 +59,14 @@ import { Select } from "@/components/shared/select/select";
 import { getHiddenOptions, getNsfwOptions } from "@/constants/select.constants";
 import { usePlaylistState } from "./usePlaylistState";
 import { usePlaylistHandlers } from "./usePlaylistHandlers";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
 import { PLAYLIST_REFERENCES_QUERY_KEY } from "@/api/playlist/query/usePlaylistReferences";
-import queryClient from "@/api/query-client";
+import queryClient from "@infinidream/shared/api/query-client";
 import { toast } from "react-toastify";
 import { Tooltip } from "react-tooltip";
 import { NotFound } from "@/components/shared/not-found/not-found";
 import { PlaylistCheckboxMenu } from "@/components/shared/playlist-checkbox-menu/playlist-checkbox-menu";
-import { getDisplayedOwnerProfileRoute } from "@/utils/router.util";
+import { getDisplayedOwnerProfileRoute } from "@infinidream/shared/utils/router.util";
 import Input, { FormInput } from "@/components/shared/input/input";
 import { FormTextArea } from "@/components/shared/text-area/text-area";
 import { PromptEditor } from "@/components/shared/prompt-editor";
@@ -76,13 +76,13 @@ import { faClock, faListOl } from "@fortawesome/free-solid-svg-icons";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 import { Loader } from "@/components/shared/loader/loader";
 import styled from "styled-components";
-import { Avatar } from "@/components/shared/avatar/avatar";
-import { useImage } from "@/hooks/useImage";
-import { secondsToTimeFormat } from "@/utils/video.utils";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
+import { useImage } from "@infinidream/shared/hooks/useImage";
+import { secondsToTimeFormat } from "@infinidream/shared/utils/video.utils";
 import { FilmstripGallery } from "@/components/shared/filmstrip-gallery/filmstrip-gallery";
-import PermissionContext from "@/context/permission.context";
-import { ApiResponse } from "@/types/api.types";
-import { PlaylistItem } from "@/types/playlist.types";
+import PermissionContext from "@infinidream/shared/context/permission.context";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { PlaylistItem } from "@infinidream/shared/types/playlist.types";
 import { PlaylistBrowseControls } from "./components/playlist-browse-controls";
 
 const SectionID = "playlist";

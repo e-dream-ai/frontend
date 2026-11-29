@@ -3,7 +3,7 @@ import type {
   LoRAConfig,
   StudioAction,
   VideoModel,
-} from "@/types/studio.types";
+} from "@infinidream/shared/types/studio.types";
 import type { CameraMove } from "./preset-packs";
 import { ACTION_PRESETS, ltxCameraLoraFile } from "./action-presets";
 

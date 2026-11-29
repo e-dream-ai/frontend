@@ -1,6 +1,6 @@
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { Navigate, useLocation } from "react-router-dom";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 
 export const PublicRoute: React.FC<{
   children?: React.ReactNode;

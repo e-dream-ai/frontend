@@ -1,5 +1,5 @@
 import styled, { css } from "styled-components";
-import { flowFadeIn } from "@/constants/flow-theme.constants";
+import { flowFadeIn } from "@infinidream/shared/constants/flow-theme.constants";
 
 export const LayerStack = styled.div`
   position: absolute;

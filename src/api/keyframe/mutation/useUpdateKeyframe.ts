@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { UpdateKeyframeRequestValues } from "@/schemas/update-keyframe.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Keyframe } from "@/types/keyframe.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const UPDATE_KEYFRAME_MUTATION_KEY = "updateKeyframe";
 
@@ -12,9 +12,7 @@ const updateKeyframe = () => {
     const { uuid, values } = data;
     return axiosClient
       .put(`/v1/keyframe/${uuid}`, values, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => {
         return res.data;

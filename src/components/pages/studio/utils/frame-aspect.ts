@@ -1,4 +1,4 @@
-import type { FlowReferenceFrame } from "@/types/flow.types";
+import type { FlowReferenceFrame } from "@infinidream/shared/types/flow.types";
 
 /**
  * Two ratios count as equal when they differ by less than this fraction of the

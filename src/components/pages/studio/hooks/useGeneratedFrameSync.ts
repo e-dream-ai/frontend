@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useStudioStore } from "@/stores/studio.store";
 import { useFlowStore } from "@/stores/flow.store";
-import { fetchDream } from "@/api/dream/query/useDream";
-import type { StudioImage } from "@/types/studio.types";
+import { fetchDream } from "@infinidream/shared/api/dream/query/useDream";
+import type { StudioImage } from "@infinidream/shared/types/studio.types";
 import { dreamMediaUrl } from "../utils/resolve-dream-media";
 import { useDreamMediaResolver } from "./useDreamMediaResolver";
 

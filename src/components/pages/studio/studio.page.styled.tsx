@@ -1,8 +1,8 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import { FLOW } from "@/constants/flow-theme.constants";
-import type { StudioMode } from "@/types/flow.types";
-import { EDITOR_BADGE } from "@/constants/editor-badge.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
+import { EDITOR_BADGE } from "@infinidream/shared/constants/editor-badge.constants";
 
 export const StudioContainer = styled.div<{ $dragOver?: boolean }>`
   height: 100vh;

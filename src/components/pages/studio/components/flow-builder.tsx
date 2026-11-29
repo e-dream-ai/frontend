@@ -3,7 +3,7 @@ import Bugsnag from "@bugsnag/js";
 import { v4 as uuidv4 } from "uuid";
 import { useFlowStore } from "@/stores/flow.store";
 import { StudioFrame } from "../studio.page.styled";
-import { useUploadImageDream } from "@/api/dream/mutation/useUploadImageDream";
+import { useUploadImageDream } from "@infinidream/shared/api/dream/mutation/useUploadImageDream";
 import { ReferenceFrameStrip } from "./reference-frame-strip";
 import { TransitionSettingsPanel } from "./transition-settings-panel";
 import { FlowPreview } from "./flow-preview";
@@ -22,7 +22,7 @@ import { useFileDropUpload } from "../hooks/useFileDropUpload";
 import { useExistingDreamUuids } from "../hooks/useExistingDreamUuids";
 import { useStudioEditLock } from "../hooks/useStudioEditLock";
 import { EditLock } from "./edit-lock";
-import type { Dream } from "@/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 
 export const FlowBuilder: React.FC = () => {
   const { locked } = useStudioEditLock();

@@ -12,7 +12,7 @@ import {
   Row,
 } from "@/components/shared";
 // import InputPassword from "@/components/shared/input-password/input-password";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
@@ -26,7 +26,7 @@ import {
 } from "@/schemas/login.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope /* , faLock */ } from "@fortawesome/free-solid-svg-icons";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 // import useModal from "@/hooks/useModal";
 // import { ModalsKeys } from "@/constants/modal.constants";
 import useMagic from "@/api/auth/useMagic";

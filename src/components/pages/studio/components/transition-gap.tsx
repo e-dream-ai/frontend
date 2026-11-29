@@ -1,8 +1,8 @@
-import { DreamCardProgress } from "@/components/shared/dream-progress/dream-progress";
+import { DreamCardProgress } from "@infinidream/shared/components/dream-progress/dream-progress";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { Loader2, AlertTriangle, RotateCcw } from "lucide-react";
 import { FilmstripIcon } from "./filmstrip-icon";
-import type { FlowTransition } from "@/types/flow.types";
+import type { FlowTransition } from "@infinidream/shared/types/flow.types";
 import {
   GapContainer,
   GapLine,

@@ -1,9 +1,9 @@
 import styled, { css, keyframes } from "styled-components";
-import { Sizes } from "@/types/sizes.types";
+import { Sizes } from "@infinidream/shared/types/sizes.types";
 import { Link } from "react-router-dom";
 import { DEVICES } from "@/constants/devices.constants";
 import Text from "@/components/shared/text/text";
-import { Button } from "../button/button";
+import { Button } from "@infinidream/shared/components/button/button";
 import { HighlightPosition } from "@/types/item-card.types";
 import { ItemType } from "./item-card";
 import { DreamStatusBadgeTone } from "@/utils/dream.util";

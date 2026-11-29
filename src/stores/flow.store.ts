@@ -5,8 +5,8 @@ import type {
   TransitionHistoryEntry,
   TransitionSettings,
   TransitionStatus,
-} from "@/types/flow.types";
-import { stepLightboxIndex } from "@/utils/lightbox.util";
+} from "@infinidream/shared/types/flow.types";
+import { stepLightboxIndex } from "@infinidream/shared/utils/lightbox.util";
 import { DEFAULT_TRANSITION_SETTINGS } from "@/components/pages/studio/constants/default-transition-settings";
 
 export const LOOP_FRAME_ID = "__loop__";

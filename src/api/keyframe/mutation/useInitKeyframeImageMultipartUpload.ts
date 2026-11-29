@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { CancelTokenSource } from "axios";
 import {
   InitKeyframeImageMultipartUploadFormValues,
@@ -22,9 +22,7 @@ const initKeyframeImageMultipartUpload = ({
     const { uuid, values } = data;
     return axiosClient
       .post(`/v1/keyframe/${uuid}/image/init`, values, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
         cancelToken: cancelTokenSource?.token,
       })
       .then((res) => {

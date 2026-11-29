@@ -2,7 +2,7 @@ import type {
   DeforumClip,
   DeforumRender,
   DeforumRenderKind,
-} from "@/types/deforum.types";
+} from "@infinidream/shared/types/deforum.types";
 import { deforumSettingsKey } from "./deforum-params";
 
 export interface DeforumRenderRef {

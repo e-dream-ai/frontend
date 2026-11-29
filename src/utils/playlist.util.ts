@@ -1,17 +1,20 @@
 import { PlaylistApiResponse } from "@/schemas/playlist.schema";
-import { ApiResponse } from "@/types/api.types";
-import { ItemOrder, SetItemOrder } from "@/types/dnd.types";
-import { Playlist, PlaylistItem } from "@/types/playlist.types";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { ItemOrder, SetItemOrder } from "@infinidream/shared/types/dnd.types";
+import {
+  Playlist,
+  PlaylistItem,
+} from "@infinidream/shared/types/playlist.types";
 import { TFunction } from "i18next";
 import { getUserName } from "./user.util";
 import moment from "moment";
-import { FORMAT } from "@/constants/moment.constants";
+import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import { filterHiddenOption, filterNsfwOption } from "./select.util";
 import { parsePromptObject, serializeDreamPrompt } from "./dream.util";
 import {
   UpdatePlaylistFormValues,
   UpdatePlaylistRequestValues,
-} from "@/schemas/update-playlist.schema";
+} from "@infinidream/shared/schemas/update-playlist.schema";
 import { HIDDEN, NSFW } from "@/constants/select.constants";
 
 export const getOrderedItemsPlaylistRequest = ({

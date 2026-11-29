@@ -1,9 +1,12 @@
 import { useState, type MouseEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useDeforumStore } from "@/stores/deforum.store";
-import type { DeforumClip, DeforumRenderKind } from "@/types/deforum.types";
+import type {
+  DeforumClip,
+  DeforumRenderKind,
+} from "@infinidream/shared/types/deforum.types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useDreamPreviewFrame } from "@/api/dream/query/useDreamPreviewFrame";
+import { useDreamPreviewFrame } from "@infinidream/shared/api/dream/query/useDreamPreviewFrame";
 import { useScrollEdges } from "../hooks/useScrollEdges";
 import {
   isRenderBehind,

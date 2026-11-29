@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { StudioJob } from "@/types/studio.types";
+import type { StudioJob } from "@infinidream/shared/types/studio.types";
 import {
   ProgressBar,
   ProgressFill,

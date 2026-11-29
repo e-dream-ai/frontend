@@ -1,6 +1,6 @@
 import React, { useId, useRef, useState } from "react";
 import { ChevronDown, Plus } from "lucide-react";
-import { buildStudioEditorPath } from "@/constants/routes.constants";
+import { buildStudioEditorPath } from "@infinidream/shared/constants/routes.constants";
 import {
   STUDIO_MODES,
   STUDIO_MODE_DESCRIPTIONS,

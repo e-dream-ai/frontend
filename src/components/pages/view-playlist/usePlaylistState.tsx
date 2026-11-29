@@ -1,19 +1,19 @@
 import { useState, useMemo } from "react";
-import { useDebounce } from "@/hooks/useDebounce";
-import { FileState } from "@/constants/file.constants";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
+import { FileState } from "@infinidream/shared/constants/file.constants";
 import { MultiMediaState } from "@/types/media.types";
 import { useParams } from "react-router-dom";
-import { usePlaylist } from "@/api/playlist/query/usePlaylist";
+import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import { useUsers } from "@/api/user/query/useUsers";
-import { useImage } from "@/hooks/useImage";
-import { User } from "@/types/auth.types";
-import usePermission from "@/hooks/usePermission";
+import { useImage } from "@infinidream/shared/hooks/useImage";
+import { User } from "@infinidream/shared/types/auth.types";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 import { isAdmin } from "@/utils/user.util";
-import { PLAYLIST_PERMISSIONS } from "@/constants/permissions.constants";
-import useAuth from "@/hooks/useAuth";
+import { PLAYLIST_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { usePlaylistReferences } from "@/api/playlist/query/usePlaylistReferences";
-import { usePlaylistItems } from "@/api/playlist/query/usePlaylistItems";
-import { usePlaylistKeyframes } from "@/api/playlist/query/usePlaylistKeyframes";
+import { usePlaylistItems } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { usePlaylistKeyframes } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
 
 type Params = { uuid: string };
 

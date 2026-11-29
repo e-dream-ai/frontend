@@ -1,4 +1,4 @@
-import { Sizes } from "@/types/sizes.types";
+import { Sizes } from "@infinidream/shared/types/sizes.types";
 import { useState, ImgHTMLAttributes, useCallback } from "react";
 import {
   ImageSkeleton,

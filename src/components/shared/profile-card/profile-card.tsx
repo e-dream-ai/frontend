@@ -1,11 +1,11 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import queryClient from "@/api/query-client";
+import queryClient from "@infinidream/shared/api/query-client";
 import { useUpdateUser } from "@/api/user/mutation/useUpdateUser";
 import { useUpdateUserAvatar } from "@/api/user/mutation/useUpdateUserAvatar";
-import { USER_QUERY_KEY } from "@/api/user/query/useUser";
-import { PROFILE_PERMISSIONS } from "@/constants/permissions.constants";
-import { ROLES_NAMES } from "@/constants/role.constants";
-import useAuth from "@/hooks/useAuth";
+import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
+import { PROFILE_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import { ROLES_NAMES } from "@infinidream/shared/constants/role.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { useMemo, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -15,16 +15,16 @@ import ProfileSchema, {
   ProfileFormValues,
 } from "@/schemas/profile.schema";
 import { useTheme } from "styled-components";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import { AvatarUploader } from "../avatar-uploader/avatar-uploader";
-import { Button } from "../button/button";
+import { Button } from "@infinidream/shared/components/button/button";
 import Input from "../input/input";
 import Restricted from "../restricted/restricted";
-import Row, { Column } from "../row/row";
+import { Column, Row } from "@infinidream/shared/components/row/row";
 import TextArea from "../text-area/text-area";
 import Text from "../text/text";
-import { Avatar } from "@/components/shared/avatar/avatar";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import { DeleteAccount } from "@/components/shared/delete-account/delete-account";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -50,11 +50,11 @@ import {
 } from "@/utils/user.util";
 import Select from "@/components/shared/select/select";
 import { useRoles } from "@/api/user/query/useRoles";
-import { useImage } from "@/hooks/useImage";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 import { NSFW, getNsfwOptions } from "@/constants/select.constants";
-import usePermission from "@/hooks/usePermission";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 import { formatDateToYYYYMMDD } from "@/utils/date.util";
-import { FORMAT } from "@/constants/moment.constants";
+import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import moment from "moment";
 import {
   DAILY_QUOTA_MODE,
@@ -72,10 +72,10 @@ import { bytesToGB, GBToBytes } from "@/utils/file.util";
 import { toFixedNumber } from "@/utils/number.util";
 import ApiKeyCard from "../apikey-card/ApiKeyCard";
 import { ProviderKeyCard } from "../provider-key-card/provider-key-card";
-import { CreditsMeter } from "../credits-meter/credits-meter";
+import { CreditsMeter } from "@infinidream/shared/components/credits-meter/credits-meter";
 import router from "@/routes/router";
-import { ROUTES } from "@/constants/routes.constants";
-import { joinPaths } from "@/utils/router.util";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { joinPaths } from "@infinidream/shared/utils/router.util";
 import { filterNsfwOption } from "@/utils/select.util";
 
 type ProfileDetailsProps = {

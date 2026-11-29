@@ -1,4 +1,4 @@
-import type { TransitionSettings } from "@/types/flow.types";
+import type { TransitionSettings } from "@infinidream/shared/types/flow.types";
 import { ACTION_PRESETS } from "./action-presets";
 
 /**

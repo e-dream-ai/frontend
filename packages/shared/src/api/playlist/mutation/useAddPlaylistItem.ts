@@ -1,0 +1,25 @@
+import { useMutation } from "@tanstack/react-query";
+import { JSON_HEADERS } from "../../../constants/auth.constants";
+import type { AddPlaylistItemFormValues } from "../../../schemas/add-playlist-item.schema";
+import type { ApiResponse } from "../../../types/api.types";
+import type { Playlist } from "../../../types/playlist.types";
+import { axiosClient } from "../../../client/axios.client";
+
+export const ADD_PLAYLIST_ITEM_MUTATION_KEY = "addPlaylistItem";
+
+type AddPlaylistItemResponse = ApiResponse<{ playlist: Playlist }>;
+
+const addPlaylistItem = ({ playlistUUID, values }: AddPlaylistItemFormValues) =>
+  axiosClient
+    .put<AddPlaylistItemResponse>(
+      `/v1/playlist/${playlistUUID}/add-item`,
+      values,
+      { headers: JSON_HEADERS },
+    )
+    .then((res) => res.data);
+
+export const useAddPlaylistItem = () =>
+  useMutation<AddPlaylistItemResponse, Error, AddPlaylistItemFormValues>(
+    addPlaylistItem,
+    { mutationKey: [ADD_PLAYLIST_ITEM_MUTATION_KEY] },
+  );

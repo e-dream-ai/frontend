@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { FlowReferenceFrame } from "@/types/flow.types";
-import { axiosClient } from "@/client/axios.client";
-import { getRequestHeaders, ContentType } from "@/constants/auth.constants";
+import type { FlowReferenceFrame } from "@infinidream/shared/types/flow.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { useFlowStore } from "@/stores/flow.store";
 
 export function useReferenceFrameImage(frame: FlowReferenceFrame | undefined) {
@@ -21,7 +21,7 @@ export function useReferenceFrameImage(frame: FlowReferenceFrame | undefined) {
   const refresh = useCallback(async () => {
     if (!dreamUuid || id === undefined || imageUrl === undefined) return;
     try {
-      const headers = getRequestHeaders({ contentType: ContentType.json });
+      const headers = JSON_HEADERS;
       const { data } = await axiosClient.get(`/v1/dream/${dreamUuid}`, {
         headers,
       });

@@ -1,12 +1,12 @@
 import React, { useCallback } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faListUl } from "@fortawesome/free-solid-svg-icons";
-import useSocket from "@/hooks/useSocket";
-import usePlaybackClient from "@/hooks/usePlaybackClient";
-import PlaylistPlay from "@/icons/playlist-play";
-import { emitPlayPlaylist } from "@/utils/socket.util";
-import { ROUTES } from "@/constants/routes.constants";
-import type { EditorProjectPlaylistRef } from "@/types/editor-project.types";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import usePlaybackClient from "@infinidream/shared/hooks/usePlaybackClient";
+import PlaylistPlay from "@infinidream/shared/icons/playlist-play";
+import { emitPlayPlaylist } from "@infinidream/shared/utils/socket.util";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import type { EditorProjectPlaylistRef } from "@infinidream/shared/types/editor-project.types";
 import {
   ActionButton,
   ActionLink,

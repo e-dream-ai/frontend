@@ -4,14 +4,14 @@ import Bugsnag from "@bugsnag/js";
 import { toast } from "react-toastify";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDeforumStore } from "@/stores/deforum.store";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
-import { useOrderPlaylist } from "@/api/playlist/mutation/useOrderPlaylist";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
+import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
 import {
   PLAYLIST_ITEMS_QUERY_KEY,
   fetchAllPlaylistItems,
-} from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
+} from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import {
   planPlaylistChanges,
   planPlaylistOrder,

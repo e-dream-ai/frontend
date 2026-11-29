@@ -10,8 +10,8 @@ import { useDropzone, type FileRejection } from "react-dropzone";
 import {
   ALLOWED_VIDEO_TYPES,
   ALLOWED_IMAGE_TYPES,
-} from "@/constants/file.constants";
-import { getFileExtension } from "@/utils/file-uploader.util";
+} from "@infinidream/shared/constants/file.constants";
+import { getFileExtension } from "@infinidream/shared/utils/file-uploader.util";
 
 const VIDEO_EXT_SET = new Set(ALLOWED_VIDEO_TYPES.map((t) => t.toLowerCase()));
 const IMAGE_EXT_SET = new Set(ALLOWED_IMAGE_TYPES.map((t) => t.toLowerCase()));

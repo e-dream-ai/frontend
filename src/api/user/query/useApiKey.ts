@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { ApiKey } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { ApiKey } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const APIKEY_QUERY_KEY = "getApiKey";
 
@@ -14,9 +14,7 @@ const getApiKey = ({ uuid }: QueryFunctionParams) => {
   return async () =>
     axiosClient
       .get(`/v1/user/${uuid}/apikey`, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };

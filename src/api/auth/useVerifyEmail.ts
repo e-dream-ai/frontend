@@ -1,18 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { VerifyEmailRequestValues } from "@/schemas/verify-email.schema";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const VERIFY_EMAIL_MUTATION_KEY = "verifyEmail";
 
 const verifyEmail = async (values: VerifyEmailRequestValues) => {
   return axiosClient
     .post(`/v1/auth/code`, values, {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
+      headers: JSON_HEADERS,
     })
     .then((res) => {
       return res.data;

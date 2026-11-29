@@ -5,8 +5,8 @@ import { Anchor, AnchorLink, Button, Column, Row } from "@/components/shared";
 import { Paginate } from "@/components/shared/paginate/paginate";
 import { Spinner } from "@/components/shared/spinner/spinner";
 import Text from "@/components/shared/text/text";
-import { PAGINATION } from "@/constants/pagination.constants";
-import { Report } from "@/types/report.types";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import { Report } from "@infinidream/shared/types/report.types";
 import { Ul, Li } from "@/components/shared/list/list.styled";
 import { useTheme } from "styled-components";
 import useHighlight from "@/hooks/useHighlight";
@@ -14,15 +14,15 @@ import { HighlightKeys } from "@/constants/highlight.constants";
 import { getUserNameOrEmail } from "@/utils/user.util";
 import { getDreamNameOrUUID } from "@/utils/dream.util";
 import moment from "moment";
-import { SHORT_FORMAT } from "@/constants/moment.constants";
+import { SHORT_FORMAT } from "@infinidream/shared/constants/moment.constants";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Tooltip } from "react-tooltip";
 import { faClipboard, faGears } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "react-toastify";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { useUpdateReport } from "@/api/report/mutation/useUpdateReport";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { truncateString, truncateWords } from "@/utils/string.util";
 import { TYPES } from "@/constants/report.constants";
 import { usePaginateProps } from "@/hooks/usePaginateProps";
@@ -72,7 +72,7 @@ const ReportItem: React.FC<{
           }`,
         );
       }
-    } catch (error) {
+    } catch {
       toast.error(t("components.reports_list.error_processing_report"));
     }
   };

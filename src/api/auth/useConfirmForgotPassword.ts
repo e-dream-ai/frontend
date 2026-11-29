@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { ConfirmForgotPasswordRequestValues } from "@/schemas/confirm-forgot-password.schema";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CONFIRM_FORGOT_PASSWORD_MUTATION_KEY = "confirmForgotPassword";
 
@@ -12,9 +12,7 @@ const confirmForgotPassowrd = async (
 ) => {
   return axiosClient
     .post(`/v1/auth/confirm-forgot-password`, values, {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
+      headers: JSON_HEADERS,
     })
     .then((res) => {
       return res.data;

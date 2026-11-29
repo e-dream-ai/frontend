@@ -16,21 +16,21 @@ import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import RepeatIcon from "@/icons/repeat-icon";
 import ShuffleIcon from "@/icons/shuffle-icon";
 import FlyingBird from "@/icons/flying-bird";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { usePlaybackStore } from "@/stores/playback.store";
 import { DEVICES } from "@/constants/devices.constants";
-import { useSocket } from "@/hooks/useSocket";
-import { useWebClient } from "@/hooks/useWebClient";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
-import { useVideoJs } from "@/hooks/useVideoJS";
+import { useSocket } from "@infinidream/shared/hooks/useSocket";
+import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
+import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
+import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
 import { usePlaybackMetrics } from "@/hooks/usePlaybackMetrics";
 import {
   NEW_REMOTE_CONTROL_EVENT,
   REMOTE_CONTROLS,
-} from "@/constants/remote-control.constants";
-import { RemoteControlEvent } from "@/types/remote-control.types";
+} from "@infinidream/shared/constants/remote-control.constants";
+import { RemoteControlEvent } from "@infinidream/shared/types/remote-control.types";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import { DEVICES_ON_PX } from "@/constants/devices.constants";

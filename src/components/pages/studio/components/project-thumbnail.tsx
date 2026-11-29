@@ -1,6 +1,6 @@
 import React from "react";
 import { Film } from "lucide-react";
-import type { StudioMode } from "@/types/flow.types";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 import { STUDIO_MODE_LABELS } from "../constants/studio-modes";
 import {
   Thumb,

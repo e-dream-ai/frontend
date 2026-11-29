@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { StudioAction, VideoModel } from "../../../../types/studio.types";
+import type {
+  StudioAction,
+  VideoModel,
+} from "@infinidream/shared/types/studio.types";
 import {
   actionLorasFitModel,
   getLoraOptionsForModel,

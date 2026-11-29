@@ -10,15 +10,12 @@ import {
   CreatePasswordResetSchema,
   CreatePasswordResetFormValues,
 } from "@/schemas/forgot-password.schema";
-import { ModalComponent } from "@/types/modal.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleRight, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
-export const ForgotPasswordModal: React.FC<
-  ModalComponent<{
-    isOpen?: boolean;
-  }>
-> = ({ isOpen = false }) => {
+export const ForgotPasswordModal: React.FC<{
+  isOpen?: boolean;
+}> = ({ isOpen = false }) => {
   const { t } = useTranslation();
   const { hideModal } = useModal();
   const handleHideModal = () => hideModal(ModalsKeys.FORGOT_PASSWORD_MODAL);

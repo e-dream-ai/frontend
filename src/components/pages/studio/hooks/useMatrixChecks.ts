@@ -1,11 +1,14 @@
 import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useStudioStore } from "@/stores/studio.store";
-import { DREAM_QUERY_KEY } from "@/api/dream/query/useDream";
-import { useModelConstraints } from "@/api/model/query/useModelConstraints";
-import type { Dream } from "@/types/dream.types";
-import type { ApiResponse } from "@/types/api.types";
-import type { StudioJob, VideoGenParams } from "@/types/studio.types";
+import { DREAM_QUERY_KEY } from "@infinidream/shared/api/dream/query/useDream";
+import { useModelConstraints } from "@infinidream/shared/api/model/query/useModelConstraints";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type {
+  StudioJob,
+  VideoGenParams,
+} from "@infinidream/shared/types/studio.types";
 import {
   guidanceForModel,
   resolveGuidanceConstraint,

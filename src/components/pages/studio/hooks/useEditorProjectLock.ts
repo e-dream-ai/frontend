@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef } from "react";
 import Bugsnag from "@bugsnag/js";
-import useSocket from "@/hooks/useSocket";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 import {
   EDITOR_PROJECT_LOCK_EVENT,
   JOIN_EDITOR_PROJECT_EVENT,
   LEAVE_EDITOR_PROJECT_EVENT,
-} from "@/constants/remote-control.constants";
+} from "@infinidream/shared/constants/remote-control.constants";
 import {
   claimEditorProjectLock,
   EDITOR_SESSION_ID,
@@ -14,7 +14,7 @@ import {
   LOCK_HEARTBEAT_MS,
   releaseEditorProjectLock,
   releaseEditorProjectLockOnUnload,
-} from "@/api/editor-project/editor-project-lock";
+} from "@infinidream/shared/api/editor-project/editor-project-lock";
 
 export type ProjectLockStatus = "idle" | "claiming" | "held" | "blocked";
 

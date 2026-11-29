@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { DeforumSettings } from "@/types/deforum.types";
+import type { DeforumSettings } from "@infinidream/shared/types/deforum.types";
 import {
   DEFORUM_GLOBAL_SCHEDULES,
   DEFORUM_MOTION_ROWS,

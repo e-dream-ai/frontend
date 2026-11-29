@@ -1,8 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { Invite } from "@/types/invite.types";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { Invite } from "@infinidream/shared/types/invite.types";
 import { InviteRequestValues } from "@/schemas/invite.schema";
 import { INVITES_QUERY_KEY } from "../query/useInvites";
 

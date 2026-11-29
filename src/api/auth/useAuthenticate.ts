@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { AuthenticateValues } from "@/schemas/authenticate.schema";
 
 export const AUTHENTICATE_MUTATION_KEY = "authenticate";
@@ -10,9 +10,7 @@ export const AUTHENTICATE_MUTATION_KEY = "authenticate";
 const authenticate = async (values: AuthenticateValues) => {
   return axiosClient
     .get(`/v2/auth/callback`, {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
+      headers: JSON_HEADERS,
       params: {
         code: values.code,
       },

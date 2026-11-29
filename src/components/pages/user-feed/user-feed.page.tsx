@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { useUser } from "@/api/user/query/useUser";
+import { useUser } from "@infinidream/shared/api/user/query/useUser";
 import { Row } from "@/components/shared";
-import { Avatar } from "@/components/shared/avatar/avatar";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import Container from "@/components/shared/container/container";
 import { NotFound } from "@/components/shared/not-found/not-found";
 import RadioButtonGroup from "@/components/shared/radio-button-group/radio-button-group";
@@ -11,8 +11,8 @@ import { Spinner } from "@/components/shared/spinner/spinner";
 import UserDreams from "@/components/shared/user-dreams/user-dreams";
 import MyDreamsGrid from "@/components/shared/my-dreams-grid/my-dreams-grid";
 import { USER_FEED_TYPES } from "@/constants/feed.constants";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useImage } from "@/hooks/useImage";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 import { getUserNameOrEmail } from "@/utils/user.util";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -20,9 +20,9 @@ import { FeedItemFilterType, UserFeedType } from "@/types/feed.types";
 import UserVotedDreams from "@/components/shared/user-dreams/user-voted-dreams";
 import { VoteType } from "@/types/vote.types";
 import { useUserFeedFilter } from "./useUserFeedFilter";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 
 const SECTION_ID = "user-feed";
 

@@ -66,15 +66,15 @@ vi.mock("react", async () => {
   };
 });
 
-vi.mock("../../../../api/query-client", () => ({
+vi.mock("@infinidream/shared/api/query-client", () => ({
   default: { invalidateQueries: mocks.invalidateQueries },
 }));
 
-vi.mock("../../../../api/user/query/useUser", () => ({
+vi.mock("@infinidream/shared/api/user/query/useUser", () => ({
   USER_QUERY_KEY: "getUser",
 }));
 
-vi.mock("../../../../client/axios.client", () => ({
+vi.mock("@infinidream/shared/client/axios.client", () => ({
   axiosClient: { post: mocks.post, put: vi.fn() },
 }));
 

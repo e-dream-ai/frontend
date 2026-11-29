@@ -1,5 +1,5 @@
-import type { DeforumClip } from "@/types/deforum.types";
-import { useDreamPreviewFrame } from "@/api/dream/query/useDreamPreviewFrame";
+import type { DeforumClip } from "@infinidream/shared/types/deforum.types";
+import { useDreamPreviewFrame } from "@infinidream/shared/api/dream/query/useDreamPreviewFrame";
 import { pendingRender } from "../utils/deforum-targets";
 
 /**

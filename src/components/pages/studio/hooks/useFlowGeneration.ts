@@ -2,13 +2,13 @@ import { useCallback, useRef, useState } from "react";
 import Bugsnag from "@bugsnag/js";
 import { toast } from "react-toastify";
 import { useFlowStore } from "@/stores/flow.store";
-import { axiosClient } from "@/client/axios.client";
-import { getRequestHeaders, ContentType } from "@/constants/auth.constants";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { buildVideoAlgoParams } from "@/components/pages/studio/utils/build-video-algo-params";
 import { settingsToAction } from "@/components/pages/studio/utils/resolve-flow-settings";
-import type { FlowTransition } from "@/types/flow.types";
-import queryClient from "@/api/query-client";
-import { USER_QUERY_KEY } from "@/api/user/query/useUser";
+import type { FlowTransition } from "@infinidream/shared/types/flow.types";
+import queryClient from "@infinidream/shared/api/query-client";
+import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
 import { ensureFlowKeyframe } from "@/components/pages/studio/utils/flow-keyframes";
 import {
   resolveGenerationTargets,
@@ -94,7 +94,7 @@ export function useFlowGeneration() {
       const name = `${fromKf.name || "frame"} → ${toKf.name || "frame"}`;
 
       try {
-        const headers = getRequestHeaders({ contentType: ContentType.json });
+        const headers = JSON_HEADERS;
         const [startKeyframe, endKeyframe] = await Promise.all([
           ensureFlowKeyframe(fromKf),
           ensureFlowKeyframe(toKf),

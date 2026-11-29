@@ -1,7 +1,7 @@
 import { useFlowStore } from "@/stores/flow.store";
 import { useStudioStore } from "@/stores/studio.store";
 import { useDeforumStore } from "@/stores/deforum.store";
-import { fetchDream } from "@/api/dream/query/useDream";
+import { fetchDream } from "@infinidream/shared/api/dream/query/useDream";
 import { deforumPlaylistDreams } from "./deforum-targets";
 import { imageOriginFromDreamPrompt } from "./image-prompt";
 import {
@@ -10,7 +10,7 @@ import {
   firstFlowPrompt,
   nameFromPrompt,
 } from "./project-names";
-import type { StudioMode } from "@/types/flow.types";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 
 export type EditorSaveAdapter = {
   pendingDreamUuids: () => string[];

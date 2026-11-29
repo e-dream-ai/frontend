@@ -1,6 +1,6 @@
 import React from "react";
 import { Archive, Search, X } from "lucide-react";
-import type { StudioMode } from "@/types/flow.types";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 import { STUDIO_MODES, STUDIO_MODE_LABELS } from "../constants/studio-modes";
 import {
   ArchivedButton,

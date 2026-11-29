@@ -1,9 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
 import { CreateKeyframeFormRequest } from "@/schemas/create-keyframe.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Keyframe } from "@/types/keyframe.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CREATE_KEYFRAME_MUTATION_KEY = "createKeyframe";
 

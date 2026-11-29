@@ -4,10 +4,10 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { axiosClient } from "@/client/axios.client";
-import type { ApiResponse } from "@/types/api.types";
-import { PLAYLISTS_QUERY_KEY } from "@/api/playlist/query/usePlaylists";
-import useAuth from "@/hooks/useAuth";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { PLAYLISTS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylists";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 
 export interface PlaylistSummary {
   uuid: string;

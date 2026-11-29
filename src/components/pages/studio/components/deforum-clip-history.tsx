@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useDeforumStore } from "@/stores/deforum.store";
-import type { DeforumClip } from "@/types/deforum.types";
+import type { DeforumClip } from "@infinidream/shared/types/deforum.types";
 import { useDeforumLiveFrame } from "../hooks/useDeforumLiveFrame";
 import { useDreamSegments } from "../hooks/useDreamSegments";
 import { useHasBeenVisible } from "../hooks/useHasBeenVisible";

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { StyleReference } from "@/types/studio.types";
+import type { StyleReference } from "@infinidream/shared/types/studio.types";
 import { SelectImageDreamModal } from "./select-image-dream-modal";
 import { CancelBtn } from "./select-modal.styled";
 import { FieldLabel, FieldHint } from "./transition-settings-panel.styled";

@@ -3,8 +3,8 @@ import type {
   StudioAction,
   StudioImage,
   StudioJob,
-} from "@/types/studio.types";
-import { PresignedImage } from "@/components/shared/presigned-image";
+} from "@infinidream/shared/types/studio.types";
+import { PresignedImage } from "@infinidream/shared/components/presigned-image/presigned-image";
 import { comboKeyOf, type CellJobs } from "../utils/batch-selectors";
 import { ROW_THUMB } from "../utils/sized-image";
 import type { CrossfadeSegment } from "./crossfade-video";

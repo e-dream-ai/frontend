@@ -1,4 +1,4 @@
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { isUuid } from "@/utils/string.util";
 
 export type PromptLinkTarget = "dream" | "playlist" | "keyframe";

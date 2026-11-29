@@ -11,7 +11,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { Button, Column, Input, Row } from "@/components/shared";
 import { Spinner } from "../spinner/spinner";
-import { useProviderKey } from "@/api/provider-key/query/useProviderKey";
+import { useProviderKey } from "@infinidream/shared/api/provider-key/query/useProviderKey";
 import { useUpsertProviderKey } from "@/api/provider-key/mutation/useUpsertProviderKey";
 import { useDeleteProviderKey } from "@/api/provider-key/mutation/useDeleteProviderKey";
 import {

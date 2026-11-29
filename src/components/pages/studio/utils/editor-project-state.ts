@@ -1,4 +1,7 @@
-import type { FlowReferenceFrame, FlowTransition } from "@/types/flow.types";
+import type {
+  FlowReferenceFrame,
+  FlowTransition,
+} from "@infinidream/shared/types/flow.types";
 import { DEFAULT_TRANSITION_SETTINGS } from "../constants/default-transition-settings";
 import {
   isStudioTab,
@@ -6,7 +9,7 @@ import {
   type StudioImage,
   type StudioJob,
   type StudioTab,
-} from "@/types/studio.types";
+} from "@infinidream/shared/types/studio.types";
 
 export const EDITOR_STATE_SCHEMA_VERSION = 1;
 

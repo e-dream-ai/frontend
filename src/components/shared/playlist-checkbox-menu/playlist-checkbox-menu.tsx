@@ -1,26 +1,29 @@
 import { useMemo, useState } from "react";
 import styled from "styled-components";
 import { Menu, MenuItem, FocusableItem } from "../menu/menu";
-import Row, { Column } from "../row/row";
-import { usePlaylists } from "@/api/playlist/query/usePlaylists";
+import { Column, Row } from "@infinidream/shared/components/row/row";
+import { usePlaylists } from "@infinidream/shared/api/playlist/query/usePlaylists";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "styled-components";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
-import { Dream } from "@/types/dream.types";
-import { Playlist, PlaylistItem } from "@/types/playlist.types";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
+import { Dream } from "@infinidream/shared/types/dream.types";
+import {
+  Playlist,
+  PlaylistItem,
+} from "@infinidream/shared/types/playlist.types";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import queryClient from "@/api/query-client";
-import { DREAM_QUERY_KEY } from "@/api/dream/query/useDream";
+import queryClient from "@infinidream/shared/api/query-client";
+import { DREAM_QUERY_KEY } from "@infinidream/shared/api/dream/query/useDream";
 import { ClickEvent, EventHandler } from "@szhsin/react-menu";
 import { Tooltip } from "react-tooltip";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import useAuth from "@/hooks/useAuth";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
-import { Button } from "../button/button";
+import { User } from "@infinidream/shared/types/auth.types";
+import { Button } from "@infinidream/shared/components/button/button";
 import { PLAYLIST_REFERENCES_QUERY_KEY } from "@/api/playlist/query/usePlaylistReferences";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 
@@ -224,7 +227,7 @@ const PlaylistMenuItem = ({
           t("components.playlist_checkbox_menu.error_adding_playlist_item"),
         );
       }
-    } catch (error) {
+    } catch {
       toast.error(
         t("components.playlist_checkbox_menu.error_adding_playlist_item"),
       );
@@ -267,7 +270,7 @@ const PlaylistMenuItem = ({
           t("components.playlist_checkbox_menu.error_removing_playlist_item"),
         );
       }
-    } catch (error) {
+    } catch {
       toast.error(
         t("components.playlist_checkbox_menu.error_removing_playlist_item"),
       );

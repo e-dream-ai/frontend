@@ -14,7 +14,7 @@ import type {
   StudioJob,
   ImageGenParams,
   VideoGenParams,
-} from "@/types/studio.types";
+} from "@infinidream/shared/types/studio.types";
 
 type StudioState = {
   activeTab: StudioTab;

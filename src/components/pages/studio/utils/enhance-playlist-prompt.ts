@@ -2,7 +2,7 @@ import type {
   InterpolationFactor,
   UpscaleFactor,
 } from "../constants/enhance-factor-options";
-import type { EnhancePlaylistPrompt } from "@/types/playlist.types";
+import type { EnhancePlaylistPrompt } from "@infinidream/shared/types/playlist.types";
 
 /**
  * The prompt the backend recognises as a runnable enhance playlist

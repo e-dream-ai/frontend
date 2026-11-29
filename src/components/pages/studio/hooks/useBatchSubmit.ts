@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useStudioStore, comboKeyOf } from "@/stores/studio.store";
-import { useCreateDreamFromPrompt } from "@/api/dream/mutation/useCreateDreamFromPrompt";
+import { useCreateDreamFromPrompt } from "@infinidream/shared/api/dream/mutation/useCreateDreamFromPrompt";
 import {
   clampDurationToAllowed,
   getAllowedDurationsForActions,
@@ -9,7 +9,7 @@ import {
   guidanceForModel,
   resolveGuidanceConstraint,
 } from "../constants/guidance-options";
-import { useModelConstraints } from "@/api/model/query/useModelConstraints";
+import { useModelConstraints } from "@infinidream/shared/api/model/query/useModelConstraints";
 import { buildVideoAlgoParams } from "../utils/build-video-algo-params";
 import {
   findCellJob,

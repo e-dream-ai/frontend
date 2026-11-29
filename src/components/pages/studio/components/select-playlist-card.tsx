@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Check } from "lucide-react";
-import { parseEnhancePlaylistPrompt } from "@/types/playlist.types";
-import { generateCloudflareImageURL } from "@/utils/image-handler";
+import { parseEnhancePlaylistPrompt } from "@infinidream/shared/types/playlist.types";
+import { generateCloudflareImageURL } from "@infinidream/shared/utils/image-handler";
 import type { PlaylistSummary } from "../hooks/useUserPlaylists";
 import {
   PlaylistTile,

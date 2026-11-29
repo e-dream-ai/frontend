@@ -1,31 +1,31 @@
 import { NSFW } from "@/constants/select.constants";
-import queryClient from "@/api/query-client";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
+import queryClient from "@infinidream/shared/api/query-client";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import {
   UpdatePlaylistFormValues,
   UpdateVideoPlaylistFormValues,
-} from "@/schemas/update-playlist.schema";
-import { useUpdatePlaylist } from "@/api/playlist/mutation/useUpdatePlaylist";
+} from "@infinidream/shared/schemas/update-playlist.schema";
+import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
 import { toast } from "react-toastify";
 import { SetStateAction, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { UseFormReset, UseFormSetValue } from "react-hook-form";
 import { HandleChangeFile } from "@/types/media.types";
-import { Playlist } from "@/types/playlist.types";
+import { Playlist } from "@infinidream/shared/types/playlist.types";
 import {
   generateDreamVideoFormRequest,
   useUploadDreamVideo,
 } from "@/api/dream/hooks/useUploadDreamVideo";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import router from "@/routes/router";
-import { ROUTES } from "@/constants/routes.constants";
-import { FileState } from "@/constants/file.constants";
-import { getFileNameWithoutExtension } from "@/utils/file-uploader.util";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { FileState } from "@infinidream/shared/constants/file.constants";
+import { getFileNameWithoutExtension } from "@infinidream/shared/utils/file-uploader.util";
 import { createAddFileHandler } from "@/utils/file.util";
 import { CreateDreamFormValues } from "@/schemas/dream.schema";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 
 type HookParams = {
   playlistUUID?: string;

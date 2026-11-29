@@ -1,4 +1,4 @@
-import type { StudioMode } from "@/types/flow.types";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 
 /**
  * The studio apps, in the order the header toggle renders them.

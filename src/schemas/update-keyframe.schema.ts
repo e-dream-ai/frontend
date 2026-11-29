@@ -1,5 +1,5 @@
 import * as yup from "yup";
-import { CompletedPart } from "./multipart-upload";
+import { CompletedPart } from "@infinidream/shared/schemas/multipart-upload";
 
 export type UpdateKeyframeFormValues = {
   name: string;

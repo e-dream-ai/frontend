@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import styled, { css } from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 
 export const Group = styled.div`
   display: flex;

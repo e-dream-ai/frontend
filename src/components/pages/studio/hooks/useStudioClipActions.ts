@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useStudioStore } from "@/stores/studio.store";
-import type { StudioJob } from "@/types/studio.types";
+import type { StudioJob } from "@infinidream/shared/types/studio.types";
 import { comboKeyOf } from "../utils/batch-selectors";
 
 // The output playlist follows the matrix through useActionPlaylistSync, so

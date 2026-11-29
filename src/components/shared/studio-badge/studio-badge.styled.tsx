@@ -1,7 +1,7 @@
 import styled from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
-import { EDITOR_BADGE } from "@/constants/editor-badge.constants";
-import type { StudioMode } from "@/types/flow.types";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
+import { EDITOR_BADGE } from "@infinidream/shared/constants/editor-badge.constants";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 
 export const Badge = styled.span<{ $mode: StudioMode }>`
   display: inline-flex;

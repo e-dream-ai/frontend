@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useState } from "react";
 import {
   REMOTE_CONTROLS,
   NEW_REMOTE_CONTROL_EVENT,
-} from "@/constants/remote-control.constants";
+} from "@infinidream/shared/constants/remote-control.constants";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
-import { useSocket } from "@/hooks/useSocket";
+import { useSocket } from "@infinidream/shared/hooks/useSocket";
 import {
   RemoteControlContainer,
   IconButton,
@@ -28,14 +28,14 @@ import {
   DreamArtworkLink,
   DreamInfoLink,
 } from "./remote-control.styled";
-import { onNewRemoteControlEvent } from "@/utils/socket.util";
-import useSocketEventListener from "@/hooks/useSocketEventListener";
+import { onNewRemoteControlEvent } from "@infinidream/shared/utils/socket.util";
+import useSocketEventListener from "@infinidream/shared/hooks/useSocketEventListener";
 import {
   RemoteControlEvent,
   RemoteControlEventData,
-} from "@/types/remote-control.types";
-import { useWebClient } from "@/hooks/useWebClient";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
+} from "@infinidream/shared/types/remote-control.types";
+import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
+import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
 import { usePlaybackMetrics } from "@/hooks/usePlaybackMetrics";
 import {
   FaThumbsUp,
@@ -54,9 +54,9 @@ import { DEVICES_ON_PX } from "@/constants/devices.constants";
 import { ControlContainerDesktop } from "./control-container-desktop";
 import { ControlContainerMobile } from "./control-container-mobile";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { usePlaybackStore } from "@/stores/playback.store";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { ReportDreamModal } from "@/components/modals/report-dream.modal";
 import { toast } from "react-toastify";
 
@@ -153,10 +153,7 @@ export const RemoteControl: React.FC = () => {
 
       emit(NEW_REMOTE_CONTROL_EVENT, {
         event,
-        uuid:
-          event === REMOTE_CONTROLS.REPORT.event
-            ? currentDream?.uuid
-            : undefined,
+        uuid: undefined,
         isWebClientEvent: isWebClientActive,
       });
     },

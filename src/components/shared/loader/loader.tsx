@@ -1,4 +1,4 @@
-import Row from "../row/row";
+import { Row } from "@infinidream/shared/components/row/row";
 import { Spinner } from "../spinner/spinner";
 
 export const Loader: React.FC = () => (

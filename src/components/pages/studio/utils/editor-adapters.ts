@@ -7,8 +7,8 @@ import {
   useDeforumStore,
   type DeforumProjectState,
 } from "@/stores/deforum.store";
-import type { StudioMode } from "@/types/flow.types";
-import type { EditorProjectState } from "@/types/editor-project.types";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
+import type { EditorProjectState } from "@infinidream/shared/types/editor-project.types";
 import {
   fromPersistedActionState,
   fromPersistedFlowState,

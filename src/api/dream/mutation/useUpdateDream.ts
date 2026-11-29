@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { UpdateDreamRequestValues } from "@/schemas/update-dream.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { Dream } from "@infinidream/shared/types/dream.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 type MutateFunctionParams = {
   uuid?: string;
@@ -15,9 +15,7 @@ const updateDream = ({ uuid }: MutateFunctionParams) => {
   return async (values: UpdateDreamRequestValues) => {
     return axiosClient
       .put(`/v1/dream/${uuid ?? ""}`, values, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => {
         return res.data;

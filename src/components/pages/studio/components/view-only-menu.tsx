@@ -1,10 +1,10 @@
 import React, { useId, useRef } from "react";
 import { ChevronDown, Copy, Eye, Loader2 } from "lucide-react";
-import { Avatar } from "@/components/shared/avatar/avatar";
-import { ROUTES } from "@/constants/routes.constants";
-import { useImage } from "@/hooks/useImage";
-import type { EditorProjectOwner } from "@/types/editor-project.types";
-import type { ResizeOptions } from "@/types/image.types";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { useImage } from "@infinidream/shared/hooks/useImage";
+import type { EditorProjectOwner } from "@infinidream/shared/types/editor-project.types";
+import type { ResizeOptions } from "@infinidream/shared/types/image.types";
 import { useDismiss } from "../hooks/useDismiss";
 import { Anchor } from "./new-project-menu.styled";
 import {

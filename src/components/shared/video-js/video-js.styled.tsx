@@ -1,7 +1,7 @@
 import {
   LONG_CROSSFADE_DURATION,
   SHORT_CROSSFADE_DURATION,
-} from "@/constants/video-js.constants";
+} from "@infinidream/shared/constants/video-js.constants";
 import styled from "styled-components";
 
 export const VideoWrapper = styled.div`

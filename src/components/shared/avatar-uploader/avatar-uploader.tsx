@@ -1,6 +1,6 @@
 import { fileTypeFromBlob } from "file-type";
 import { HandleChangeFile } from "@/types/media.types";
-import { Avatar } from "@/components/shared/avatar/avatar";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlusSquare } from "@fortawesome/free-solid-svg-icons";
 import { useCallback, useEffect, useMemo } from "react";
@@ -9,8 +9,8 @@ import styled, { useTheme } from "styled-components";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE_MB,
-} from "@/constants/file.constants";
-import { getFileExtension } from "@/utils/file-uploader.util";
+} from "@infinidream/shared/constants/file.constants";
+import { getFileExtension } from "@infinidream/shared/utils/file-uploader.util";
 
 const StyledFileUploaderDropzone = styled.div`
   width: 100%;

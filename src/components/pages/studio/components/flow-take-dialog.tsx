@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
-import type { Dream } from "@/types/dream.types";
-import type { TransitionHistoryEntry } from "@/types/flow.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { TransitionHistoryEntry } from "@infinidream/shared/types/flow.types";
 import { useLightboxA11y } from "../hooks/useLightboxA11y";
 import { mediaAspectRatio } from "../utils/media-aspect-ratio";
 import { formatRunTime } from "../utils/transition-history.util";

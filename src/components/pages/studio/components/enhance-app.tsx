@@ -10,19 +10,19 @@ import {
 } from "../constants/enhance-factor-options";
 import type { PlaylistSummary } from "../hooks/useUserPlaylists";
 import { useEnhanceStore } from "@/stores/enhance.store";
-import type { EditorProjectPlaylistRef } from "@/types/editor-project.types";
+import type { EditorProjectPlaylistRef } from "@infinidream/shared/types/editor-project.types";
 import {
   PLAYLIST_QUERY_KEY,
   playlistQueryOptions,
   usePlaylist,
-} from "@/api/playlist/query/usePlaylist";
-import { useRunPlaylist } from "@/api/playlist/mutation/useRunPlaylist";
+} from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { useRunPlaylist } from "@infinidream/shared/api/playlist/mutation/useRunPlaylist";
 import {
   ENHANCE_RUN_PREVIEW_QUERY_KEY,
   useEnhanceRunPreview,
-} from "@/api/playlist/query/useEnhanceRunPreview";
-import { useUpdatePlaylist } from "@/api/playlist/mutation/useUpdatePlaylist";
-import { PlaylistProgress } from "@/components/shared/dream-progress/playlist-progress";
+} from "@infinidream/shared/api/playlist/query/useEnhanceRunPreview";
+import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
+import { PlaylistProgress } from "@infinidream/shared/components/dream-progress/playlist-progress";
 import {
   describePlaylistContents,
   usePlaylistMetadata,
@@ -39,7 +39,7 @@ import {
   defaultUpscaleFactor,
   describeEnhanceResult,
 } from "../utils/enhance-media";
-import { formatEnhanceRunSummary } from "@/utils/enhance-run-summary";
+import { formatEnhanceRunSummary } from "@infinidream/shared/utils/enhance-run-summary";
 import { useStudioEditLock } from "../hooks/useStudioEditLock";
 import {
   AppBody,

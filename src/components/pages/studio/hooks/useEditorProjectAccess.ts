@@ -1,5 +1,5 @@
-import { useEditorProject } from "@/api/editor-project/query/useEditorProject";
-import type { EditorProject } from "@/types/editor-project.types";
+import { useEditorProject } from "@infinidream/shared/api/editor-project/query/useEditorProject";
+import type { EditorProject } from "@infinidream/shared/types/editor-project.types";
 
 export type EditorProjectAccess =
   | { status: "loading" }

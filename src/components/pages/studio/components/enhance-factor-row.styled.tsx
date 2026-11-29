@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 
 /**
  * Labels in one column, toggle groups in the other. The groups share the

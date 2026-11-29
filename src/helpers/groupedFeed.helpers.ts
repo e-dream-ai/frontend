@@ -1,6 +1,6 @@
 import { InfiniteData } from "@tanstack/react-query";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { Dream } from "@infinidream/shared/types/dream.types";
 import { FeedItem, VirtualPlaylist } from "@/types/feed.types";
 
 export type GroupedFeedResponse = {

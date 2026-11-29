@@ -14,8 +14,11 @@ import TermsOfServicePage from "@/components/pages/terms-of-service/terms-of-ser
 import ViewDreamPage from "@/components/pages/view-dream/view-dream.page";
 import ViewPlaylistPage from "@/components/pages/view-playlist/view-playlist.page";
 import ViewKeyframePage from "@/components/pages/view-keyframe/view-keyframe.page";
-import { ROLES } from "@/constants/role.constants";
-import { ROUTES, STUDIO_ROUTES } from "@/constants/routes.constants";
+import { ROLES } from "@infinidream/shared/constants/role.constants";
+import {
+  ROUTES,
+  STUDIO_ROUTES,
+} from "@infinidream/shared/constants/routes.constants";
 import {
   Navigate,
   Outlet,
@@ -43,10 +46,10 @@ import RemoteControlPage from "@/components/pages/remote-control/remote-control.
 import Providers, { withProviders } from "@/providers/providers";
 import { PlayerTray } from "@/components/shared/player-tray/player-tray";
 import ScrollToHashElement from "@/components/shared/scroll-to-hash/scroll-to-hash";
-import useAuth from "@/hooks/useAuth";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
-import { useVideoJs } from "@/hooks/useVideoJS";
-import useSocket from "@/hooks/useSocket";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
+import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 
 export const RootElement = () => {
   const location = useLocation();
@@ -86,7 +89,7 @@ const RootElementWithProviders = withProviders(...Providers)(RootElement);
 const NotFoundPageWithProviders = withProviders(...Providers)(NotFoundPage);
 const StudioRouteWithProviders = withProviders(...Providers)(() => (
   <ProtectedRoute allowedRoles={[ROLES.CREATOR_GROUP, ROLES.ADMIN_GROUP]}>
-    <StudioLayout />
+    <StudioLayout notFound={<NotFoundPage />} />
   </ProtectedRoute>
 ));
 const StudioProjectsRouteWithProviders = withProviders(...Providers)(() => (

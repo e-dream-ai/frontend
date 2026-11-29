@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { RefreshMultipartUpload } from "@/types/dream.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { RefreshMultipartUpload } from "@infinidream/shared/types/dream.types";
 import { CancelTokenSource } from "axios";
-import { RefreshMultipartUploadUrlFormValues } from "@/schemas/multipart-upload";
+import { RefreshMultipartUploadUrlFormValues } from "@infinidream/shared/schemas/multipart-upload";
 
 export const REFRESH_MULTIPART_UPLOAD_URL_MUTATION_KEY =
   "refreshMultipartUploadUrl";
@@ -19,9 +19,7 @@ const refreshMultipartUploadUrl = ({
   return async ({ uuid, ...params }: RefreshMultipartUploadUrlFormValues) => {
     return axiosClient
       .post(`/v1/dream/${uuid}/refresh-multipart-upload-url`, params, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
         cancelToken: cancelTokenSource?.token,
       })
       .then((res) => {

@@ -1,12 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { FILE_FORM } from "@/constants/file.constants";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import { FILE_FORM } from "@infinidream/shared/constants/file.constants";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { FileFormValues } from "@/schemas/file.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { Dream } from "@infinidream/shared/types/dream.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CREATE_DREAM_MUTATION_KEY = "createDream";
 

@@ -1,13 +1,13 @@
-import { Avatar } from "@/components/shared/avatar/avatar";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import Text from "@/components/shared/text/text";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 import { StyledUserCard, StyledUserCardList } from "./user-card.styled";
-import { Sizes } from "@/types/sizes.types";
+import { Sizes } from "@infinidream/shared/types/sizes.types";
 import { Column, Row } from "@/components/shared";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { getUserName } from "@/utils/user.util";
-import { useImage } from "@/hooks/useImage";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 
 const UserCard: React.FC<{ user: User; size: Sizes }> = ({ user, size }) => {
   const navigate = useNavigate();

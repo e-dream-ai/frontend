@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { useWebClient } from "@/hooks/useWebClient";
-import { useVideoJs } from "@/hooks/useVideoJS";
+import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
+import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
 import { useVideoFPS } from "@/hooks/useVideoFPS";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
+import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
 
 export type PlaybackMetrics = {
   currentTime: number;

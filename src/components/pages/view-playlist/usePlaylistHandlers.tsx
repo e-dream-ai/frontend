@@ -1,9 +1,9 @@
-import queryClient from "@/api/query-client";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@/api/playlist/query/usePlaylistKeyframes";
-import { UpdatePlaylistFormValues } from "@/schemas/update-playlist.schema";
-import { useUpdatePlaylist } from "@/api/playlist/mutation/useUpdatePlaylist";
+import queryClient from "@infinidream/shared/api/query-client";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
+import { UpdatePlaylistFormValues } from "@infinidream/shared/schemas/update-playlist.schema";
+import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
 import { toast } from "react-toastify";
 import { SetStateAction, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -11,27 +11,33 @@ import { UseFormReset } from "react-hook-form";
 import { useUpdateThumbnailPlaylist } from "@/api/playlist/mutation/useUpdateThumbnailPlaylist";
 import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import { TOAST_DEFAULT_CONFIG } from "@/constants/toast.constants";
-import { ItemOrder, SetItemOrder } from "@/types/dnd.types";
+import { ItemOrder, SetItemOrder } from "@infinidream/shared/types/dnd.types";
 import {
   formatPlaylistRequest,
   getOrderedItemsPlaylistRequest,
 } from "@/utils/playlist.util";
-import { useOrderPlaylist } from "@/api/playlist/mutation/useOrderPlaylist";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
+import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
 import { useDeletePlaylistKeyframe } from "@/api/playlist/mutation/useDeletePlaylistKeyframe";
-import { Playlist, PlaylistItem } from "@/types/playlist.types";
-import { User } from "@/types/auth.types";
+import {
+  Playlist,
+  PlaylistItem,
+} from "@infinidream/shared/types/playlist.types";
+import { User } from "@infinidream/shared/types/auth.types";
 import { useDeletePlaylist } from "@/api/playlist/mutation/useDeletePlaylist";
 import { useUploadDreamVideo } from "@/api/dream/hooks/useUploadDreamVideo";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import router from "@/routes/router";
-import { FULL_CREATE_ROUTES, ROUTES } from "@/constants/routes.constants";
-import { FileState } from "@/constants/file.constants";
-import { getFileNameWithoutExtension } from "@/utils/file-uploader.util";
-import useSocket from "@/hooks/useSocket";
-import { emitPlayPlaylist } from "@/utils/socket.util";
+import {
+  FULL_CREATE_ROUTES,
+  ROUTES,
+} from "@infinidream/shared/constants/routes.constants";
+import { FileState } from "@infinidream/shared/constants/file.constants";
+import { getFileNameWithoutExtension } from "@infinidream/shared/utils/file-uploader.util";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import { emitPlayPlaylist } from "@infinidream/shared/utils/socket.util";
 import { createAddFileHandler } from "@/utils/file.util";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
 
 type HookParams = {

@@ -1,7 +1,7 @@
 import { ReactElement, Fragment } from "react";
 import { AnchorLink } from "@/components/shared";
-import { ROUTES } from "@/constants/routes.constants";
-import { useAuth } from "@/hooks/useAuth";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import {
   AnchorIcon,
@@ -22,10 +22,10 @@ import StyledHeader, {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLock, faPencil, faUser } from "@fortawesome/free-solid-svg-icons";
 import { getUserNameOrEmail } from "@/utils/user.util";
-import { useImage } from "@/hooks/useImage";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
-import useSocket from "@/hooks/useSocket";
-import { useWebClient } from "@/hooks/useWebClient";
+import { useImage } from "@infinidream/shared/hooks/useImage";
+import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
 
 const AuthAnchor: React.FC<{
   text: string;

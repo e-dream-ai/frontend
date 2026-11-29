@@ -1,5 +1,5 @@
 import axios, { AxiosError } from "axios";
-import { ApiResponse } from "@/types/api.types";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
 
 export type AuthAlertVariant = "error" | "warning" | "success" | "info";
 

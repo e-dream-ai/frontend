@@ -1,4 +1,4 @@
-import type { StudioAction } from "@/types/studio.types";
+import type { StudioAction } from "@infinidream/shared/types/studio.types";
 
 type ActionWithLoras = Pick<StudioAction, "highNoiseLoras" | "lowNoiseLoras">;
 

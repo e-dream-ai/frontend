@@ -4,7 +4,7 @@ import { Anchor, Footer, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
 import Header from "@/components/shared/header/header";
 import Text from "@/components/shared/text/text";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 
 export const ErrorPage: React.FC = () => {
   const { t } = useTranslation();

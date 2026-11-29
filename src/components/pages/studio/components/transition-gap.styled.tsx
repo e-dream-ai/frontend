@@ -1,10 +1,10 @@
 import styled, { css, keyframes } from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 import {
   ProgressContent,
   ProgressLabel,
   ProgressEta,
-} from "@/components/shared/dream-progress/dream-progress.styled";
+} from "@infinidream/shared/components/dream-progress/dream-progress.styled";
 
 const pulseDot = keyframes`
   0%, 100% { opacity: 1; transform: scale(1); }

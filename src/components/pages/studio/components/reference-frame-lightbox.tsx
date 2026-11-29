@@ -1,5 +1,5 @@
 import React from "react";
-import type { FlowReferenceFrame } from "@/types/flow.types";
+import type { FlowReferenceFrame } from "@infinidream/shared/types/flow.types";
 import { useFlowStore } from "@/stores/flow.store";
 import { useReferenceFrameImage } from "../hooks/useReferenceFrameImage";
 import { StudioLightbox } from "./studio-lightbox";

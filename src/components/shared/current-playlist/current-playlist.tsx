@@ -11,14 +11,14 @@ import { Spinner } from "@/components/shared/spinner/spinner";
 import {
   NEW_REMOTE_CONTROL_EVENT,
   REMOTE_CONTROLS,
-} from "@/constants/remote-control.constants";
-import useSocket from "@/hooks/useSocket";
+} from "@infinidream/shared/constants/remote-control.constants";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
 import { ItemCardSkeleton } from "../item-card/item-card";
 import { useTheme } from "styled-components";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 
 export const CurrentPlaylist = () => {
   const { t } = useTranslation();

@@ -7,7 +7,7 @@ import {
   faList,
   faUpload,
 } from "@fortawesome/free-solid-svg-icons";
-import { useCreatePlaylist } from "@/api/playlist/mutation/useCreatePlaylist";
+import { useCreatePlaylist } from "@infinidream/shared/api/playlist/mutation/useCreatePlaylist";
 import {
   AnchorLink,
   Button,
@@ -17,46 +17,46 @@ import {
   Row,
   TextArea,
 } from "@/components/shared";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import Text from "@/components/shared/text/text";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import router from "@/routes/router";
 import CreatePlaylistSchema, {
   CreatePlaylistFormValues,
-} from "@/schemas/create-playlist.schema";
+} from "@infinidream/shared/schemas/create-playlist.schema";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   ALLOWED_VIDEO_TYPES,
   FileState,
   MAX_FILE_SIZE_MB,
-} from "@/constants/file.constants";
+} from "@infinidream/shared/constants/file.constants";
 import { HandleChangeFile } from "@/types/media.types";
 import {
   generateDreamVideoFormRequest,
   useUploadDreamVideo,
 } from "@/api/dream/hooks/useUploadDreamVideo";
-import { Playlist } from "@/types/playlist.types";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
+import { Playlist } from "@infinidream/shared/types/playlist.types";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import Restricted from "@/components/shared/restricted/restricted";
 import {
   DREAM_PERMISSIONS,
   PLAYLIST_PERMISSIONS,
-} from "@/constants/permissions.constants";
+} from "@infinidream/shared/constants/permissions.constants";
 import { VideoList } from "@/components/shared/video-list/video-list";
 import { UploadVideosProgress } from "@/components/shared/upload-videos-progress/upload-videos-progress";
 import { Tooltip } from "react-tooltip";
 import { createAddFileHandler } from "@/utils/file.util";
 import { CCBY_ID } from "@/constants/terms-of-service";
 import { CreateDreamFormValues } from "@/schemas/dream.schema";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { hasOptedIntoNsfw, isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 export const CreatePlaylist: React.FC = () => {
   const { t } = useTranslation();
   const { user } = useAuth();

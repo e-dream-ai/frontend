@@ -1,6 +1,6 @@
 import { useCallback } from "react";
-import { useDream } from "@/api/dream/query/useDream";
-import { useModels } from "@/api/model/query/useModels";
+import { useDream } from "@infinidream/shared/api/dream/query/useDream";
+import { useModels } from "@infinidream/shared/api/model/query/useModels";
 import {
   imageOriginFromDreamPrompt,
   imageSettings,

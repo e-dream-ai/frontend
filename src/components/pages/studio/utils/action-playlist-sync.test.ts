@@ -3,9 +3,9 @@ import type {
   StudioAction,
   StudioImage,
   StudioJob,
-} from "../../../../types/studio.types";
-import type { PlaylistItem } from "../../../../types/playlist.types";
-import type { Dream } from "../../../../types/dream.types";
+} from "@infinidream/shared/types/studio.types";
+import type { PlaylistItem } from "@infinidream/shared/types/playlist.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import {
   matrixDreamUuids,
   planPlaylistChanges,

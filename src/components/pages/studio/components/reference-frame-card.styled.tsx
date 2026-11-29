@@ -1,9 +1,9 @@
 import styled, { css, keyframes } from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 import {
   ProgressContent,
   ProgressEta,
-} from "@/components/shared/dream-progress/dream-progress.styled";
+} from "@infinidream/shared/components/dream-progress/dream-progress.styled";
 
 const errorBreathe = keyframes`
   0%, 100% { box-shadow: 0 0 0 0 ${FLOW.errorDim}; }

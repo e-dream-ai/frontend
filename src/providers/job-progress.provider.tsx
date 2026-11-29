@@ -6,26 +6,28 @@ import {
   type QueryClient,
 } from "@tanstack/react-query";
 import type { Socket } from "socket.io-client";
-import useSocket from "@/hooks/useSocket";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 import {
   DREAM_PROGRESS_QUERY_KEY,
   applyProgress,
-} from "@/hooks/useDreamProgress";
-import { JOB_PROGRESS_EVENT } from "@/constants/remote-control.constants";
-import { DREAM_QUERY_KEY } from "@/api/dream/query/useDream";
-import { MY_DREAMS_QUERY_KEY } from "@/api/dream/query/useMyDreams";
-import { DREAMS_QUERY_KEY } from "@/api/dream/query/useDreams";
-import { MY_IMAGE_DREAMS_QUERY_KEY } from "@/api/dream/query/useMyImageDreams";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLISTS_QUERY_KEY } from "@/api/playlist/query/usePlaylists";
+} from "@infinidream/shared/hooks/useDreamProgress";
+import { JOB_PROGRESS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
+import { DREAM_QUERY_KEY } from "@infinidream/shared/api/dream/query/useDream";
+import {
+  DREAMS_QUERY_KEY,
+  MY_DREAMS_QUERY_KEY,
+} from "@infinidream/shared/api/dream/dream.keys";
+import { MY_IMAGE_DREAMS_QUERY_KEY } from "@infinidream/shared/api/dream/query/useMyImageDreams";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLISTS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylists";
 import { MY_PLAYLISTS_QUERY_KEY } from "@/api/playlist/query/useMyPlaylists";
 import { FEED_QUERY_KEY } from "@/api/feed/query/useFeed";
 import { FEED_MY_DREAMS_QUERY_KEY } from "@/api/feed/query/useFeedMyDreams";
 import { RANKED_FEED_QUERY_KEY } from "@/api/feed/query/useRankedFeed";
 import { GROUPED_FEED_QUERY_KEY } from "@/api/feed/query/useGroupedFeed";
-import type { DreamJobProgress } from "@/types/job-progress.types";
-import { isActiveProgress } from "@/utils/job-progress.util";
+import type { DreamJobProgress } from "@infinidream/shared/types/job-progress.types";
+import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
 
 const REFRESH_DELAY_MS = 300;
 const LIST_QUERY_KEYS = [

@@ -2,7 +2,7 @@ import type {
   StudioAction,
   StudioImage,
   StudioJob,
-} from "@/types/studio.types";
+} from "@infinidream/shared/types/studio.types";
 
 export const comboKeyOf = (imageUuid: string, actionId: string) =>
   `${imageUuid}:${actionId}`;

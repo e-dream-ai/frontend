@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { PlaylistItem } from "@/types/playlist.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { PlaylistItem } from "@infinidream/shared/types/playlist.types";
 
 export const PLAYLIST_REFERENCES_QUERY_KEY = "getPlaylistReferences";
 
@@ -15,9 +15,7 @@ const getPlaylistReferences = ({ uuid }: QueryFunctionParams) => {
   return async () =>
     axiosClient
       .get(`/v1/playlist/${uuid}/references`, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };

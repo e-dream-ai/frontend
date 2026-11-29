@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import type { Dream } from "@/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { resolveDreamMedia } from "../utils/resolve-dream-media";
 
 export const useDreamMediaResolver = () => {

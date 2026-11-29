@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { RemoteControl } from "@/components/shared/remote-control/remote-control";
 import { CurrentPlaylist } from "@/components/shared/current-playlist/current-playlist";
 import { VideoJS } from "@/components/shared/video-js/video-js";
-import { useWebClient } from "@/hooks/useWebClient";
+import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
 import { Button } from "@/components/shared";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";

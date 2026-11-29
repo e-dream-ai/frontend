@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { delayedAppearance } from "@/styles/delayed-appearance";
+import { delayedAppearance } from "@infinidream/shared/styles/delayed-appearance";
 
 export const Overlay = styled.div`
   position: fixed;

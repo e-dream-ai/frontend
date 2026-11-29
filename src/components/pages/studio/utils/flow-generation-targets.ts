@@ -1,4 +1,7 @@
-import type { FlowReferenceFrame, FlowTransition } from "@/types/flow.types";
+import type {
+  FlowReferenceFrame,
+  FlowTransition,
+} from "@infinidream/shared/types/flow.types";
 import { isTransitionMismatched } from "./frame-aspect";
 import { isTransitionStale } from "./transition-staleness";
 

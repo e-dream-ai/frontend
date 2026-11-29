@@ -1,5 +1,8 @@
 import styled from "styled-components";
-import { FLOW, flowSlideIn } from "@/constants/flow-theme.constants";
+import {
+  FLOW,
+  flowSlideIn,
+} from "@infinidream/shared/constants/flow-theme.constants";
 
 export const Overlay = styled.div`
   position: fixed;

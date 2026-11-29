@@ -1,9 +1,9 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Button, ItemCard, ItemCardList, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import { Section } from "@/components/shared/section/section";
-import { FORMAT } from "@/constants/moment.constants";
+import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import moment from "moment";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm, Controller, FormProvider } from "react-hook-form";
@@ -12,14 +12,14 @@ import { Navigate, useParams } from "react-router-dom";
 import UpdateKeyframeSchema, {
   UpdateKeyframeFormValues,
 } from "@/schemas/update-keyframe.schema";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import Restricted from "@/components/shared/restricted/restricted";
 import { Spinner } from "@/components/shared/spinner/spinner";
 import Text from "@/components/shared/text/text";
 import { ThumbnailInput } from "@/components/shared/thumbnail-input/thumbnail-input";
-import { KEYFRAMES_PERMISSIONS } from "@/constants/permissions.constants";
-import { ROUTES } from "@/constants/routes.constants";
-import useAuth from "@/hooks/useAuth";
+import { KEYFRAMES_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -37,17 +37,17 @@ import {
   KEYFRAME_QUERY_KEY,
   useKeyframe,
 } from "@/api/keyframe/query/useKeyframe";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 import { useUsers } from "@/api/user/query/useUsers";
-import usePermission from "@/hooks/usePermission";
-import { useImage } from "@/hooks/useImage";
+import usePermission from "@infinidream/shared/hooks/usePermission";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 import router from "@/routes/router";
 import { useDeleteKeyframe } from "@/api/keyframe/mutation/useDeleteKeyframe";
-import queryClient from "@/api/query-client";
+import queryClient from "@infinidream/shared/api/query-client";
 import { useUpdateKeyframe } from "@/api/keyframe/mutation/useUpdateKeyframe";
 import { useUpdateImageKeyframe } from "@/api/keyframe/mutation/useUpdateImageKeyframe";
 import { useDeleteImageKeyframe } from "@/api/keyframe/mutation/useDeleteImageKeyframe";
-import { getDisplayedOwnerProfileRoute } from "@/utils/router.util";
+import { getDisplayedOwnerProfileRoute } from "@infinidream/shared/utils/router.util";
 import { FormInput } from "@/components/shared/input/input";
 
 type Params = { uuid: string };

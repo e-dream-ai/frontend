@@ -1,5 +1,8 @@
-import type { StudioAction, VideoModel } from "@/types/studio.types";
-import type { TransitionSettings } from "@/types/flow.types";
+import type {
+  StudioAction,
+  VideoModel,
+} from "@infinidream/shared/types/studio.types";
+import type { TransitionSettings } from "@infinidream/shared/types/flow.types";
 import { ACTION_PRESETS } from "@/components/pages/studio/constants/action-presets";
 import { TRANSITION_PRESETS } from "@/components/pages/studio/constants/transition-presets";
 import { fieldComparisonKey } from "./transition-field-values";

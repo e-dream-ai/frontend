@@ -1,6 +1,9 @@
 import styled from "styled-components";
 import { ratioBox } from "../utils/ratio-box";
-import { FLOW, flowFadeIn } from "@/constants/flow-theme.constants";
+import {
+  FLOW,
+  flowFadeIn,
+} from "@infinidream/shared/constants/flow-theme.constants";
 
 export const PreviewContainer = styled.div<{ $divider: "top" | "bottom" }>`
   padding: 24px 28px;

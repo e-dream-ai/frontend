@@ -1,20 +1,20 @@
 import { useQueries, type QueryFunctionContext } from "@tanstack/react-query";
-import type { ApiResponse } from "@/types/api.types";
-import type { Dream } from "@/types/dream.types";
-import { useDreamRooms } from "@/hooks/useDreamRooms";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import { useDreamRooms } from "@infinidream/shared/hooks/useDreamRooms";
 import { useCallback, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { toast } from "react-toastify";
-import useSocket from "@/hooks/useSocket";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 import { useStudioStore } from "@/stores/studio.store";
-import queryClient from "@/api/query-client";
+import queryClient from "@infinidream/shared/api/query-client";
 import {
   DREAM_QUERY_KEY,
   fetchDream,
   getDreamResponse,
-} from "@/api/dream/query/useDream";
-import { USER_QUERY_KEY } from "@/api/user/query/useUser";
-import { JOB_PROGRESS_EVENT } from "@/constants/remote-control.constants";
+} from "@infinidream/shared/api/dream/query/useDream";
+import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
+import { JOB_PROGRESS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
 import { dreamMediaUrl } from "../utils/resolve-dream-media";
 import { useDreamMediaResolver } from "./useDreamMediaResolver";
 import {

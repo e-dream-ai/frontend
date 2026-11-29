@@ -1,4 +1,4 @@
-import type { ImageModel } from "@/types/studio.types";
+import type { ImageModel } from "@infinidream/shared/types/studio.types";
 
 interface BuildImageAlgoParamsInput {
   model: ImageModel;

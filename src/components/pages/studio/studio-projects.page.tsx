@@ -1,19 +1,22 @@
 import React, { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
-import { useEditorProjects } from "@/api/editor-project/query/useEditorProjects";
-import { usePrefetchEditorProject } from "@/api/editor-project/query/usePrefetchEditorProject";
+import { useEditorProjects } from "@infinidream/shared/api/editor-project/query/useEditorProjects";
+import { usePrefetchEditorProject } from "@infinidream/shared/api/editor-project/query/usePrefetchEditorProject";
 import { preloadEditor } from "./components/lazy-editors";
 import { NewProjectMenu } from "./components/new-project-menu";
 import { ProjectControls } from "./components/project-controls";
 import { ProjectThumbnail } from "./components/project-thumbnail";
 import { ArchivedProjectDialog } from "./components/archived-project-dialog";
 import { useStudioProjectArchive } from "./hooks/useStudioProjectArchive";
-import { buildStudioProjectPath, ROUTES } from "@/constants/routes.constants";
-import type { StudioMode } from "@/types/flow.types";
-import type { EditorProjectSummary } from "@/types/editor-project.types";
+import {
+  buildStudioProjectPath,
+  ROUTES,
+} from "@infinidream/shared/constants/routes.constants";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
+import type { EditorProjectSummary } from "@infinidream/shared/types/editor-project.types";
 import { STUDIO_MODE_LABELS } from "./constants/studio-modes";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
 import {
   ArchiveButton,
   Body,

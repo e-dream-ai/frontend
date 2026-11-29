@@ -10,9 +10,9 @@ import {
   Input,
   Row,
 } from "@/components/shared";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import Text from "@/components/shared/text/text";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import CreateKeyframeSchema, {
@@ -21,29 +21,29 @@ import CreateKeyframeSchema, {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAddPlaylistKeyframe } from "@/api/playlist/mutation/useAddPlaylistKeyframe";
 import Select from "@/components/shared/select/select";
-import { usePlaylists } from "@/api/playlist/query/usePlaylists";
-import useAuth from "@/hooks/useAuth";
+import { usePlaylists } from "@infinidream/shared/api/playlist/query/usePlaylists";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE_MB,
-} from "@/constants/file.constants";
+} from "@infinidream/shared/constants/file.constants";
 import { useUpdateImageKeyframe } from "@/api/keyframe/mutation/useUpdateImageKeyframe";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import router from "@/routes/router";
 import { useSearchParams } from "react-router-dom";
 import {
   PLAYLIST_QUERY_KEY,
   usePlaylist,
-} from "@/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@/api/playlist/query/usePlaylistKeyframes";
-import queryClient from "@/api/query-client";
+} from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
+import queryClient from "@infinidream/shared/api/query-client";
 import { ItemCardImage } from "@/components/shared/item-card/item-card-image";
 
 export const CreateKeyframe: React.FC = () => {
@@ -155,7 +155,7 @@ export const CreateKeyframe: React.FC = () => {
 
       router.navigate(`${ROUTES.VIEW_KEYFRAME}/${newKeyframe!.uuid}`);
       toast.success("page.create.keyframe_successfully_created");
-    } catch (error) {
+    } catch {
       toast.error(t("page.create.error_creating_keyframe"));
     }
   };

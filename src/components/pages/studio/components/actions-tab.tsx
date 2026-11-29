@@ -1,10 +1,10 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Pencil } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
-import type { StudioAction } from "@/types/studio.types";
+import type { StudioAction } from "@infinidream/shared/types/studio.types";
 import { useStudioStore } from "@/stores/studio.store";
 import { useRemoveStudioAction } from "../hooks/useStudioClipActions";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import {
   getDefaultLoraOption,
   getLoraOptionsForModel,

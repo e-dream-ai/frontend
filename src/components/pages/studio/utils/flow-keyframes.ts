@@ -1,9 +1,12 @@
-import { axiosClient } from "@/client/axios.client";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { useFlowStore } from "@/stores/flow.store";
-import type { FlowReferenceFrame, FlowTransition } from "@/types/flow.types";
-import type { ApiResponse } from "@/types/api.types";
-import type { PlaylistKeyframe } from "@/types/playlist.types";
+import type {
+  FlowReferenceFrame,
+  FlowTransition,
+} from "@infinidream/shared/types/flow.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { PlaylistKeyframe } from "@infinidream/shared/types/playlist.types";
 
 const PLAYLIST_KEYFRAMES_PAGE_SIZE = 5000;
 
@@ -35,7 +38,7 @@ export const ensureFlowKeyframe = async (
       "/v1/keyframe",
       { name: name.startsWith("kf_") ? name : `kf_${name}` },
       {
-        headers: getRequestHeaders({ contentType: ContentType.json }),
+        headers: JSON_HEADERS,
       },
     )
     .then(({ data }) => {
@@ -61,7 +64,7 @@ const fetchPlaylistKeyframes = async (
     ApiResponse<{ keyframes: PlaylistKeyframe[] }>
   >(`/v1/playlist/${playlistUuid}/keyframes`, {
     params: { take: PLAYLIST_KEYFRAMES_PAGE_SIZE, skip: 0 },
-    headers: getRequestHeaders({ contentType: ContentType.json }),
+    headers: JSON_HEADERS,
   });
   return data?.data?.keyframes ?? [];
 };
@@ -89,7 +92,7 @@ export const syncFlowPlaylistKeyframes = async ({
   );
   const keyframeUuidById = new Map(uuidEntries);
   const desiredKeyframeUuids = new Set(keyframeUuidById.values());
-  const headers = getRequestHeaders({ contentType: ContentType.json });
+  const headers = JSON_HEADERS;
 
   for (const uuid of desiredKeyframeUuids) {
     try {

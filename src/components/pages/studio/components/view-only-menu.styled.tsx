@@ -1,6 +1,9 @@
 import styled, { keyframes } from "styled-components";
 import { Link } from "react-router-dom";
-import { FLOW, flowSlideIn } from "@/constants/flow-theme.constants";
+import {
+  FLOW,
+  flowSlideIn,
+} from "@infinidream/shared/constants/flow-theme.constants";
 import { ActionButton } from "./playlist-actions.styled";
 import { Button } from "./project-dialog.styled";
 

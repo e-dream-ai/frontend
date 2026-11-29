@@ -1,11 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { axiosClient } from "@/client/axios.client";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import type { StylePreset } from "@/types/style-preset.types";
-import type { ImageModel } from "@/types/studio.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { StylePreset } from "@infinidream/shared/types/style-preset.types";
+import type { ImageModel } from "@infinidream/shared/types/studio.types";
 
 export const STYLE_PRESETS_QUERY_KEY = "studioStylePresets";
 
@@ -17,7 +17,7 @@ const fetchStylePresets = (model: ImageModel, signal?: AbortSignal) =>
   axiosClient
     .get<StylePresetsResponse>("/v1/style-presets", {
       params: { model },
-      headers: getRequestHeaders({ contentType: ContentType.json }),
+      headers: JSON_HEADERS,
       signal,
     })
     .then((res) => res.data);

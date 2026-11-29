@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaintBrush } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "@/components/shared";
-import { buildStudioProjectPath } from "@/constants/routes.constants";
-import type { EditorProjectSummary } from "@/types/editor-project.types";
+import { buildStudioProjectPath } from "@infinidream/shared/constants/routes.constants";
+import type { EditorProjectSummary } from "@infinidream/shared/types/editor-project.types";
 
 type Props = {
   project?: EditorProjectSummary;

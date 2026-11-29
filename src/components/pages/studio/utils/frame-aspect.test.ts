@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { FlowReferenceFrame } from "@/types/flow.types";
+import type { FlowReferenceFrame } from "@infinidream/shared/types/flow.types";
 import {
   aspectRatioOf,
   ratiosMatch,

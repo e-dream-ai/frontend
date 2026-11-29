@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 import Container from "../container/container";
-import Row, { Column } from "../row/row";
+import { Column, Row } from "@infinidream/shared/components/row/row";
 import { Section } from "../section/section";
 import Text from "../text/text";
-import { AnchorLink } from "../anchor/anchor";
-import { ROUTES } from "@/constants/routes.constants";
+import { AnchorLink } from "@infinidream/shared/components/anchor/anchor";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 
 const SectionID = "not-found";
 

@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { axiosClient } from "@/client/axios.client";
-import { ApiResponse } from "@/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
 
 export type UnsubscribeMarketingRequest = {
   token: string;

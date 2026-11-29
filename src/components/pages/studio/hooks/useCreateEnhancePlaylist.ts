@@ -1,7 +1,7 @@
 import Bugsnag from "@bugsnag/js";
 import { useMutation } from "@tanstack/react-query";
-import { createPlaylistRequest } from "@/api/playlist/mutation/useCreatePlaylist";
-import { runPlaylistRequest } from "@/api/playlist/mutation/useRunPlaylist";
+import { createPlaylistRequest } from "@infinidream/shared/api/playlist/mutation/useCreatePlaylist";
+import { runPlaylistRequest } from "@infinidream/shared/api/playlist/mutation/useRunPlaylist";
 import {
   useAddPlaylistToCache,
   type PlaylistSummary,

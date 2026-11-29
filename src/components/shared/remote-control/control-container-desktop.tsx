@@ -7,8 +7,8 @@ import {
   TopControls,
   ButtonGroup,
 } from "./remote-control.styled";
-import { REMOTE_CONTROLS } from "@/constants/remote-control.constants";
-import { RemoteControlEvent } from "@/types/remote-control.types";
+import { REMOTE_CONTROLS } from "@infinidream/shared/constants/remote-control.constants";
+import { RemoteControlEvent } from "@infinidream/shared/types/remote-control.types";
 
 export interface ControlContainerDesktopProps {
   onSend: (event: RemoteControlEvent) => () => void;

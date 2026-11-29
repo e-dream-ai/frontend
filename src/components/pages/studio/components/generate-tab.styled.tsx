@@ -1,5 +1,5 @@
 import styled, { css, keyframes } from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 import { HistoryThumb } from "./transition-history.styled";
 import {
   BottomRow,
@@ -15,7 +15,7 @@ import {
   ProgressEta,
   ProgressMeter,
   ProgressOverlay,
-} from "@/components/shared/dream-progress/dream-progress.styled";
+} from "@infinidream/shared/components/dream-progress/dream-progress.styled";
 
 // Preview, settings and matrix side by side at 25% / 25% / 50%. The matrix
 // track is `minmax(0, …)` so the grid inside can overflow and scroll rather

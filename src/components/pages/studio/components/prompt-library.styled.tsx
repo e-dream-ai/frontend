@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 import { Panel, SearchRow, SkeletonCard } from "./select-modal.styled";
 import { Select } from "./transition-settings-panel.styled";
 

@@ -1,9 +1,9 @@
-import { DreamCardProgress } from "@/components/shared/dream-progress/dream-progress";
+import { DreamCardProgress } from "@infinidream/shared/components/dream-progress/dream-progress";
 import React from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { AlertTriangle } from "lucide-react";
-import type { FlowReferenceFrame } from "@/types/flow.types";
+import type { FlowReferenceFrame } from "@infinidream/shared/types/flow.types";
 import { useFlowStore } from "@/stores/flow.store";
 import { aspectRatioOf } from "../utils/frame-aspect";
 import { useReferenceFrameImage } from "../hooks/useReferenceFrameImage";

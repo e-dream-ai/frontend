@@ -1,4 +1,4 @@
-import { Dream } from "@/types/dream.types";
+import { Dream } from "@infinidream/shared/types/dream.types";
 import { FeedItem, VirtualPlaylist } from "@/types/feed.types";
 
 /**

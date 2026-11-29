@@ -6,18 +6,21 @@ import Bugsnag from "@bugsnag/js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGears, faTimes } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "@/components/shared";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
-import { Playlist, parseEnhancePlaylistPrompt } from "@/types/playlist.types";
-import { useRunPlaylist } from "@/api/playlist/mutation/useRunPlaylist";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
+import {
+  Playlist,
+  parseEnhancePlaylistPrompt,
+} from "@infinidream/shared/types/playlist.types";
+import { useRunPlaylist } from "@infinidream/shared/api/playlist/mutation/useRunPlaylist";
 import { useCancelPlaylist } from "@/api/playlist/mutation/useCancelPlaylist";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@/api/playlist/query/usePlaylistKeyframes";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { PLAYLIST_ITEMS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
 import {
   ENHANCE_RUN_PREVIEW_QUERY_KEY,
   useEnhanceRunPreview,
-} from "@/api/playlist/query/useEnhanceRunPreview";
-import { formatEnhanceRunSummary } from "@/utils/enhance-run-summary";
+} from "@infinidream/shared/api/playlist/query/useEnhanceRunPreview";
+import { formatEnhanceRunSummary } from "@infinidream/shared/utils/enhance-run-summary";
 
 interface Props {
   playlist: Playlist;

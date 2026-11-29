@@ -1,4 +1,4 @@
-import type { Dream } from "@/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 
 /**
  * The filmstrip frame nearest the middle of the clip. The first frame of a

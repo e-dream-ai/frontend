@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { MagicFormValues } from "@/schemas/magic.schema";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { MagicLoginFormValues } from "@/schemas/login.schema";
 
 export const MAGIC_MUTATION_KEY = "magic";
@@ -13,9 +13,7 @@ const magic = async (
 ) => {
   return axiosClient
     .post(`/v2/auth/magic`, values, {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
+      headers: JSON_HEADERS,
     })
     .then((res) => {
       return res.data;

@@ -1,5 +1,5 @@
 import React from "react";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Text, Title } from "./project-dialog.styled";
 import { BackLink, Wrapper } from "./project-unavailable.styled";
 

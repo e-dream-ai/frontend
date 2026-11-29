@@ -6,7 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faImage } from "@fortawesome/free-solid-svg-icons";
 import Select from "@/components/shared/select/select";
 import { PlacesType } from "react-tooltip";
-import { getKeyframeRoute } from "@/utils/router.util";
+import { getKeyframeRoute } from "@infinidream/shared/utils/router.util";
 
 type KeyframeSelectProps = {
   name: "startKeyframe" | "endKeyframe";

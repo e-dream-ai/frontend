@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DeforumSettings } from "@/types/deforum.types";
+import type { DeforumSettings } from "@infinidream/shared/types/deforum.types";
 import { DEFAULT_DEFORUM_SETTINGS } from "../constants/deforum-options";
 import {
   buildDeforumAlgoParams,

@@ -4,21 +4,21 @@ import { Spinner } from "@/components/shared/spinner/spinner";
 import {
   NEW_REMOTE_CONTROL_EVENT,
   REMOTE_CONTROLS,
-} from "@/constants/remote-control.constants";
-import useSocketEventListener from "@/hooks/useSocketEventListener";
+} from "@infinidream/shared/constants/remote-control.constants";
+import useSocketEventListener from "@infinidream/shared/hooks/useSocketEventListener";
 import {
   RemoteControlAction,
   RemoteControlEventData,
-} from "@/types/remote-control.types";
-import { getRemoteControlEvent } from "@/utils/remote-control.util";
+} from "@infinidream/shared/types/remote-control.types";
+import { getRemoteControlEvent } from "@infinidream/shared/utils/remote-control.util";
 import { useTranslation } from "react-i18next";
 import { ItemCardSkeleton } from "../item-card/item-card";
 import { useTheme } from "styled-components";
-import { useWebClient } from "@/hooks/useWebClient";
-import useAuth from "@/hooks/useAuth";
+import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import useStatusCallback from "@/hooks/useStatusCallback";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
-import { IS_WEB_CLIENT_ACTIVE } from "@/constants/web-client.constants";
+import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
+import { IS_WEB_CLIENT_ACTIVE } from "@infinidream/shared/constants/web-client.constants";
 
 export const CurrentDream = () => {
   const { t } = useTranslation();

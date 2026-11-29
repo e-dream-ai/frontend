@@ -1,5 +1,5 @@
-import type { ResizeOptions } from "@/types/image.types";
-import { generateCloudflareImageURL } from "@/utils/image-handler";
+import type { ResizeOptions } from "@infinidream/shared/types/image.types";
+import { generateCloudflareImageURL } from "@infinidream/shared/utils/image-handler";
 
 /*
  * Sizes to ask the image worker for, about twice the largest width each is

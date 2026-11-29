@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { axiosClient } from "@/client/axios.client";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const DELETE_ACCOUNT_MUTATION_KEY = "deleteAccount";
 

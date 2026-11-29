@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { Footer, CountLabel, FooterButtons } from "./select-modal.styled";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 
 /** Playlist tile styles for the select-playlist modal. The modal shell (overlay,
  *  header, search row, footer) lives in ./select-modal.styled. */

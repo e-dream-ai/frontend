@@ -1,11 +1,14 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { Playlist } from "@/types/playlist.types";
-import { axiosClient } from "@/client/axios.client";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import { PLAYLISTS_QUERY_KEY } from "@/api/playlist/query/usePlaylists";
-import { editorProjectKeys } from "@/api/editor-project/editor-project.keys";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { Playlist } from "@infinidream/shared/types/playlist.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { PLAYLISTS_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylists";
+import { editorProjectKeys } from "@infinidream/shared/api/editor-project/editor-project.keys";
 
 export const DELETE_PLAYLIST_MUTATION_KEY = "deletePlaylist";
 

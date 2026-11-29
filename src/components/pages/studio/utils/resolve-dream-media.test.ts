@@ -6,12 +6,12 @@ const mocks = vi.hoisted(() => ({
   setQueryData: vi.fn(),
 }));
 
-vi.mock("../../../../api/dream/query/useDream", () => ({
+vi.mock("@infinidream/shared/api/dream/query/useDream", () => ({
   DREAM_QUERY_KEY: "getDream",
   getDreamResponse: mocks.getDreamResponse,
 }));
 
-vi.mock("../../../../api/query-client", () => ({
+vi.mock("@infinidream/shared/api/query-client", () => ({
   default: { setQueryData: mocks.setQueryData },
 }));
 

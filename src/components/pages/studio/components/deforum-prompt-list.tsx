@@ -1,5 +1,8 @@
 import { v4 as uuidv4 } from "uuid";
-import type { DeforumPrompt, DeforumSettings } from "@/types/deforum.types";
+import type {
+  DeforumPrompt,
+  DeforumSettings,
+} from "@infinidream/shared/types/deforum.types";
 import { DEFORUM_TEST_FRAMES } from "../constants/deforum-options";
 import { FieldRow } from "./transition-settings-panel.styled";
 import {

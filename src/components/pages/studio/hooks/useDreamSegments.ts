@@ -1,12 +1,15 @@
-import type { ApiResponse } from "@/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { useMemo } from "react";
 import {
   useQueries,
   type QueryFunctionContext,
   type UseQueryOptions,
 } from "@tanstack/react-query";
-import { DREAM_QUERY_KEY, getDreamResponse } from "@/api/dream/query/useDream";
-import type { Dream } from "@/types/dream.types";
+import {
+  DREAM_QUERY_KEY,
+  getDreamResponse,
+} from "@infinidream/shared/api/dream/query/useDream";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import type { CrossfadeSegment } from "../components/crossfade-video";
 import { dreamsToSegments } from "../utils/dream-segments";
 

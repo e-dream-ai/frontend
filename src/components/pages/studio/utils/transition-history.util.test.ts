@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { Dream } from "@/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { middleFilmstripUrl, formatRunTime } from "./transition-history.util";
 
 const dream = (partial: Partial<Dream>) => partial as Dream;

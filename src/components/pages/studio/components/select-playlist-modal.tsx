@@ -5,8 +5,8 @@ import {
   useInfiniteUserPlaylists,
   type PlaylistSummary,
 } from "../hooks/useUserPlaylists";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useInfiniteScrollSentinel } from "@/hooks/useInfiniteScrollSentinel";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
+import { useInfiniteScrollSentinel } from "@infinidream/shared/hooks/useInfiniteScrollSentinel";
 import { SelectPlaylistCard } from "./select-playlist-card";
 import {
   Overlay,

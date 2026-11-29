@@ -1,8 +1,8 @@
-import { DreamProgressOverlay } from "@/components/shared/dream-progress/dream-progress";
-import { PlaylistProgressOverlay } from "@/components/shared/dream-progress/playlist-progress";
-import type { PlaylistProgress as PlaylistProgressData } from "@/types/job-progress.types";
+import { DreamProgressOverlay } from "@infinidream/shared/components/dream-progress/dream-progress";
+import { PlaylistProgressOverlay } from "@infinidream/shared/components/dream-progress/playlist-progress";
+import type { PlaylistProgress as PlaylistProgressData } from "@infinidream/shared/types/job-progress.types";
 import { DND_ACTIONS, DND_METADATA } from "@/constants/dnd.constants";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import {
   useMemo,
   useCallback,
@@ -13,12 +13,16 @@ import {
   MouseEventHandler,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { SetItemOrder } from "@/types/dnd.types";
-import { Dream, DreamMediaType, DreamStatusType } from "@/types/dream.types";
-import { Playlist } from "@/types/playlist.types";
-import { Sizes } from "@/types/sizes.types";
-import { Button } from "../button/button";
-import Row, { Column } from "../row/row";
+import { SetItemOrder } from "@infinidream/shared/types/dnd.types";
+import {
+  Dream,
+  DreamMediaType,
+  DreamStatusType,
+} from "@infinidream/shared/types/dream.types";
+import { Playlist } from "@infinidream/shared/types/playlist.types";
+import { Sizes } from "@infinidream/shared/types/sizes.types";
+import { Button } from "@infinidream/shared/components/button/button";
+import { Column, Row } from "@infinidream/shared/components/row/row";
 import {
   HighlightBorder,
   ItemCardAnchor,
@@ -57,14 +61,17 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { getUserName } from "@/utils/user.util";
 import { useTheme } from "styled-components";
-import { Avatar } from "@/components/shared/avatar/avatar";
-import { emitPlayDream, emitPlayPlaylist } from "@/utils/socket.util";
-import useSocket from "@/hooks/useSocket";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
-import { useImage } from "@/hooks/useImage";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
+import {
+  emitPlayDream,
+  emitPlayPlaylist,
+} from "@infinidream/shared/utils/socket.util";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 import { useItemCardListState } from "../item-card-list/item-card-list";
 import { HighlightPosition } from "@/types/item-card.types";
-import { Keyframe } from "@/types/keyframe.types";
+import { Keyframe } from "@infinidream/shared/types/keyframe.types";
 import { VirtualPlaylist } from "@/types/feed.types";
 import Text from "../text/text";
 import {
@@ -77,9 +84,9 @@ import {
   getDreamStatusBadge,
   isDreamPlayable,
 } from "@/utils/dream.util";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { AnchorLink } from "@/components/shared";
-import PlaylistPlay from "@/icons/playlist-play";
+import PlaylistPlay from "@infinidream/shared/icons/playlist-play";
 import { useNavigate } from "react-router-dom";
 
 type DNDMode = "local" | "cross-window";

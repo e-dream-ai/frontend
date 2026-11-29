@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useVideoJs } from "@/hooks/useVideoJS";
+import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
 
 interface VideoElementWithFrameCallback extends HTMLVideoElement {
   requestVideoFrameCallback(

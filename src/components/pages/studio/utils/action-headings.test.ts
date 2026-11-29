@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { StudioAction } from "../../../../types/studio.types";
+import type { StudioAction } from "@infinidream/shared/types/studio.types";
 import { actionHeadings } from "./action-headings";
 
 const actions = (...prompts: string[]): StudioAction[] =>

@@ -1,4 +1,4 @@
-import type { StylePreset } from "@/types/style-preset.types";
+import type { StylePreset } from "@infinidream/shared/types/style-preset.types";
 
 export type StylePresetSort = "recent" | "name" | "shuffle";
 

@@ -1,5 +1,8 @@
-import type { FlowTransition, TransitionSettings } from "@/types/flow.types";
-import type { LoRAConfig } from "@/types/studio.types";
+import type {
+  FlowTransition,
+  TransitionSettings,
+} from "@infinidream/shared/types/flow.types";
+import type { LoRAConfig } from "@infinidream/shared/types/studio.types";
 
 /**
  * The fields the settings panel can write. Every one is a plain value on

@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { axiosClient } from "@/client/axios.client";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { Dream, DreamMediaType } from "@/types/dream.types";
-import { PlaylistItem } from "@/types/playlist.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { Dream, DreamMediaType } from "@infinidream/shared/types/dream.types";
+import { PlaylistItem } from "@infinidream/shared/types/playlist.types";
 
 export const PLAYLIST_IMAGE_DREAMS_QUERY_KEY = "studioPlaylistImageDreams";
 
@@ -21,7 +21,7 @@ const fetchPage = (uuid: string, skip: number, signal?: AbortSignal) =>
       `/v1/playlist/${uuid}/items`,
       {
         params: { take: TAKE, skip },
-        headers: getRequestHeaders({ contentType: ContentType.json }),
+        headers: JSON_HEADERS,
         signal,
       },
     )

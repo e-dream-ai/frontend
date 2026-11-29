@@ -3,15 +3,15 @@ import Bugsnag from "@bugsnag/js";
 import { useShallow } from "zustand/react/shallow";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFlowStore } from "@/stores/flow.store";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
-import { useOrderPlaylist } from "@/api/playlist/mutation/useOrderPlaylist";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
+import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
 import {
   PLAYLIST_ITEMS_QUERY_KEY,
   fetchAllPlaylistItems,
-} from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@/api/playlist/query/usePlaylistKeyframes";
+} from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylistKeyframes";
 import { syncFlowPlaylistKeyframes } from "@/components/pages/studio/utils/flow-keyframes";
 
 const PLAYLIST_PLAYBACK_ITEMS_QUERY_KEY = "getPlaylistPlaybackItems";

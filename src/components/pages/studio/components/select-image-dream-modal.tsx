@@ -1,10 +1,10 @@
 import React, { useState, useMemo, useCallback } from "react";
 import moment from "moment";
-import type { Dream } from "@/types/dream.types";
-import { useMyImageDreams } from "@/api/dream/query/useMyImageDreams";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useInfiniteScrollSentinel } from "@/hooks/useInfiniteScrollSentinel";
-import { FORMAT } from "@/constants/moment.constants";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import { useMyImageDreams } from "@infinidream/shared/api/dream/query/useMyImageDreams";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
+import { useInfiniteScrollSentinel } from "@infinidream/shared/hooks/useInfiniteScrollSentinel";
+import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import { useLightboxA11y } from "../hooks/useLightboxA11y";
 import { useUuidSelection } from "../hooks/useUuidSelection";
 import { SelectImageDreamCard } from "./select-image-dream-card";

@@ -1,4 +1,4 @@
-import { DreamProgressOverlay } from "@/components/shared/dream-progress/dream-progress";
+import { DreamProgressOverlay } from "@infinidream/shared/components/dream-progress/dream-progress";
 import React, { useCallback, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { useFlowStore } from "@/stores/flow.store";

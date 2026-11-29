@@ -1,6 +1,6 @@
 import styled, { keyframes } from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
-import { delayedAppearance } from "@/styles/delayed-appearance";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
+import { delayedAppearance } from "@infinidream/shared/styles/delayed-appearance";
 
 const pulse = keyframes`
   0%, 100% { opacity: 0.45; }

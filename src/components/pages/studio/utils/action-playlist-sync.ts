@@ -2,8 +2,8 @@ import type {
   StudioAction,
   StudioImage,
   StudioJob,
-} from "@/types/studio.types";
-import type { PlaylistItem } from "@/types/playlist.types";
+} from "@infinidream/shared/types/studio.types";
+import type { PlaylistItem } from "@infinidream/shared/types/playlist.types";
 import {
   comboKeyOf,
   indexCellJobs,

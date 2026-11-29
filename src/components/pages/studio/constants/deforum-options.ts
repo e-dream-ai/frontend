@@ -1,4 +1,4 @@
-import type { DeforumSettings } from "@/types/deforum.types";
+import type { DeforumSettings } from "@infinidream/shared/types/deforum.types";
 
 /** A test render squeezes the whole timeline into this many frames. */
 export const DEFORUM_TEST_FRAMES = 50;

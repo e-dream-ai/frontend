@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Bugsnag from "@bugsnag/js";
-import { useEditorProject } from "@/api/editor-project/query/useEditorProject";
-import { useCreateEditorProject } from "@/api/editor-project/mutation/useCreateEditorProject";
+import { useEditorProject } from "@infinidream/shared/api/editor-project/query/useEditorProject";
+import { useCreateEditorProject } from "@infinidream/shared/api/editor-project/mutation/useCreateEditorProject";
 import {
   isEditorProjectConflict,
   useUpdateEditorProject,
-} from "@/api/editor-project/mutation/useUpdateEditorProject";
-import { isProjectLocked } from "@/api/editor-project/editor-project-lock";
-import { buildStudioProjectPath } from "@/constants/routes.constants";
+} from "@infinidream/shared/api/editor-project/mutation/useUpdateEditorProject";
+import { isProjectLocked } from "@infinidream/shared/api/editor-project/editor-project-lock";
+import { buildStudioProjectPath } from "@infinidream/shared/constants/routes.constants";
 import {
   EditorProject,
   EditorProjectPlaylistRef,
   EditorProjectState,
-} from "@/types/editor-project.types";
-import type { StudioMode } from "@/types/flow.types";
+} from "@infinidream/shared/types/editor-project.types";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 import { EDITOR_ADAPTERS } from "../utils/editor-adapters";
 import { EDITOR_STATE_SCHEMA_VERSION } from "../utils/editor-project-state";
 

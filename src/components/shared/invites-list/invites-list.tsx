@@ -5,8 +5,8 @@ import { Button, Column, Row } from "@/components/shared";
 import { Paginate } from "@/components/shared/paginate/paginate";
 import { Spinner } from "@/components/shared/spinner/spinner";
 import Text from "@/components/shared/text/text";
-import { PAGINATION } from "@/constants/pagination.constants";
-import { Invite } from "@/types/invite.types";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import { Invite } from "@infinidream/shared/types/invite.types";
 import { useInvalidateInvite } from "@/api/invites/mutation/useInvalidateInvite";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -50,7 +50,7 @@ const InviteItem: React.FC<{
           `${t("components.invites_list.error_invalidating_invite")}`,
         );
       }
-    } catch (_) {
+    } catch {
       toast.error(`${t("components.invites_list.error_invalidating_invite")}`);
     }
   };

@@ -2,7 +2,7 @@ import type {
   StudioJob,
   VideoGenParams,
   VideoModel,
-} from "@/types/studio.types";
+} from "@infinidream/shared/types/studio.types";
 import { GUIDANCE_PARAM } from "../constants/guidance-options";
 
 /** What a clip was made with. Only `model` is certain for an old job. */

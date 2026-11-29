@@ -1,6 +1,9 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import { FLOW, flowSlideIn } from "@/constants/flow-theme.constants";
+import {
+  FLOW,
+  flowSlideIn,
+} from "@infinidream/shared/constants/flow-theme.constants";
 import { HISTORY_ROW_HEIGHT } from "./transition-history.styled";
 
 export const PanelContainer = styled.div`

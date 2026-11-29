@@ -9,30 +9,30 @@ import {
   MultipartUpload,
   MultipartUploadRequest,
   RefreshMultipartUpload,
-} from "@/types/dream.types";
+} from "@infinidream/shared/types/dream.types";
 import {
   getFileExtension,
   getFileNameWithoutExtension,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { useCreateMultipartUpload } from "../mutation/useCreateMultipartUpload";
 import { useCompleteMultipartUpload } from "../mutation/useCompleteMultipartUpload";
 import { useUploadFilePart } from "../mutation/useUploadFilePart";
 import { MULTIPART_FILE_PART_SIZE } from "@/constants/modal.constants";
 import router from "@/routes/router";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import {
   CompleteMultipartUploadFormValues,
   CompletedPart,
   CreateMultipartUploadFormValues,
   RefreshMultipartUploadUrlFormValues,
-} from "@/schemas/multipart-upload";
+} from "@infinidream/shared/schemas/multipart-upload";
 import { useAbortMultipartUpload } from "../mutation/useAbortMultipartUpload";
 import { useRefreshMultipartUploadUrl } from "../mutation/useRefreshMultipartUploadUrl";
 import { UseMutationResult } from "@tanstack/react-query";
-import { ApiResponse } from "@/types/api.types";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
 import { TFunction } from "i18next";
 import { CreateDreamFormValues } from "@/schemas/dream.schema";
-import { encodeImageForUpload } from "@/utils/image-encode/image-encode";
+import { encodeImageForUpload } from "@infinidream/shared/utils/image-encode/image-encode";
 
 export type AsyncMutationProps = {
   file?: File;

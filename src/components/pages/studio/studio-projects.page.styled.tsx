@@ -1,8 +1,11 @@
 import styled, { css, keyframes } from "styled-components";
 import { Link } from "react-router-dom";
-import { FLOW, flowFadeSlideUp } from "@/constants/flow-theme.constants";
-import type { StudioMode } from "@/types/flow.types";
-import { EDITOR_BADGE } from "@/constants/editor-badge.constants";
+import {
+  FLOW,
+  flowFadeSlideUp,
+} from "@infinidream/shared/constants/flow-theme.constants";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
+import { EDITOR_BADGE } from "@infinidream/shared/constants/editor-badge.constants";
 
 export const Container = styled.div`
   min-height: 100vh;

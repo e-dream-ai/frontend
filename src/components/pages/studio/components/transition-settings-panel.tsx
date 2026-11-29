@@ -5,15 +5,18 @@ import {
   DEFAULT_TRANSITION_SETTINGS,
 } from "@/stores/flow.store";
 import { useShallow } from "zustand/react/shallow";
-import type { LoRAConfig, VideoModel } from "@/types/studio.types";
-import type { TransitionSettings } from "@/types/flow.types";
-import { useModels } from "@/api/model/query/useModels";
-import { useModelConstraints } from "@/api/model/query/useModelConstraints";
-import { CostEstimate } from "@/components/shared/cost-estimate/cost-estimate";
-import { CreditLimitNotice } from "@/components/shared/credit-limit-notice/credit-limit-notice";
-import { useCostEstimate } from "@/hooks/useCostEstimate";
-import { useCreditGuard } from "@/hooks/useCreditGuard";
-import { ROUTES } from "@/constants/routes.constants";
+import type {
+  LoRAConfig,
+  VideoModel,
+} from "@infinidream/shared/types/studio.types";
+import type { TransitionSettings } from "@infinidream/shared/types/flow.types";
+import { useModels } from "@infinidream/shared/api/model/query/useModels";
+import { useModelConstraints } from "@infinidream/shared/api/model/query/useModelConstraints";
+import { CostEstimate } from "@infinidream/shared/components/cost-estimate/cost-estimate";
+import { CreditLimitNotice } from "@infinidream/shared/components/credit-limit-notice/credit-limit-notice";
+import { useCostEstimate } from "@infinidream/shared/hooks/useCostEstimate";
+import { useCreditGuard } from "@infinidream/shared/hooks/useCreditGuard";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { ACTION_PRESETS } from "@/components/pages/studio/constants/action-presets";
 import {
   getAllowedDurationsForActions,

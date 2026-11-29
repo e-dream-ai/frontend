@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 
 export const THUMB = 16;
 const TRACK_INSET = THUMB / 2;

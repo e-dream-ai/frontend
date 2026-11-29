@@ -5,18 +5,18 @@ import { toast } from "react-toastify";
 import { useShallow } from "zustand/react/shallow";
 import { useQueryClient } from "@tanstack/react-query";
 import { useStudioStore } from "@/stores/studio.store";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
+import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import {
   ADD_PLAYLIST_ITEMS_BATCH_SIZE,
   useAddPlaylistItems,
-} from "@/api/playlist/mutation/useAddPlaylistItems";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
-import { useOrderPlaylist } from "@/api/playlist/mutation/useOrderPlaylist";
+} from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItems";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
+import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
 import {
   PLAYLIST_ITEMS_QUERY_KEY,
   fetchAllPlaylistItems,
-} from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
+} from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { PLAYLIST_QUERY_KEY } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import {
   matrixDreamUuids,
   planPlaylistChanges,

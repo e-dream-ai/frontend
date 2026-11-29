@@ -1,8 +1,11 @@
 import { useCallback, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useDeforumStore } from "@/stores/deforum.store";
-import { ROUTES } from "@/constants/routes.constants";
-import type { DeforumRenderKind, DeforumSettings } from "@/types/deforum.types";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import type {
+  DeforumRenderKind,
+  DeforumSettings,
+} from "@infinidream/shared/types/deforum.types";
 import {
   DEFORUM_MAX_FRAMES,
   DEFORUM_TEST_FRAMES,

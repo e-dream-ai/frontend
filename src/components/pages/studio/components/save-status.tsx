@@ -1,7 +1,7 @@
 import React from "react";
 import { AlertTriangle, Check, Loader2 } from "lucide-react";
 import styled, { keyframes } from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 import type { ProjectSyncStatus } from "../hooks/useEditorProjectSync";
 
 const spin = keyframes`

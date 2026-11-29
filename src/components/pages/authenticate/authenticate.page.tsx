@@ -1,11 +1,11 @@
 import router from "@/routes/router";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { User } from "@/types/auth.types";
-import { ROUTES } from "@/constants/routes.constants";
+import { User } from "@infinidream/shared/types/auth.types";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Spinner } from "@/components/shared/spinner/spinner";
 import { AuthAlert, AuthAlertActionLink, AuthCard } from "@/components/shared";
 import { useCallback, useEffect, useState } from "react";

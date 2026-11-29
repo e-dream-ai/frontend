@@ -1,10 +1,10 @@
-import type { DeforumClip } from "@/types/deforum.types";
-import type { FlowTransition } from "@/types/flow.types";
+import type { DeforumClip } from "@infinidream/shared/types/deforum.types";
+import type { FlowTransition } from "@infinidream/shared/types/flow.types";
 import type {
   StudioAction,
   StudioImage,
   StudioJob,
-} from "@/types/studio.types";
+} from "@infinidream/shared/types/studio.types";
 import { take } from "./action-headings";
 import { promptWords } from "./deforum-names";
 

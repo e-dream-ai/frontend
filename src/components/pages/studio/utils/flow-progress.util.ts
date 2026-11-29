@@ -1,4 +1,4 @@
-import type { FlowTransition } from "@/types/flow.types";
+import type { FlowTransition } from "@infinidream/shared/types/flow.types";
 
 /**
  * Locate the transition currently carrying `dreamUuid`. Status updates from

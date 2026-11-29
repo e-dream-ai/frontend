@@ -1,4 +1,4 @@
-import { VideoJSProvider as VJSP } from "@/context/video-js.context";
+import { VideoJSProvider as VJSP } from "@infinidream/shared/context/video-js.context";
 
 export const VideoJSProvider: React.FC<{
   children?: React.ReactNode;

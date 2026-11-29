@@ -1,4 +1,4 @@
-import { SocketProvider as SP } from "@/context/socket.context";
+import { SocketProvider as SP } from "@infinidream/shared/context/socket.context";
 
 export const SocketProvider: React.FC<{
   children?: React.ReactNode;

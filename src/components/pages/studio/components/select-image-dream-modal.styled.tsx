@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { FLOW } from "@/constants/flow-theme.constants";
+import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 
 /** Card styles specific to the image-dream grid. The modal shell lives in
  *  ./select-modal.styled. */

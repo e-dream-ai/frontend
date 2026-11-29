@@ -1,11 +1,11 @@
-import { DreamProgressOverlay } from "@/components/shared/dream-progress/dream-progress";
+import { DreamProgressOverlay } from "@infinidream/shared/components/dream-progress/dream-progress";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { useStudioStore } from "@/stores/studio.store";
 import { useRemoveStudioImage } from "../hooks/useStudioClipActions";
-import type { StudioImage } from "@/types/studio.types";
+import type { StudioImage } from "@infinidream/shared/types/studio.types";
 import { useFileDropUpload } from "../hooks/useFileDropUpload";
-import { useUploadImageDream } from "@/api/dream/mutation/useUploadImageDream";
+import { useUploadImageDream } from "@infinidream/shared/api/dream/mutation/useUploadImageDream";
 import {
   GenerateSection,
   SectionTitle,
@@ -26,14 +26,14 @@ import {
   ButtonRow,
   ImagesTabContainer,
 } from "./images-tab.styled";
-import { PresignedImage } from "@/components/shared/presigned-image";
+import { PresignedImage } from "@infinidream/shared/components/presigned-image/presigned-image";
 import { AddFromPlaylistModal } from "./add-from-playlist-modal";
 import { SelectImageDreamModal } from "./select-image-dream-modal";
 import { GenerateReferenceFramesModal } from "./generate-reference-frames-modal";
 import { ImageLightbox } from "./image-lightbox";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { imageClipCount, indexCellJobs } from "../utils/batch-selectors";
-import type { Dream } from "@/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { CARD_THUMB, sizedImageUrl } from "../utils/sized-image";
 
 export const ImagesTab: React.FC = () => {

@@ -1,19 +1,19 @@
-import type { ApiResponse } from "@/types/api.types";
-import { useDreamRooms } from "@/hooks/useDreamRooms";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { useDreamRooms } from "@infinidream/shared/hooks/useDreamRooms";
 import { useEffect, useCallback, useMemo, useRef } from "react";
 import { useQueries, type QueryFunctionContext } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import queryClient from "@/api/query-client";
-import { USER_QUERY_KEY } from "@/api/user/query/useUser";
+import queryClient from "@infinidream/shared/api/query-client";
+import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
 import { useFlowStore } from "@/stores/flow.store";
-import { useSocket } from "@/hooks/useSocket";
+import { useSocket } from "@infinidream/shared/hooks/useSocket";
 import {
   DREAM_QUERY_KEY,
   fetchDream,
   getDreamResponse,
-} from "@/api/dream/query/useDream";
-import type { Dream } from "@/types/dream.types";
-import { JOB_PROGRESS_EVENT } from "@/constants/remote-control.constants";
+} from "@infinidream/shared/api/dream/query/useDream";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import { JOB_PROGRESS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
 import {
   mapSocketStatus,
   shouldApplyStatus,

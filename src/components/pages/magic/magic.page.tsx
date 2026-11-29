@@ -11,12 +11,12 @@ import {
   Row,
 } from "@/components/shared";
 import { OtpInputHandle } from "@/components/shared/otp-input/otp-input";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { RotateCw } from "lucide-react";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { AuthActionsRow, ResendButton, ResendIcon } from "./magic.styled";
 import useMagic from "@/api/auth/useMagic";
 import MagicSchema, { MagicFormValues } from "@/schemas/magic.schema";

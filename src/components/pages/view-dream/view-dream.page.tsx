@@ -1,27 +1,30 @@
 import {
   useDreamProgress,
   DREAM_PROGRESS_QUERY_KEY,
-} from "@/hooks/useDreamProgress";
-import { DreamProgress } from "@/components/shared/dream-progress/dream-progress";
-import { isActiveProgress } from "@/utils/job-progress.util";
+} from "@infinidream/shared/hooks/useDreamProgress";
+import { DreamProgress } from "@infinidream/shared/components/dream-progress/dream-progress";
+import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useDeleteDream } from "@/api/dream/mutation/useDeleteDream";
 import { useUpdateDream } from "@/api/dream/mutation/useUpdateDream";
 import { useUpdateThumbnailDream } from "@/api/dream/mutation/useUpdateThumbnailDream";
-import { DREAM_QUERY_KEY, useDream } from "@/api/dream/query/useDream";
-import { USER_QUERY_KEY } from "@/api/user/query/useUser";
-import queryClient from "@/api/query-client";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import {
+  DREAM_QUERY_KEY,
+  useDream,
+} from "@infinidream/shared/api/dream/query/useDream";
+import { USER_QUERY_KEY } from "@infinidream/shared/api/user/query/useUser";
+import queryClient from "@infinidream/shared/api/query-client";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { Button, ItemCard, ItemCardList, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
 import Restricted from "@/components/shared/restricted/restricted";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import { Section } from "@/components/shared/section/section";
 import { Spinner } from "@/components/shared/spinner/spinner";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
-import { ROUTES } from "@/constants/routes.constants";
-import { ROLES } from "@/constants/role.constants";
-import useAuth from "@/hooks/useAuth";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { ROLES } from "@infinidream/shared/constants/role.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import React, {
   useCallback,
   useContext,
@@ -61,7 +64,10 @@ import {
   faTimes,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
-import { DreamStatusType, DreamMediaType } from "@/types/dream.types";
+import {
+  DreamStatusType,
+  DreamMediaType,
+} from "@infinidream/shared/types/dream.types";
 import {
   Video,
   VideoPlaceholder,
@@ -71,17 +77,17 @@ import {
   ErrorTextArea,
 } from "./view-dream.styled";
 import { isAdmin } from "@/utils/user.util";
-import usePermission from "@/hooks/usePermission";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 import { useUploadDreamVideo } from "@/api/dream/hooks/useUploadDreamVideo";
-import useSocket from "@/hooks/useSocket";
-import { emitPlayDream } from "@/utils/socket.util";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import { emitPlayDream } from "@infinidream/shared/utils/socket.util";
 import { truncateString } from "@/utils/string.util";
 import { AnchorLink } from "@/components/shared";
 import { useProcessDream } from "@/api/dream/mutation/useProcessDream";
-import { useCreateDreamFromPrompt } from "@/api/dream/mutation/useCreateDreamFromPrompt";
+import { useCreateDreamFromPrompt } from "@infinidream/shared/api/dream/mutation/useCreateDreamFromPrompt";
 import { useCancelDream } from "@/api/dream/mutation/useCancelDream";
 import { useGetDreamPreview } from "@/api/dream/mutation/useGetDreamPreview";
-import { User } from "@/types/auth.types";
+import { User } from "@infinidream/shared/types/auth.types";
 import { useUpvoteDream } from "@/api/dream/mutation/useUpvoteDream";
 import { useDownvoteDream } from "@/api/dream/mutation/useDownvoteDream";
 import { useUnvoteDream } from "@/api/dream/mutation/useUnvoteDream";
@@ -90,7 +96,7 @@ import { VoteType } from "@/types/vote.types";
 import { FilmstripGallery } from "@/components/shared/filmstrip-gallery/filmstrip-gallery";
 import { PlaylistCheckboxMenu } from "@/components/shared/playlist-checkbox-menu/playlist-checkbox-menu";
 import { OpenInStudio } from "@/components/shared/open-in-studio";
-import { useEditorProjectByDream } from "@/api/editor-project/query/useEditorProjects";
+import { useEditorProjectByDream } from "@infinidream/shared/api/editor-project/query/useEditorProjects";
 import { NotFound } from "@/components/shared/not-found/not-found";
 import {
   formatDreamForm,
@@ -105,16 +111,16 @@ import {
   TOAST_DEFAULT_CONFIG,
   TOOLTIP_DELAY_MS,
 } from "@/constants/toast.constants";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
-import { PLAYLIST_PERMISSIONS } from "@/constants/permissions.constants";
-import PermissionContext from "@/context/permission.context";
-import { Dream } from "@/types/dream.types";
-import { ApiResponse } from "@/types/api.types";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
+import { PLAYLIST_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import PermissionContext from "@infinidream/shared/context/permission.context";
+import { Dream } from "@infinidream/shared/types/dream.types";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
 import Text from "@/components/shared/text/text";
-import { useModels } from "@/api/model/query/useModels";
-import { estimateUnitCostUsd } from "@/utils/model-cost.util";
-import { useCreditGuard } from "@/hooks/useCreditGuard";
-import { CostEstimate } from "@/components/shared/cost-estimate/cost-estimate";
+import { useModels } from "@infinidream/shared/api/model/query/useModels";
+import { estimateUnitCostUsd } from "@infinidream/shared/utils/model-cost.util";
+import { useCreditGuard } from "@infinidream/shared/hooks/useCreditGuard";
+import { CostEstimate } from "@infinidream/shared/components/cost-estimate/cost-estimate";
 
 type Params = { uuid: string };
 
@@ -238,18 +244,9 @@ const ViewDreamPage: React.FC = () => {
   const unvoteMutation = useUnvoteDream(uuid);
   const remixDreamMutation = useCreateDreamFromPrompt();
 
-  const {
-    data,
-    isLoading: isDreamLoading,
-    refetch,
-    isError,
-  } = useDream(uuid, {
-    activeRefetchInterval: false,
-  });
+  const { data, isLoading: isDreamLoading, refetch, isError } = useDream(uuid);
 
-  const { data: voteData, refetch: refetchVote } = useDreamVote(uuid, {
-    activeRefetchInterval: false,
-  });
+  const { data: voteData, refetch: refetchVote } = useDreamVote(uuid);
 
   const { socket } = useSocket();
 

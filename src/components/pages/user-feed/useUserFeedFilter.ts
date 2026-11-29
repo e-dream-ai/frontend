@@ -2,7 +2,7 @@ import {
   getUserFeedFilterData,
   USER_FEED_TYPES,
 } from "@/constants/feed.constants";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
 import { useTranslation } from "react-i18next";
 

@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { PresignedPost } from "@/types/dream.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
+import { PresignedPost } from "@infinidream/shared/types/dream.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { CreatePresignedDreamFormValues } from "@/schemas/create-presigned-dream.schema";
 
 export const CREATE_PRESIGNED_POST_MUTATION_KEY = "createPresignedPost";
@@ -11,9 +11,7 @@ const createPresignedPost = () => {
   return async (params: CreatePresignedDreamFormValues) => {
     return axiosClient
       .post(`/v1/dream/create-presigned-post`, params, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => {
         return res.data;

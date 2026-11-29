@@ -1,5 +1,8 @@
 import styled from "styled-components";
-import { FLOW, flowFadeSlideUp } from "@/constants/flow-theme.constants";
+import {
+  FLOW,
+  flowFadeSlideUp,
+} from "@infinidream/shared/constants/flow-theme.constants";
 import {
   PanelContainer,
   PanelSubtitle,

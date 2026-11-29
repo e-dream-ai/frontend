@@ -1,4 +1,4 @@
-import type { DeforumClip } from "@/types/deforum.types";
+import type { DeforumClip } from "@infinidream/shared/types/deforum.types";
 import { take, words } from "./action-headings";
 
 const FALLBACK = "Dream";

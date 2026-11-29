@@ -1,4 +1,4 @@
-import type { Dream } from "@/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import type { CrossfadeSegment } from "../components/crossfade-video";
 import { mediaAspectRatio } from "./media-aspect-ratio";
 

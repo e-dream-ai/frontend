@@ -2,7 +2,6 @@ import { Modal } from "@/components/shared";
 import { ModalsKeys } from "@/constants/modal.constants";
 import useModal from "@/hooks/useModal";
 import { useTranslation } from "react-i18next";
-import { ModalComponent } from "@/types/modal.types";
 import { TabList } from "@/components/shared/tabs/tabs";
 import { Tab, TabPanel, Tabs } from "react-tabs";
 import { useState } from "react";
@@ -17,11 +16,9 @@ enum CREATE_INVITE {
   CUSTOM = 1,
 }
 
-export const CreateInviteModal: React.FC<
-  ModalComponent<{
-    isOpen?: boolean;
-  }>
-> = ({ isOpen = false }) => {
+export const CreateInviteModal: React.FC<{
+  isOpen?: boolean;
+}> = ({ isOpen = false }) => {
   const { t } = useTranslation();
   const [tabIndex, setTabIndex] = useState<CREATE_INVITE>(CREATE_INVITE.EMAIL);
   const { hideModal } = useModal();

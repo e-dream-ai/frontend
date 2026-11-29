@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Dream } from "@/types/dream.types";
+import { Dream } from "@infinidream/shared/types/dream.types";
 
 type PlaybackState = {
   currentDream?: Dream;

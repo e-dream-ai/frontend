@@ -1,4 +1,4 @@
-import type { StudioImage } from "@/types/studio.types";
+import type { StudioImage } from "@infinidream/shared/types/studio.types";
 
 export type DreamJobStatus = StudioImage["status"];
 

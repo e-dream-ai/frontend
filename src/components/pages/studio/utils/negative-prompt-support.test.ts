@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { resolveNegativePromptSupport } from "./negative-prompt-support";
-import type { ModelCatalogEntry } from "@/types/model.types";
+import type { ModelCatalogEntry } from "@infinidream/shared/types/model.types";
 
 const model = (
   id: string,

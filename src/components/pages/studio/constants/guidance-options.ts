@@ -1,5 +1,8 @@
-import type { GuidanceConstraint, ModelConstraints } from "@/types/model.types";
-import type { VideoModel } from "@/types/studio.types";
+import type {
+  GuidanceConstraint,
+  ModelConstraints,
+} from "@infinidream/shared/types/model.types";
+import type { VideoModel } from "@infinidream/shared/types/studio.types";
 
 export const GUIDANCE_PARAM: Partial<
   Record<VideoModel, "guidance" | "cfg_scale">

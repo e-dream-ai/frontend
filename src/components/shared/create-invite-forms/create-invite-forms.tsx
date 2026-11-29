@@ -23,7 +23,7 @@ import { toast } from "react-toastify";
 import Select from "../select/select";
 import { useRoles } from "@/api/user/query/useRoles";
 import { formatRoleName } from "@/utils/user.util";
-import { ROLES } from "@/constants/role.constants";
+import { ROLES } from "@infinidream/shared/constants/role.constants";
 import useHighlight from "@/hooks/useHighlight";
 import { HighlightKeys } from "@/constants/highlight.constants";
 
@@ -92,7 +92,7 @@ export const InviteByEmailForm: React.FC<{ onSucess?: () => void }> = ({
           `${t("page.invites.error_creating_invite")} ${data.message}`,
         );
       }
-    } catch (error) {
+    } catch {
       toast.error(t("page.invites.error_creating_invite"));
     }
   };
@@ -207,7 +207,7 @@ export const InviteCustomCodeForm: React.FC<{ onSucess?: () => void }> = ({
           `${t("page.invites.error_creating_invite")} ${data.message}`,
         );
       }
-    } catch (error) {
+    } catch {
       toast.error(t("page.invites.error_creating_invite"));
     }
   };

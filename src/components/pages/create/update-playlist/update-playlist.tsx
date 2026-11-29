@@ -14,18 +14,18 @@ import { VideoList } from "@/components/shared/video-list/video-list";
 import {
   ALLOWED_VIDEO_TYPES,
   MAX_FILE_SIZE_MB,
-} from "@/constants/file.constants";
+} from "@infinidream/shared/constants/file.constants";
 import { useTranslation } from "react-i18next";
 import { usePlaylistState } from "./usePlaylistState";
 import { usePlaylistHandlers } from "./usePlaylistHandlers";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import {
   UpdateVideoPlaylistFormValues,
   UpdateVideoPlaylistSchema,
-} from "@/schemas/update-playlist.schema";
+} from "@infinidream/shared/schemas/update-playlist.schema";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm, Controller } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -37,11 +37,11 @@ import {
   faList,
   faUpload,
 } from "@fortawesome/free-solid-svg-icons";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { CCBY_ID } from "@/constants/terms-of-service";
 import Restricted from "@/components/shared/restricted/restricted";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
-import useAuth from "@/hooks/useAuth";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { hasOptedIntoNsfw } from "@/utils/user.util";
 
 export const UpdatePlaylist: React.FC = () => {

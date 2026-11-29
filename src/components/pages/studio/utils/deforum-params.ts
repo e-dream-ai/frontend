@@ -2,7 +2,7 @@ import type {
   DeforumAnimationMode,
   DeforumRenderKind,
   DeforumSettings,
-} from "@/types/deforum.types";
+} from "@infinidream/shared/types/deforum.types";
 import {
   DEFORUM_SCHEDULE_FIELDS,
   DEFORUM_TEST_FRAMES,

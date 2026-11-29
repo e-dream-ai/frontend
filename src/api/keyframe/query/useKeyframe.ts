@@ -1,19 +1,11 @@
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { Keyframe } from "@/types/keyframe.types";
-import useApiQuery from "@/api/shared/useApiQuery";
-import queryClient from "@/api/query-client";
-import { axiosClient } from "@/client/axios.client";
-import { ApiResponse } from "@/types/api.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import useApiQuery from "@infinidream/shared/api/shared/useApiQuery";
+import queryClient from "@infinidream/shared/api/query-client";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { ApiResponse } from "@infinidream/shared/types/api.types";
 
 export const KEYFRAME_QUERY_KEY = "getKeyframe";
-
-type HookOptions = {
-  activeRefetchInterval?: boolean;
-};
-
-/**
- * Refetch keyframe info every 5 seconds
- */
 
 type KeyframeResponse = {
   keyframe?: Keyframe;
@@ -27,9 +19,7 @@ export const fetchKeyframe = async (uuid?: string) => {
     queryFn: () =>
       axiosClient
         .get(`/v1/keyframe/${uuid ?? ""}`, {
-          headers: getRequestHeaders({
-            contentType: ContentType.json,
-          }),
+          headers: JSON_HEADERS,
         })
         .then((res) => {
           return res.data;
@@ -39,17 +29,8 @@ export const fetchKeyframe = async (uuid?: string) => {
   return data?.data?.keyframe;
 };
 
-export const useKeyframe = (uuid?: string, options?: HookOptions) => {
-  return useApiQuery<KeyframeResponse>(
+export const useKeyframe = (uuid?: string) =>
+  useApiQuery<KeyframeResponse>(
     [KEYFRAME_QUERY_KEY, uuid],
     `/v1/keyframe/${uuid ?? ""}`,
-    {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
-    },
-    {
-      activeRefetchInterval: options?.activeRefetchInterval,
-    },
   );
-};

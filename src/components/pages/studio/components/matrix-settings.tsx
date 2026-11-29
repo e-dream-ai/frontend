@@ -1,6 +1,6 @@
 import { useStudioStore } from "@/stores/studio.store";
-import { useModelConstraints } from "@/api/model/query/useModelConstraints";
-import type { VideoModel } from "@/types/studio.types";
+import { useModelConstraints } from "@infinidream/shared/api/model/query/useModelConstraints";
+import type { VideoModel } from "@infinidream/shared/types/studio.types";
 import {
   GUIDANCE_PARAM,
   carryGuidance,

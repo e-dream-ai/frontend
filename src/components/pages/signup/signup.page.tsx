@@ -28,7 +28,7 @@ import {
 import { ChevronRight } from "lucide-react";
 // import InputPassword from "@/components/shared/input-password/input-password";
 import { useSearchParams } from "react-router-dom";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import router from "@/routes/router";
 
 const SECTION_ID = "signup";

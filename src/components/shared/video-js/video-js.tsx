@@ -1,16 +1,17 @@
-import { useVideoJs } from "@/hooks/useVideoJS";
+import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
 import { FC, memo, useEffect, useRef } from "react";
 import { Row, Column, Text, Button } from "@/components/shared";
 import { PlayerWrapper, VideoContainer, VideoWrapper } from "./video-js.styled";
-import { PoolConfig, VIDEOJS_OPTIONS } from "@/constants/video-js.constants";
-import { useWebClient } from "@/hooks/useWebClient";
+import {
+  PoolConfig,
+  VIDEOJS_OPTIONS,
+} from "@infinidream/shared/constants/video-js.constants";
+import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
 import "video.js/dist/video-js.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 
-type VideoJSProps = {};
-
-export const VideoJS: FC<VideoJSProps> = () => {
+export const VideoJS: FC = () => {
   const { players, videoWrapperRef, activePlayer, createPlayer, clearPlayers } =
     useVideoJs();
   const { isWebClientActive, setWebClientActive } = useWebClient();

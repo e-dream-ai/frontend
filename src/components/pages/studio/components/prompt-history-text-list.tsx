@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from "react";
 import moment from "moment";
-import { FORMAT } from "@/constants/moment.constants";
+import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import type { PromptHistoryEntry } from "../utils/prompt-history";
 import { markPromptHistory, type PromptSegment } from "../utils/prompt-diff";
 import { HISTORY_THUMB, sizedImageUrl } from "../utils/sized-image";

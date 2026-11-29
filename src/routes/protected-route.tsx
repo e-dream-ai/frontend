@@ -1,7 +1,7 @@
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { Navigate } from "react-router-dom";
-import { RoleType } from "@/types/role.types";
-import { ROUTES } from "@/constants/routes.constants";
+import { RoleType } from "@infinidream/shared/types/role.types";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { RouteLoader } from "@/components/shared/route-loader";
 
 export const ProtectedRoute: React.FC<{

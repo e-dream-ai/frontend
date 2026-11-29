@@ -6,10 +6,9 @@ import Bugsnag from "@bugsnag/js";
 import { useStudioStore } from "@/stores/studio.store";
 import { useFlowStore } from "@/stores/flow.store";
 import { useEnhanceStore } from "@/stores/enhance.store";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { isStudioMode, STUDIO_MODE_LABELS } from "./constants/studio-modes";
-import type { StudioMode } from "@/types/flow.types";
-import { NotFoundPage } from "@/components/pages/not-found/not-found.page";
+import type { StudioMode } from "@infinidream/shared/types/flow.types";
 import { StudioTabs } from "./components/studio-tabs";
 import { ProjectBar } from "./components/project-bar";
 import { SaveStatus } from "./components/save-status";
@@ -43,12 +42,12 @@ import {
   type StudioEditLock,
 } from "./hooks/useStudioEditLock";
 import { useFileDropUpload } from "./hooks/useFileDropUpload";
-import { useUploadImageDream } from "@/api/dream/mutation/useUploadImageDream";
-import useAuth from "@/hooks/useAuth";
-import usePermission from "@/hooks/usePermission";
-import { useUser } from "@/api/user/query/useUser";
-import { CreditsMeter } from "@/components/shared/credits-meter/credits-meter";
-import { PROFILE_PERMISSIONS } from "@/constants/permissions.constants";
+import { useUploadImageDream } from "@infinidream/shared/api/dream/mutation/useUploadImageDream";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import usePermission from "@infinidream/shared/hooks/usePermission";
+import { useUser } from "@infinidream/shared/api/user/query/useUser";
+import { CreditsMeter } from "@infinidream/shared/components/credits-meter/credits-meter";
+import { PROFILE_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import {
   StudioContainer,
   StudioHeader,
@@ -68,9 +67,11 @@ import {
 
 // Checks the editor before any of the editor's hooks run, so an unknown one
 // never loads or locks a project.
-export const StudioPage: React.FC = () => {
+export const StudioPage: React.FC<{ notFound: React.ReactNode }> = ({
+  notFound,
+}) => {
   const { editorId } = useParams<{ editorId?: string }>();
-  if (!isStudioMode(editorId)) return <NotFoundPage />;
+  if (!isStudioMode(editorId)) return notFound;
   return <StudioEditor mode={editorId} />;
 };
 

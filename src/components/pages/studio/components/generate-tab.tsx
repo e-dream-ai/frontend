@@ -21,12 +21,12 @@ import {
   clampDurationToAllowed,
   getAllowedDurationsForActions,
 } from "../constants/duration-options";
-import { useModelConstraints } from "@/api/model/query/useModelConstraints";
-import { useModels } from "@/api/model/query/useModels";
-import { CostEstimate } from "@/components/shared/cost-estimate/cost-estimate";
-import { CreditLimitNotice } from "@/components/shared/credit-limit-notice/credit-limit-notice";
-import { useCostEstimate } from "@/hooks/useCostEstimate";
-import { useCreditGuard } from "@/hooks/useCreditGuard";
+import { useModelConstraints } from "@infinidream/shared/api/model/query/useModelConstraints";
+import { useModels } from "@infinidream/shared/api/model/query/useModels";
+import { CostEstimate } from "@infinidream/shared/components/cost-estimate/cost-estimate";
+import { CreditLimitNotice } from "@infinidream/shared/components/credit-limit-notice/credit-limit-notice";
+import { useCostEstimate } from "@infinidream/shared/hooks/useCostEstimate";
+import { useCreditGuard } from "@infinidream/shared/hooks/useCreditGuard";
 import { useDreamSegments } from "../hooks/useDreamSegments";
 import { useMatrixChecks } from "../hooks/useMatrixChecks";
 import { useMatrixPreview } from "../hooks/useMatrixPreview";
@@ -35,7 +35,7 @@ import {
   useRemoveStudioAction,
   useRemoveStudioImage,
 } from "../hooks/useStudioClipActions";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { ClipHistory } from "./clip-history";
 import { ForceSettingsDialog } from "./force-settings-dialog";
 import { MatrixGrid } from "./matrix-grid";

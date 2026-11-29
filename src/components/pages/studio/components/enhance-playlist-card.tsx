@@ -1,5 +1,5 @@
 import React from "react";
-import { generateCloudflareImageURL } from "@/utils/image-handler";
+import { generateCloudflareImageURL } from "@infinidream/shared/utils/image-handler";
 import {
   PlaylistCardInfo,
   PlaylistCardMeta,
