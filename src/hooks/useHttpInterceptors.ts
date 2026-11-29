@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef } from "react";
 import { axiosClient } from "@/client/axios.client";
-import { ROUTES } from "@/constants/routes.constants";
-import router from "@/routes/router";
 import queryClient from "@/api/query-client";
+
+type InterceptorOptions = {
+  logout: () => Promise<void>;
+  onUnauthorized: () => void;
+};
 
 const generateRequestInterceptor = async () => {
   /**
@@ -24,15 +27,12 @@ const generateRequestInterceptor = async () => {
   );
 };
 
-type ResponseGeneratorProps = {
-  logout: () => Promise<void>;
-};
-
 let isLoggingOut = false;
 
 const generateResponseInterceptor = async ({
   logout,
-}: ResponseGeneratorProps) => {
+  onUnauthorized,
+}: InterceptorOptions) => {
   /**
    * Axios response middleware
    */
@@ -44,7 +44,7 @@ const generateResponseInterceptor = async ({
           isLoggingOut = true;
           queryClient.clear();
           await logout();
-          router.navigate(ROUTES.SIGNIN);
+          onUnauthorized();
           isLoggingOut = false;
         }
         return Promise.reject(error);
@@ -55,12 +55,8 @@ const generateResponseInterceptor = async ({
   );
 };
 
-type InterceptorOptions = {
-  logout: () => Promise<void>;
-};
-
 export const useHttpInterceptors = (
-  { logout }: InterceptorOptions,
+  { logout, onUnauthorized }: InterceptorOptions,
   deps: Array<unknown>,
 ) => {
   const requestInterceptorRef = useRef<number>();
@@ -69,11 +65,14 @@ export const useHttpInterceptors = (
   const generateInterceptors = useCallback(async () => {
     const requestInterceptor = await generateRequestInterceptor();
 
-    const responseInterceptor = await generateResponseInterceptor({ logout });
+    const responseInterceptor = await generateResponseInterceptor({
+      logout,
+      onUnauthorized,
+    });
 
     requestInterceptorRef.current = requestInterceptor;
     responseInterceptorRef.current = responseInterceptor;
-  }, [logout]);
+  }, [logout, onUnauthorized]);
 
   const cleanInterceptors = () => {
     if (requestInterceptorRef.current) {

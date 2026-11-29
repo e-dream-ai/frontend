@@ -10,8 +10,6 @@ import { User } from "@/types/auth.types";
 import useLogout from "@/api/auth/useLogout";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import router from "@/routes/router";
-import { ROUTES } from "@/constants/routes.constants";
 import { useAuthenticateUser } from "@/api/user/query/useAuthenticateUser";
 import ReactGA from "react-ga4";
 import Bugsnag from "@bugsnag/js";
@@ -44,9 +42,17 @@ export const AuthContext = createContext<AuthContextType>(
   {} as AuthContextType,
 );
 
-export const AuthProvider: React.FC<{
+type AuthProviderProps = {
   children?: React.ReactNode;
-}> = ({ children }) => {
+  onLogoutSuccess: () => void;
+  onUnauthorized: () => void;
+};
+
+export const AuthProvider: React.FC<AuthProviderProps> = ({
+  children,
+  onLogoutSuccess,
+  onUnauthorized,
+}) => {
   const authenticateUserQuery = useAuthenticateUser();
   const logoutMutation = useLogout();
   /**
@@ -127,16 +133,16 @@ export const AuthProvider: React.FC<{
 
       if (data.success) {
         toast.success(t("modal.logout.user_logged_out_successfully"));
-        router.navigate(ROUTES.ROOT);
+        onLogoutSuccess();
       } else {
         toast.error(
           `${t("modal.logout.error_signingout_user")} ${data.message}`,
         );
       }
-    } catch (error) {
+    } catch {
       toast.error(t("modal.logout.error_signingout_user"));
     }
-  }, [t, logoutMutateAsync]);
+  }, [t, logoutMutateAsync, onLogoutSuccess]);
 
   const logout = useCallback(
     async (options: LogoutOptions = { callFetchLogout: false }) => {
@@ -162,7 +168,7 @@ export const AuthProvider: React.FC<{
       }
       setIsLoading(false);
       setIsSessionVerified(true);
-    } catch (error) {
+    } catch {
       logout();
       setIsLoading(false);
       setIsSessionVerified(true);
@@ -179,7 +185,7 @@ export const AuthProvider: React.FC<{
     return refetchData?.data?.data?.playlist;
   }, [refetchCurrentPlaylist]);
 
-  useHttpInterceptors({ logout }, [user]);
+  useHttpInterceptors({ logout, onUnauthorized }, [user]);
 
   useEffect(() => {
     // If sesion is not verified, authenticateUser
