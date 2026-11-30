@@ -1,39 +1,62 @@
-import * as yup from "yup";
+import { z } from "zod";
+import {
+  descriptionField,
+  featureRankField,
+  nameField,
+  numericInput,
+  playlistOptionField,
+  selectOption,
+  unvalidated,
+  videoUploadFields,
+} from "./form-fields";
 
-export type UpdatePlaylistFormValues = {
-  name: string;
-  description?: string;
-  prompt?: Record<string, unknown> | null;
-  featureRank?: number;
-  loops?: number;
-  transitionTime?: number | null;
-  user?: string;
-  displayedOwner: {
-    label?: string;
-    value?: number;
-  };
-  nsfw: {
-    label?: string;
-    value?: string;
-  };
-  hidden: {
-    label?: string;
-    value?: string;
-  };
-  created_at?: string;
+const parseFadeSeconds = (value: number | string | null | undefined) => {
+  if (typeof value !== "string") return value;
+  return value.trim() === "" ? null : Number(value.replace(",", "."));
 };
 
-export type UpdateVideoPlaylistFormValues = {
-  playlist: {
-    label: string;
-    value: string;
-  };
-  nsfw: boolean;
-  hidden?: boolean;
-  ccbyLicense: boolean;
-  description?: string;
-  sourceUrl?: string;
-};
+export const UpdatePlaylistSchema = z.object({
+  name: nameField,
+  description: descriptionField,
+  prompt: unvalidated<Record<string, unknown> | null>(),
+  featureRank: featureRankField,
+  loops: numericInput(
+    z
+      .number("Loops must be an integer")
+      .int("loops must be an integer")
+      .min(0, "loops must be greater than or equal to 0"),
+  ).optional(),
+  // Empty input means "auto": null, and the client picks the fade.
+  // Accept "2,5" too: decimal keyboards in some locales only offer a comma.
+  transitionTime: z.preprocess(
+    parseFadeSeconds,
+    z
+      .number("Fade must be a number of seconds")
+      .min(0, "transitionTime must be greater than or equal to 0")
+      .max(60, "transitionTime must be less than or equal to 60")
+      .nullish(),
+  ),
+  user: z.string().optional(),
+  displayedOwner: selectOption(z.number()),
+  nsfw: selectOption(z.string()),
+  hidden: selectOption(z.string()),
+  created_at: z.string().optional(),
+});
+
+export type UpdatePlaylistFormValues = z.input<typeof UpdatePlaylistSchema>;
+export type UpdatePlaylistFormOutput = z.output<typeof UpdatePlaylistSchema>;
+
+export const UpdateVideoPlaylistSchema = z.object({
+  playlist: playlistOptionField,
+  ...videoUploadFields,
+});
+
+export type UpdateVideoPlaylistFormValues = z.input<
+  typeof UpdateVideoPlaylistSchema
+>;
+export type UpdateVideoPlaylistFormOutput = z.output<
+  typeof UpdateVideoPlaylistSchema
+>;
 
 export type UpdatePlaylistRequestValues = {
   uuid: string;
@@ -49,67 +72,5 @@ export type UpdatePlaylistRequestValues = {
     hidden?: boolean;
   };
 };
-
-export const UpdatePlaylistSchema = yup
-  .object({
-    name: yup.string().required(),
-    description: yup
-      .string()
-      .max(4000, "Description must be at most 4000 characters"),
-    prompt: yup.mixed().nullable(),
-    featureRank: yup
-      .number()
-      .typeError("Activity level must be a integer")
-      .integer(),
-    loops: yup.number().typeError("Loops must be an integer").integer().min(0),
-    // Empty input means "auto": null, and the client picks the fade.
-    // Accept "2,5" too: decimal keyboards in some locales only offer a comma.
-    transitionTime: yup
-      .number()
-      .transform((value, original) =>
-        typeof original !== "string"
-          ? value
-          : original.trim() === ""
-            ? null
-            : Number(original.replace(",", ".")),
-      )
-      .nullable()
-      .typeError("Fade must be a number of seconds")
-      .min(0)
-      .max(60),
-    user: yup.string(),
-    displayedOwner: yup.object({
-      label: yup.string(),
-      value: yup.number(),
-    }),
-    nsfw: yup.object({
-      label: yup.string(),
-      value: yup.string(),
-    }),
-    hidden: yup.object({
-      label: yup.string(),
-      value: yup.string(),
-    }),
-    created_at: yup.string(),
-  })
-  .required();
-
-export const UpdateVideoPlaylistSchema = yup
-  .object({
-    playlist: yup
-      .object({
-        label: yup.string().required("Playlist is required."),
-        value: yup.string().uuid().required(),
-      })
-      .required("Playlist is required."),
-    nsfw: yup.boolean().default(false).required(),
-    hidden: yup.boolean(),
-    ccbyLicense: yup.boolean().required(),
-    description: yup
-      .string()
-      .max(4000, "Description must be at most 4000 characters"),
-    sourceUrl: yup.string(),
-  })
-  .required();
 
 export default UpdatePlaylistSchema;

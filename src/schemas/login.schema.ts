@@ -1,26 +1,17 @@
-import * as yup from "yup";
+import { z } from "zod";
+import { requiredString } from "@infinidream/shared/schemas/form-fields";
 import { emailSchema } from "./email.schema";
 
-export type LoginFormValues = {
-  email: string;
-  password: string;
-};
+export const MagicLoginSchema = z.object({
+  email: emailSchema,
+});
 
-export const LoginSchema = yup
-  .object({
-    email: emailSchema,
-    password: yup.string().required("Password is required."),
-  })
-  .required();
+export type MagicLoginFormValues = z.infer<typeof MagicLoginSchema>;
 
-export type MagicLoginFormValues = {
-  email: string;
-};
+export const LoginSchema = MagicLoginSchema.extend({
+  password: requiredString("Password is required."),
+});
 
-export const MagicLoginSchema = yup
-  .object({
-    email: emailSchema,
-  })
-  .required();
+export type LoginFormValues = z.infer<typeof LoginSchema>;
 
 export default LoginSchema;

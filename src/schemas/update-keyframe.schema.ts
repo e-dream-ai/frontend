@@ -1,15 +1,9 @@
-import * as yup from "yup";
+import { z } from "zod";
 import { CompletedPart } from "@infinidream/shared/schemas/multipart-upload";
-
-export type UpdateKeyframeFormValues = {
-  name: string;
-  user?: string;
-  displayedOwner: {
-    label?: string;
-    value?: number;
-  };
-  created_at?: string;
-};
+import {
+  nameField,
+  selectOption,
+} from "@infinidream/shared/schemas/form-fields";
 
 export type UpdateKeyframeRequestValues = {
   uuid: string;
@@ -19,17 +13,14 @@ export type UpdateKeyframeRequestValues = {
   };
 };
 
-export const UpdateKeyframeSchema = yup
-  .object({
-    name: yup.string().required(),
-    user: yup.string(),
-    displayedOwner: yup.object({
-      label: yup.string(),
-      value: yup.number(),
-    }),
-    created_at: yup.string(),
-  })
-  .required();
+export const UpdateKeyframeSchema = z.object({
+  name: nameField,
+  user: z.string().optional(),
+  displayedOwner: selectOption(z.number()),
+  created_at: z.string().optional(),
+});
+
+export type UpdateKeyframeFormValues = z.infer<typeof UpdateKeyframeSchema>;
 
 export type InitKeyframeImageMultipartUploadFormValues = {
   uuid?: string;

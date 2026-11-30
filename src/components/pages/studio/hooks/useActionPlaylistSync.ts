@@ -20,6 +20,7 @@ import {
   studioDreamUuids,
 } from "../utils/action-playlist-sync";
 import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
+import { wait } from "@infinidream/shared/utils/function.util";
 
 const SYNC_DELAY_MS = 500;
 const RETRY_DELAY_MS = 5000;
@@ -39,9 +40,6 @@ const isMissingOrDuplicate = (err: unknown): boolean => {
   const status = statusOf(err);
   return status === 404 || status === 409;
 };
-
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
  * Keeps the action app's output playlist matching the matrix: a clip goes in

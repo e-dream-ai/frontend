@@ -1,4 +1,4 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, ItemCard, ItemCardList, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
 import { Column } from "@infinidream/shared/components/row/row";
@@ -110,7 +110,7 @@ export const ViewKeyframePage = () => {
   });
 
   const formMethods = useForm<UpdateKeyframeFormValues>({
-    resolver: yupResolver(UpdateKeyframeSchema),
+    resolver: zodResolver(UpdateKeyframeSchema),
     defaultValues: { name: "" },
   });
 

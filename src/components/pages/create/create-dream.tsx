@@ -41,10 +41,10 @@ import { toast } from "react-toastify";
 import { useTheme } from "styled-components";
 import { useForm } from "react-hook-form";
 import {
-  CreateDreamFormValues,
+  CreateDreamFormOutput,
   CreateDreamSchema,
 } from "@/schemas/dream.schema";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Tooltip } from "react-tooltip";
 import { CCBY_ID } from "@/constants/terms-of-service";
 import Restricted from "@/components/shared/restricted/restricted";
@@ -69,8 +69,8 @@ export const CreateDream: React.FC = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<CreateDreamFormValues>({
-    resolver: yupResolver(CreateDreamSchema),
+  } = useForm({
+    resolver: zodResolver(CreateDreamSchema),
     defaultValues: {
       ccbyLicense: !canCreateProprietaryDreams,
     },
@@ -94,9 +94,9 @@ export const CreateDream: React.FC = () => {
     }
   };
 
-  const onSubmit = async (data: CreateDreamFormValues) => {
+  const onSubmit = async (data: CreateDreamFormOutput) => {
     try {
-      const formData: CreateDreamFormValues = {
+      const formData: CreateDreamFormOutput = {
         ...data,
         ccbyLicense: canCreateProprietaryDreams ? data.ccbyLicense : true,
       };

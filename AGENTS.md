@@ -66,7 +66,7 @@ Husky + lint-staged runs on commit:
 - The app injects app-specific behaviour into shared providers. `src/providers/auth.provider.tsx` passes `onLogin` (analytics), `onLogoutSuccess` and `onUnauthorized` (redirects) to the shared `AuthProvider`.
 - Use `JSON_HEADERS` from `constants/auth.constants` for JSON requests, and `useApiQuery(queryKey, url, options?)` for GET queries that need the logged-in check.
 
-### Conventions after the React 19 / React Query 5 / styled-components 6 upgrade
+### Conventions after the React 19 / React Query 5 / styled-components 6 / Video.js 10 / Zod 4 upgrade
 
 - **React Query:** hooks take one options object. On query and mutation results, `isPending` is the old `isLoading` (true while there is no data, including disabled queries); v5's `isLoading` only means "first fetch in flight". Use `placeholderData: keepPreviousData` instead of `keepPreviousData: true`.
 - **Query keys:** build them with the factories in `packages/shared/src/api/*/*.keys.ts` (`dreamKeys`, `playlistKeys`, `userKeys`, `recentItemKeys`, `editorProjectKeys`, `providerKeyKeys`). Shared key constants live in those files, not in hook files. Keep each key's first element unchanged: job progress invalidates by it.
@@ -76,6 +76,8 @@ Husky + lint-staged runs on commit:
 - **styled-components:** pseudo-selectors need `&` (`&:hover`, not `:hover`). Every app must render the package's `StyledProvider` (`styles/styled-provider`): it supplies the theme, v5-style prop filtering and vendor prefixes that the shared components rely on. Modals also need the package's `ModalRootProvider` (`components/modal/modal-root-provider`); only the package imports `styled-react-modal`.
 - **Refs:** pass `ref` as a normal prop; type DOM wrappers with `React.ComponentProps<"input">` and the like, which already include `ref`. Do not add new `forwardRef` components.
 - **401 handling:** `useHttpInterceptors` logs the user out on any 401, except requests sent with `skipUnauthorizedHandler: true`. Only the first session check on load uses that flag, because the backend answers it with 401 for logged-out visitors.
+- **Video player:** Video.js 10 (`@videojs/react`) is imported only by `src/components/shared/video-js`. The shared `VideoJSProvider` is a plain pool of `<video>` elements (crossfade, preload, events) and imports no player library; read the playing element with `getActiveVideoElement()` and its layer (the overlay host) with `getActiveLayerElement()`. The component renders one `VideoPlayer` whose control bar follows the active layer through `useMediaAttach`, which Video.js marks internal, so recheck it when upgrading. The control bar is built from Video.js UI components, not a packaged skin, because skins bind keyboard shortcuts that clash with the remote-control keys.
+- **Forms:** let `zodResolver` infer the form types; do not pass generics to `useForm`. Where a type is needed elsewhere, `XFormValues` is `z.input` (what React Hook Form holds) and `XFormOutput` is `z.output` (what the submit handler receives). They differ for number fields typed as text and for fields with `.default()`. Reuse the helpers in `packages/shared/src/schemas/form-fields.ts` (`requiredString`, `nameField`, `numericInput`, `selectOption`, `requiredSelectOption`, `videoUploadFields`). In Zod 4 pass the message as the second argument or as `error`; `required_error` and `invalid_type_error` are silently ignored. A required select reports a missing value on the field itself (`errors.playlist?.message`).
 - **Toasts:** `react-toastify` v11 injects its own stylesheet; do not import its CSS. `closeOnClick` and `draggable` are set on the container because v11 no longer defaults them.
 
 ### API Layer (`src/api/` and `packages/shared/src/api/`)
@@ -119,7 +121,7 @@ Socket.io client on namespace `/remote-control`. Cookie-based auth, 2 reconnect 
 
 ### Forms
 
-React Hook Form + Yup schemas (`src/schemas/`). Schemas are co-located by feature name.
+React Hook Form + Zod 4 schemas (`src/schemas/`, and `packages/shared/src/schemas/` for the playlist forms) through `zodResolver`. Schemas are co-located by feature name.
 
 ## Code Style
 

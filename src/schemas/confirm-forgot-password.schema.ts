@@ -1,4 +1,5 @@
-import * as yup from "yup";
+import { z } from "zod";
+import { requiredString } from "@infinidream/shared/schemas/form-fields";
 import {
   confirmPasswordSchemaProperty,
   passwordSchemaProperty,
@@ -10,18 +11,20 @@ export type ConfirmForgotPasswordRequestValues = {
   password: string;
 };
 
-export type ConfirmForgotPasswordFormValues = {
-  code: string;
-  password: string;
-  confirmPassword: string;
-};
-
-export const ConfirmForgotPasswordSchema = yup
+export const ConfirmForgotPasswordSchema = z
   .object({
-    code: yup.string().required(),
+    code: requiredString("code is a required field"),
     password: passwordSchemaProperty,
     confirmPassword: confirmPasswordSchemaProperty,
   })
-  .required();
+  .refine(
+    ({ password, confirmPassword }) =>
+      confirmPassword === "" || confirmPassword === password,
+    { path: ["confirmPassword"], error: "Passwords must match" },
+  );
+
+export type ConfirmForgotPasswordFormValues = z.infer<
+  typeof ConfirmForgotPasswordSchema
+>;
 
 export default ConfirmForgotPasswordSchema;

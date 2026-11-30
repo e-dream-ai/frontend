@@ -3,7 +3,6 @@ import {
   SHOW_OVERLAY_TRANSITION_MS,
 } from "../constants/web-client.constants";
 import { useCallback, useRef, useEffect, useState } from "react";
-import type Player from "video.js/dist/types/player";
 
 export type OverlayOptions = {
   id?: string;
@@ -11,7 +10,7 @@ export type OverlayOptions = {
   duration?: number; // in ms if want to autohide
 };
 
-export const useVideoJSOverlay = (players: Array<Player | null>) => {
+export const useVideoJSOverlay = (getHost: () => HTMLElement | null) => {
   const overlaysRef = useRef<Map<string, HTMLElement[]>>(new Map());
   const overlayTransitionsRef = useRef<Map<string, Promise<void>>>(new Map());
   const styleElementRef = useRef<HTMLStyleElement | null>(null);
@@ -106,17 +105,15 @@ export const useVideoJSOverlay = (players: Array<Player | null>) => {
         const newOverlays: HTMLElement[] = [];
         activeOverlays.add(id);
 
-        players.forEach((p) => {
-          const player = p;
-          if (!player) return;
-
+        const host = getHost();
+        if (host) {
           // add new overlay
           const overlay = document.createElement("div");
           overlay.className = "video-js-overlay";
           overlay.id = `video-overlay-${id}`;
           overlay.innerHTML = content;
 
-          player.el().appendChild(overlay);
+          host.appendChild(overlay);
           newOverlays.push(overlay);
 
           // force a reflow before adding the visible class
@@ -125,7 +122,7 @@ export const useVideoJSOverlay = (players: Array<Player | null>) => {
           requestAnimationFrame(() => {
             overlay.classList.add("visible");
           });
-        });
+        }
 
         overlaysRef.current.set(id, newOverlays);
 
@@ -142,7 +139,7 @@ export const useVideoJSOverlay = (players: Array<Player | null>) => {
       await showPromise;
       overlayTransitionsRef.current.delete(id);
     },
-    [activeOverlays, players, hideOverlay, waitForOverlayTransition],
+    [activeOverlays, getHost, hideOverlay, waitForOverlayTransition],
   );
 
   const hideAllOverlays = useCallback(() => {

@@ -1,26 +1,19 @@
-import * as yup from "yup";
+import { z } from "zod";
+import { descriptionField, nameField } from "./form-fields";
 
-export type CreatePlaylistFormValues = {
-  name: string;
-  nsfw?: boolean;
-  hidden?: boolean;
-  ccbyLicense?: boolean;
-  description?: string;
-  sourceUrl?: string;
+export const CreatePlaylistSchema = z.object({
+  name: nameField,
+  nsfw: z.boolean().optional(),
+  hidden: z.boolean().optional(),
+  ccbyLicense: z.boolean().optional(),
+  description: descriptionField,
+  sourceUrl: z.string().optional(),
+});
+
+export type CreatePlaylistFormValues = z.infer<typeof CreatePlaylistSchema>;
+
+export type CreatePlaylistRequestValues = CreatePlaylistFormValues & {
   prompt?: Record<string, unknown> | string;
 };
-
-export const CreatePlaylistSchema = yup
-  .object({
-    name: yup.string().required(),
-    nsfw: yup.boolean(),
-    hidden: yup.boolean(),
-    ccbyLicense: yup.boolean(),
-    description: yup
-      .string()
-      .max(4000, "Description must be at most 4000 characters"),
-    sourceUrl: yup.string(),
-  })
-  .required();
 
 export default CreatePlaylistSchema;

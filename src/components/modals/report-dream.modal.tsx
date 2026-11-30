@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
   Input,
@@ -53,7 +53,7 @@ export const ReportDreamModal: React.FC<
     reset,
     watch,
   } = useForm<CreateReportFormValues>({
-    resolver: yupResolver(CreateReportSchema),
+    resolver: zodResolver(CreateReportSchema),
   });
 
   const watchedType = watch("type");
@@ -105,7 +105,7 @@ export const ReportDreamModal: React.FC<
               before={<FontAwesomeIcon icon={faWarning} />}
               options={typesOptions}
               // onChange={handleTypeSelectChange}
-              error={errors.type?.label?.message}
+              error={errors.type?.message}
               isDisabled={isLoading}
             />
           )}

@@ -1,5 +1,5 @@
 import { PlaylistProgress } from "@infinidream/shared/components/dream-progress/playlist-progress";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, ItemCardList, Row } from "@/components/shared";
 import { EnhancePlaylistControls } from "./components/enhance-playlist-controls";
 import { PlaylistBrowseList } from "./components/playlist-browse-list";
@@ -23,7 +23,7 @@ import { useForm, Controller, FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import UpdatePlaylistSchema, {
-  UpdatePlaylistFormValues,
+  UpdatePlaylistFormOutput,
 } from "@infinidream/shared/schemas/update-playlist.schema";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { ItemCard } from "@/components/shared";
@@ -304,8 +304,8 @@ const ViewPlaylistContent = () => {
     { width: 142, fit: "cover" },
   );
 
-  const formMethods = useForm<UpdatePlaylistFormValues>({
-    resolver: yupResolver(UpdatePlaylistSchema),
+  const formMethods = useForm({
+    resolver: zodResolver(UpdatePlaylistSchema),
     defaultValues: { name: "", description: "" },
   });
 
@@ -446,7 +446,7 @@ const ViewPlaylistContent = () => {
     setIsThumbnailRemoved(false);
   };
 
-  const onSubmit = async (data: UpdatePlaylistFormValues) => {
+  const onSubmit = async (data: UpdatePlaylistFormOutput) => {
     if (validatePromptRef.current && !validatePromptRef.current()) {
       return;
     }

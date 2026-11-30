@@ -11,11 +11,11 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { Controller, useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   InviteByEmailFormValues,
   InviteByEmailSchema,
-  InviteCustomCodeFormValues,
+  InviteCustomCodeFormOutput,
   InviteCustomCodeSchema,
 } from "@/schemas/invite.schema";
 import { useCreateInvite } from "@/api/invites/mutation/useCreateInvite";
@@ -61,7 +61,7 @@ export const InviteByEmailForm: React.FC<{ onSucess?: () => void }> = ({
     reset,
     control,
   } = useForm<InviteByEmailFormValues>({
-    resolver: yupResolver(InviteByEmailSchema),
+    resolver: zodResolver(InviteByEmailSchema),
   });
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export const InviteByEmailForm: React.FC<{ onSucess?: () => void }> = ({
               before={<FontAwesomeIcon icon={faUser} />}
               options={rolesOptions}
               onInputChange={(newValue) => setRoleSearch(newValue)}
-              error={errors.role?.label?.message}
+              error={errors.role?.message}
             />
           )}
         />
@@ -176,8 +176,8 @@ export const InviteCustomCodeForm: React.FC<{ onSucess?: () => void }> = ({
     formState: { errors },
     reset,
     control,
-  } = useForm<InviteCustomCodeFormValues>({
-    resolver: yupResolver(InviteCustomCodeSchema),
+  } = useForm({
+    resolver: zodResolver(InviteCustomCodeSchema),
   });
 
   useEffect(() => {
@@ -188,7 +188,7 @@ export const InviteCustomCodeForm: React.FC<{ onSucess?: () => void }> = ({
     reset({ role: defaultRole });
   }, [reset, rolesOptions]);
 
-  const onSubmit = async (formData: InviteCustomCodeFormValues) => {
+  const onSubmit = async (formData: InviteCustomCodeFormOutput) => {
     try {
       const data = await mutateAsync({
         code: formData.code,
@@ -226,7 +226,7 @@ export const InviteCustomCodeForm: React.FC<{ onSucess?: () => void }> = ({
               before={<FontAwesomeIcon icon={faUser} />}
               options={rolesOptions}
               onInputChange={(newValue) => setRoleSearch(newValue)}
-              error={errors.role?.label?.message}
+              error={errors.role?.message}
             />
           )}
         />

@@ -12,7 +12,7 @@ import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import { filterHiddenOption, filterNsfwOption } from "./select.util";
 import { parsePromptObject, serializeDreamPrompt } from "./dream.util";
 import {
-  UpdatePlaylistFormValues,
+  UpdatePlaylistFormOutput,
   UpdatePlaylistRequestValues,
 } from "@infinidream/shared/schemas/update-playlist.schema";
 import { HIDDEN, NSFW } from "@/constants/select.constants";
@@ -162,7 +162,7 @@ export const formatPlaylistForm = ({
 
 export const formatPlaylistRequest = (
   uuid: string,
-  data: UpdatePlaylistFormValues,
+  data: UpdatePlaylistFormOutput,
   isAdmin: boolean = false,
 ): UpdatePlaylistRequestValues => ({
   uuid: uuid,
@@ -175,11 +175,11 @@ export const formatPlaylistRequest = (
     // Send null explicitly so clearing the field resets it to auto.
     transitionTime: data?.transitionTime ?? null,
     displayedOwner: data?.displayedOwner?.value,
-    nsfw: data?.nsfw.value === NSFW.TRUE,
+    nsfw: data.nsfw?.value === NSFW.TRUE,
     // If user is admin, add allowed extra fields
     ...(isAdmin
       ? {
-          hidden: data?.hidden.value === HIDDEN.TRUE,
+          hidden: data.hidden?.value === HIDDEN.TRUE,
         }
       : {}),
   },

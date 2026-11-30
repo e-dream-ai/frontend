@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -41,7 +41,7 @@ export const ProviderKeyCard: React.FC = () => {
     reset,
     formState: { errors },
   } = useForm<ProviderKeyFormRequest>({
-    resolver: yupResolver(ProviderKeySchema),
+    resolver: zodResolver(ProviderKeySchema),
     defaultValues: { key: "" },
   });
 

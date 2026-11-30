@@ -3,7 +3,7 @@ import {
   ContentType,
   getRequestHeaders,
 } from "../../../constants/auth.constants";
-import type { CreatePlaylistFormValues } from "../../../schemas/create-playlist.schema";
+import type { CreatePlaylistRequestValues } from "../../../schemas/create-playlist.schema";
 import type { ApiResponse } from "../../../types/api.types";
 import type { Playlist } from "../../../types/playlist.types";
 import { axiosClient } from "../../../client/axios.client";
@@ -13,7 +13,7 @@ export const CREATE_PLAYLIST_MUTATION_KEY = "createPlaylist";
 
 type CreatePlaylistResponse = ApiResponse<{ playlist: Playlist }>;
 
-export const createPlaylistRequest = (params: CreatePlaylistFormValues) =>
+export const createPlaylistRequest = (params: CreatePlaylistRequestValues) =>
   axiosClient
     .post<CreatePlaylistResponse>(`/v1/playlist`, params, {
       headers: getRequestHeaders({
@@ -25,7 +25,11 @@ export const createPlaylistRequest = (params: CreatePlaylistFormValues) =>
 export const useCreatePlaylist = () => {
   const queryClient = useQueryClient();
 
-  return useMutation<CreatePlaylistResponse, Error, CreatePlaylistFormValues>({
+  return useMutation<
+    CreatePlaylistResponse,
+    Error,
+    CreatePlaylistRequestValues
+  >({
     mutationFn: createPlaylistRequest,
     mutationKey: [CREATE_PLAYLIST_MUTATION_KEY],
     onSuccess: () => {

@@ -1,48 +1,13 @@
-import * as yup from "yup";
+import { z } from "zod";
 import { isHttpUrl, isUuid } from "@/utils/string.util";
-
-export type UpdateDreamFormValues = {
-  name: string;
-  activityLevel?: number;
-  featureRank?: number;
-  processedVideoSize?: string;
-  processedVideoFrames?: string;
-  processedVideoFPS?: string;
-  processedMediaResolution?: string;
-  render_duration?: string;
-  user?: string;
-  description?: string;
-  prompt?: Record<string, unknown> | null;
-  sourceUrl?: string;
-  displayedOwner: {
-    label?: string;
-    value?: number;
-  };
-  nsfw: {
-    label?: string;
-    value?: string;
-  };
-  hidden: {
-    label?: string;
-    value?: string;
-  };
-  ccbyLicense: {
-    label?: string;
-    value?: string;
-  };
-  startKeyframe: {
-    label?: string;
-    value?: string;
-  };
-  endKeyframe: {
-    label?: string;
-    value?: string;
-  };
-  upvotes?: number;
-  downvotes?: number;
-  created_at?: string;
-  processed_at?: string;
-};
+import {
+  descriptionField,
+  featureRankField,
+  nameField,
+  numericInput,
+  selectOption,
+  unvalidated,
+} from "@infinidream/shared/schemas/form-fields";
 
 export type UpdateDreamRequestValues = {
   name: string;
@@ -59,55 +24,43 @@ export type UpdateDreamRequestValues = {
   ccbyLicense?: boolean;
 };
 
-export const UpdateDreamSchema = yup
-  .object({
-    name: yup.string().required(),
-    description: yup
-      .string()
-      .max(4000, "Description must be at most 4000 characters"),
-    prompt: yup.mixed().nullable(),
-    sourceUrl: yup
-      .string()
-      .test(
-        "url-or-uuid",
-        "Source must be a valid http(s) URL or a dream UUID.",
-        (value) => !value || isHttpUrl(value) || isUuid(value),
-      ),
-    activityLevel: yup.number().typeError("Activity level must be a number"),
-    featureRank: yup
-      .number()
-      .typeError("Activity level must be a integer")
-      .integer(),
-    processedVideoSize: yup.string(),
-    processedVideoFrames: yup.string(),
-    render_duration: yup.string(),
-    user: yup.string(),
-    displayedOwner: yup.object({
-      label: yup.string(),
-      value: yup.number(),
-    }),
-    nsfw: yup.object({
-      label: yup.string(),
-      value: yup.string(),
-    }),
-    hidden: yup.object({
-      label: yup.string(),
-      value: yup.string(),
-    }),
-    ccbyLicense: yup.object({
-      label: yup.string(),
-      value: yup.string(),
-    }),
-    startKeyframe: yup.object({
-      label: yup.string(),
-      value: yup.string().uuid(),
-    }),
-    endKeyframe: yup.object({
-      label: yup.string(),
-      value: yup.string().uuid(),
-    }),
-    created_at: yup.string(),
-  })
-  .required();
+const keyframeOption = (name: string) =>
+  selectOption(z.uuid(`${name}.value must be a valid UUID`));
+
+export const UpdateDreamSchema = z.object({
+  name: nameField,
+  description: descriptionField,
+  prompt: unvalidated<Record<string, unknown> | null>(),
+  sourceUrl: z
+    .string()
+    .refine(
+      (value) => !value || isHttpUrl(value) || isUuid(value),
+      "Source must be a valid http(s) URL or a dream UUID.",
+    )
+    .optional(),
+  activityLevel: numericInput(
+    z.number("Activity level must be a number"),
+  ).optional(),
+  featureRank: featureRankField,
+  processedVideoSize: z.string().optional(),
+  processedVideoFrames: z.string().optional(),
+  processedVideoFPS: unvalidated<string>(),
+  processedMediaResolution: unvalidated<string>(),
+  render_duration: z.string().optional(),
+  user: z.string().optional(),
+  displayedOwner: selectOption(z.number()),
+  nsfw: selectOption(z.string()),
+  hidden: selectOption(z.string()),
+  ccbyLicense: selectOption(z.string()),
+  startKeyframe: keyframeOption("startKeyframe"),
+  endKeyframe: keyframeOption("endKeyframe"),
+  upvotes: unvalidated<number>(),
+  downvotes: unvalidated<number>(),
+  created_at: z.string().optional(),
+  processed_at: unvalidated<string>(),
+});
+
+export type UpdateDreamFormValues = z.input<typeof UpdateDreamSchema>;
+export type UpdateDreamFormOutput = z.output<typeof UpdateDreamSchema>;
 
 export default UpdateDreamSchema;

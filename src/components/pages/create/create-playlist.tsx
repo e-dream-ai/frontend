@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   faComment,
   faLink,
@@ -53,7 +53,7 @@ import { UploadVideosProgress } from "@/components/shared/upload-videos-progress
 import { Tooltip } from "react-tooltip";
 import { createAddFileHandler } from "@/utils/file.util";
 import { CCBY_ID } from "@/constants/terms-of-service";
-import { CreateDreamFormValues } from "@/schemas/dream.schema";
+import { CreateDreamFormOutput } from "@/schemas/dream.schema";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { hasOptedIntoNsfw, isAdmin } from "@/utils/user.util";
 import { User } from "@infinidream/shared/types/auth.types";
@@ -85,7 +85,7 @@ export const CreatePlaylist: React.FC = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<CreatePlaylistFormValues>({
-    resolver: yupResolver(CreatePlaylistSchema),
+    resolver: zodResolver(CreatePlaylistSchema),
   });
 
   const totalVideos: number = videos.length;
@@ -115,7 +115,7 @@ export const CreatePlaylist: React.FC = () => {
 
   const handleUploadVideos = async (
     playlist: Playlist,
-    data: CreateDreamFormValues,
+    data: CreateDreamFormOutput,
   ) => {
     for (let i = 0; i < videos.length; i++) {
       setCurrentUploadFile(i);

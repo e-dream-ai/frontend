@@ -1,14 +1,9 @@
-import { NSFW } from "@/constants/select.constants";
 import queryClient from "@infinidream/shared/api/query-client";
-import {
-  UpdatePlaylistFormValues,
-  UpdateVideoPlaylistFormValues,
-} from "@infinidream/shared/schemas/update-playlist.schema";
-import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
+import { UpdateVideoPlaylistFormValues } from "@infinidream/shared/schemas/update-playlist.schema";
 import { toast } from "react-toastify";
 import { SetStateAction, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { UseFormReset, UseFormSetValue } from "react-hook-form";
+import { UseFormSetValue } from "react-hook-form";
 import { HandleChangeFile } from "@/types/media.types";
 import { Playlist } from "@infinidream/shared/types/playlist.types";
 import {
@@ -21,7 +16,7 @@ import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { FileState } from "@infinidream/shared/constants/file.constants";
 import { getFileNameWithoutExtension } from "@infinidream/shared/utils/file-uploader.util";
 import { createAddFileHandler } from "@/utils/file.util";
-import { CreateDreamFormValues } from "@/schemas/dream.schema";
+import { CreateDreamFormOutput } from "@/schemas/dream.schema";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
 import { User } from "@infinidream/shared/types/auth.types";
@@ -32,7 +27,6 @@ type HookParams = {
   playlists?: Playlist[];
   playlist?: Playlist;
   videos: FileState[];
-  reset: UseFormReset<UpdateVideoPlaylistFormValues>;
   setValue: UseFormSetValue<UpdateVideoPlaylistFormValues>;
   setPlaylist: (value: SetStateAction<Playlist | undefined>) => void;
   setCurrentUploadFile: (value: SetStateAction<number>) => void;
@@ -45,7 +39,6 @@ export const usePlaylistHandlers = ({
   playlists,
   playlist,
   videos,
-  reset,
   setValue,
   setPlaylist,
   setCurrentUploadFile,
@@ -56,9 +49,6 @@ export const usePlaylistHandlers = ({
   const { user } = useAuth();
   const isUserAdmin = useMemo(() => isAdmin(user as User), [user]);
 
-  const { mutate: mutatePlaylist, isPending: isLoadingPlaylistMutation } =
-    useUpdatePlaylist();
-
   const {
     isLoading: isUploadingSingleFile,
     uploadProgress,
@@ -67,7 +57,7 @@ export const usePlaylistHandlers = ({
 
   const addPlaylistItemMutation = useAddPlaylistItem();
 
-  const isLoading = isLoadingPlaylistMutation || isUploadingSingleFile;
+  const isLoading = isUploadingSingleFile;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handlePlaylistSelectChange = (newValue: any) => {
@@ -78,45 +68,6 @@ export const usePlaylistHandlers = ({
     if (foundPlaylist) {
       setPlaylist(foundPlaylist);
     }
-  };
-
-  const handleMutatePlaylist = (data: UpdatePlaylistFormValues) => {
-    mutatePlaylist(
-      {
-        uuid: playlist!.uuid,
-        values: {
-          name: data.name,
-          featureRank: data?.featureRank,
-          displayedOwner: data?.displayedOwner?.value,
-          nsfw: data?.nsfw.value === NSFW.TRUE,
-        },
-      },
-      {
-        onSuccess: (response) => {
-          if (response.success) {
-            queryClient.setQueryData(
-              playlistKeys.detail(playlistUUID),
-              response,
-            );
-            reset({ playlist: undefined });
-            toast.success(
-              `${t(
-                "components.update_playlist.playlist_updated_successfully",
-              )}`,
-            );
-          } else {
-            toast.error(
-              `${t("components.update_playlist.error_updating_playlist")} ${
-                response.message
-              }`,
-            );
-          }
-        },
-        onError: () => {
-          toast.error(t("components.update_playlist.error_updating_playlist"));
-        },
-      },
-    );
   };
 
   const setVideoUploaded = (index: number) => {
@@ -132,7 +83,7 @@ export const usePlaylistHandlers = ({
     setFiles: setVideos,
   });
 
-  const handleUploadVideos = async (data: CreateDreamFormValues) => {
+  const handleUploadVideos = async (data: CreateDreamFormOutput) => {
     const playlistDreamItemsNames = playlist?.items
       ?.filter((item) => Boolean(item?.dreamItem?.name))
       ?.map((item) => item.dreamItem!.name);
@@ -184,7 +135,6 @@ export const usePlaylistHandlers = ({
     isLoading,
     uploadProgress,
     handlePlaylistSelectChange,
-    handleMutatePlaylist,
     handleFileUploaderChange,
     handleUploadVideos,
     handleDeleteVideo,

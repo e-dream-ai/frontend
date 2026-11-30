@@ -1,4 +1,4 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import router from "@/routes/router";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
@@ -65,7 +65,7 @@ export const MagicPage: React.FC = () => {
     watch,
     clearErrors,
   } = useForm<MagicFormValues>({
-    resolver: yupResolver(MagicSchema),
+    resolver: zodResolver(MagicSchema),
     values: {
       email: email,
       code: "",

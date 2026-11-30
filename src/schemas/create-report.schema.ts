@@ -1,5 +1,8 @@
+import { z } from "zod";
 import { UNLICENSED_TYPE_ID } from "@/constants/report.constants";
-import * as yup from "yup";
+import { requiredSelectOption } from "@infinidream/shared/schemas/form-fields";
+
+const linkUrl = z.url({ protocol: /^(https?|ftp)$/ });
 
 export type CreateReportFormRequest = {
   dreamUUID: string;
@@ -8,28 +11,25 @@ export type CreateReportFormRequest = {
   link?: string;
 };
 
-export type CreateReportFormValues = {
-  type: {
-    label: string;
-    value: number;
-  };
-  comments?: string;
-  link?: string;
-};
-
-export const CreateReportSchema = yup
+export const CreateReportSchema = z
   .object({
-    type: yup
-      .object({
-        label: yup.string().required("Type is required."),
-        value: yup.number().positive().required(),
-      })
-      .required("Playlist is required."),
-    comments: yup.string(),
-    link: yup.string().when("type.value", {
-      is: UNLICENSED_TYPE_ID,
-      then: (schema) => schema.url().required("Link is required for this type"),
-      otherwise: (schema) => schema.url(),
-    }),
+    type: requiredSelectOption(
+      z.number().positive("type.value must be a positive number"),
+      "Type is required.",
+    ),
+    comments: z.string().optional(),
+    link: z
+      .string()
+      .refine(
+        (value) => value === "" || linkUrl.safeParse(value).success,
+        "link must be a valid URL",
+      )
+      .optional(),
   })
-  .required();
+  .refine(
+    (report) =>
+      report.type.value !== UNLICENSED_TYPE_ID || Boolean(report.link),
+    { path: ["link"], error: "Link is required for this type" },
+  );
+
+export type CreateReportFormValues = z.infer<typeof CreateReportSchema>;

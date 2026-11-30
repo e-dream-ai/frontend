@@ -1,5 +1,8 @@
 import queryClient from "@infinidream/shared/api/query-client";
-import { UpdatePlaylistFormValues } from "@infinidream/shared/schemas/update-playlist.schema";
+import {
+  UpdatePlaylistFormOutput,
+  UpdatePlaylistFormValues,
+} from "@infinidream/shared/schemas/update-playlist.schema";
 import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
 import { toast } from "react-toastify";
 import { SetStateAction, useMemo } from "react";
@@ -109,7 +112,7 @@ export const usePlaylistHandlers = ({
     setEditMode(true);
   };
 
-  const handleMutatePlaylist = (data: UpdatePlaylistFormValues) => {
+  const handleMutatePlaylist = (data: UpdatePlaylistFormOutput) => {
     mutatePlaylist(formatPlaylistRequest(uuid!, data, isUserAdmin), {
       onSuccess: (response) => {
         if (response.success) {
@@ -133,7 +136,7 @@ export const usePlaylistHandlers = ({
     });
   };
 
-  const handleMutateThumbnailPlaylist = (data: UpdatePlaylistFormValues) => {
+  const handleMutateThumbnailPlaylist = (data: UpdatePlaylistFormOutput) => {
     if (isThumbnailRemoved || thumbnail?.file) {
       mutateThumbnailPlaylist(
         { file: thumbnail?.file as Blob },

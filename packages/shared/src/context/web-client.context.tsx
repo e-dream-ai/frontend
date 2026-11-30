@@ -25,6 +25,7 @@ import {
 } from "../constants/remote-control.constants";
 import { WEB_CLIENT_STATUS_EVENT } from "../constants/remote-control.constants";
 import { CREDIT_OVERLAY_ID } from "../constants/web-client.constants";
+import { wait } from "../utils/function.util";
 import { useVideoJSOverlay } from "../hooks/useVideoJSOverlay";
 import type {
   HistoryItem,
@@ -88,9 +89,10 @@ export const WebClientProvider: React.FC<{
 
   // videojs
   const {
-    players,
     isReady,
     activePlayer,
+    getActiveVideoElement,
+    getActiveLayerElement,
     addEventListener,
     setBrightness: setPlayerBrightness,
     setPlaybackRate: setPlayerPlaybackRate,
@@ -101,15 +103,8 @@ export const WebClientProvider: React.FC<{
 
   // prev active player data to track changes
   const prevActivePlayerRef = useRef<string | null>(null);
-  const playerInstance = useMemo(
-    () => players.find((p) => p.id === activePlayer),
-    [players, activePlayer],
-  );
-
   // overlay
-  const { showOverlay, hideOverlay } = useVideoJSOverlay(
-    playerInstance?.player ? [playerInstance.player] : [],
-  );
+  const { showOverlay, hideOverlay } = useVideoJSOverlay(getActiveLayerElement);
 
   // Dream and playlist values
   const playingDreamRef = useRef<Dream | undefined>(undefined);
@@ -362,14 +357,11 @@ export const WebClientProvider: React.FC<{
     [emit, playVideo],
   );
 
-  const sleep = (ms: number) =>
-    new Promise((resolve) => setTimeout(resolve, ms));
-
   // used to play dreams that are not handled by navigation events (next/prev)
   const playDreamWithHistory = useCallback(
     async (dream?: Dream) => {
       if (!dream) return;
-      await sleep(10); // hack to avoid a race condition with instantiating the videojs component
+      await wait(10); // hack to avoid a race condition with instantiating the videojs component
       await playDream(dream);
       // add dream to played dreams
       const added = addDreamToHistory(dream, false);
@@ -468,14 +460,14 @@ export const WebClientProvider: React.FC<{
       setSpeedLevel(speed);
       if (speed > 0) {
         lastNonZeroSpeedRef.current = speed;
-        const isPaused = playerInstance?.player?.paused();
-        if (isPaused) {
-          playerInstance?.player?.play();
+        const video = getActiveVideoElement();
+        if (video?.paused) {
+          video.play();
           setPaused(false);
         }
       }
     },
-    [setPlayerPlaybackRate, playerInstance],
+    [setPlayerPlaybackRate, getActiveVideoElement],
   );
 
   const speedControls = useMemo(
@@ -513,12 +505,13 @@ export const WebClientProvider: React.FC<{
       },
       pause: () => {
         // handle pause
-        const isPaused = playerInstance?.player?.paused();
+        const video = getActiveVideoElement();
+        const isPaused = video?.paused;
         if (isPaused) {
-          playerInstance?.player?.play();
+          video?.play();
           setSpeedLevel(lastNonZeroSpeedRef.current);
         } else {
-          playerInstance?.player?.pause();
+          video?.pause();
           setSpeedLevel(0);
         }
         setPaused(!isPaused);
@@ -571,18 +564,14 @@ export const WebClientProvider: React.FC<{
           options?.longTransition ?? false,
         ),
       forward: () => {
-        if (playerInstance?.player) {
-          const currentTime = playerInstance?.player.currentTime() ?? 0;
-          // 10 seconds
-          playerInstance?.player.currentTime(currentTime + 10);
-        }
+        const video = getActiveVideoElement();
+        // 10 seconds
+        if (video) video.currentTime += 10;
       },
       backward: () => {
-        if (playerInstance?.player) {
-          const currentTime = playerInstance?.player.currentTime() ?? 0;
-          // 10 seconds
-          playerInstance?.player.currentTime(Math.max(0, currentTime - 10));
-        }
+        const video = getActiveVideoElement();
+        // 10 seconds
+        if (video) video.currentTime = Math.max(0, video.currentTime - 10);
       },
       credit: () => {
         toggleCreditOverlay();
@@ -614,7 +603,7 @@ export const WebClientProvider: React.FC<{
       ...speedControls,
     }),
     [
-      playerInstance,
+      getActiveVideoElement,
       brightness,
       speedControls,
       speedLevel,
@@ -753,7 +742,8 @@ export const WebClientProvider: React.FC<{
   // register events on videojs instance
   useEffect(() => {
     const handleTimeUpdate = async () => {
-      const remainingTime = Number(playerInstance?.player?.remainingTime());
+      const video = getActiveVideoElement();
+      const remainingTime = video ? video.duration - video.currentTime : NaN;
 
       if (Number.isNaN(remainingTime)) return;
 
@@ -789,7 +779,7 @@ export const WebClientProvider: React.FC<{
       cleanup1();
       cleanup2();
     };
-  }, [playerInstance, handlers, addEventListener]);
+  }, [getActiveVideoElement, handlers, addEventListener]);
 
   // hook to update credit overlay after dream changed
   useEffect(() => {

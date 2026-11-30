@@ -1,4 +1,4 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import useCreatePasswordReset from "@/api/auth/useCreatePasswordReset";
 import { Button, Input, Modal, Row } from "@/components/shared";
 import { ModalsKeys } from "@/constants/modal.constants";
@@ -27,7 +27,7 @@ export const ForgotPasswordModal: React.FC<{
     formState: { errors },
     reset,
   } = useForm<CreatePasswordResetFormValues>({
-    resolver: yupResolver(CreatePasswordResetSchema),
+    resolver: zodResolver(CreatePasswordResetSchema),
   });
 
   const onSubmit = (formData: CreatePasswordResetFormValues) => {

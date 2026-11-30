@@ -1,4 +1,4 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import useConfirmForgotPassword from "@/api/auth/useConfirmForgotPassword";
 import { Button, Input, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
@@ -24,7 +24,7 @@ export const ConfirmForgotPassword: React.FC = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<ConfirmForgotPasswordFormValues>({
-    resolver: yupResolver(ConfirmForgotPasswordSchema),
+    resolver: zodResolver(ConfirmForgotPasswordSchema),
   });
 
   const { mutate, isPending: isLoading } = useConfirmForgotPassword();

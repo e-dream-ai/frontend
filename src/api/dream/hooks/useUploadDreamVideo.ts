@@ -31,7 +31,7 @@ import { useRefreshMultipartUploadUrl } from "../mutation/useRefreshMultipartUpl
 import { UseMutationResult } from "@tanstack/react-query";
 import { ApiResponse } from "@infinidream/shared/types/api.types";
 import { TFunction } from "i18next";
-import { CreateDreamFormValues } from "@/schemas/dream.schema";
+import { CreateDreamFormOutput } from "@/schemas/dream.schema";
 import { encodeImageForUpload } from "@infinidream/shared/utils/image-encode/image-encode";
 
 export type AsyncMutationProps = {
@@ -173,12 +173,12 @@ const calculateTotalParts = (fileSize: number) => {
 
 /**
  * Generate video creation payload
- * @param data {CreateDreamFormValues}
+ * @param data {CreateDreamFormOutput}
  * @param video {File}
  * @returns
  */
 export const generateDreamVideoFormRequest = (
-  data: CreateDreamFormValues,
+  data: CreateDreamFormOutput,
   video?: File,
   isAdmin: boolean = false,
 ): AsyncMutationProps => ({

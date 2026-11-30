@@ -18,7 +18,7 @@ import moment from "moment";
 import { TFunction } from "i18next";
 import { CCA_LICENSE, HIDDEN, NSFW } from "@/constants/select.constants";
 import {
-  UpdateDreamFormValues,
+  UpdateDreamFormOutput,
   UpdateDreamRequestValues,
 } from "@/schemas/update-dream.schema";
 import {
@@ -259,7 +259,7 @@ export const formatDreamForm = ({
 };
 
 export const formatDreamRequest = (
-  data: UpdateDreamFormValues,
+  data: UpdateDreamFormOutput,
   isAdmin: boolean = false,
 ): UpdateDreamRequestValues => {
   return {
@@ -270,15 +270,15 @@ export const formatDreamRequest = (
     activityLevel: data.activityLevel,
     featureRank: data.featureRank,
     displayedOwner: data?.displayedOwner?.value,
-    nsfw: data?.nsfw.value === NSFW.TRUE,
-    ccbyLicense: data?.ccbyLicense.value === CCA_LICENSE.TRUE,
+    nsfw: data.nsfw?.value === NSFW.TRUE,
+    ccbyLicense: data.ccbyLicense?.value === CCA_LICENSE.TRUE,
     startKeyframe: data?.startKeyframe?.value ?? null,
     endKeyframe: data?.endKeyframe?.value ?? null,
 
     // If user is admin, add allowed extra fields
     ...(isAdmin
       ? {
-          hidden: data?.hidden.value === HIDDEN.TRUE,
+          hidden: data.hidden?.value === HIDDEN.TRUE,
         }
       : {}),
   };

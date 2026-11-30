@@ -1,15 +1,10 @@
-import * as yup from "yup";
+import { z } from "zod";
 
-export type ProviderKeyFormRequest = {
-  key: string;
-};
+export const ProviderKeySchema = z.object({
+  key: z
+    .string("components.provider_key_card.key_required")
+    .trim()
+    .regex(/^[\x21-\x7e]+$/, "components.provider_key_card.invalid_format"),
+});
 
-export const ProviderKeySchema = yup
-  .object({
-    key: yup
-      .string()
-      .trim()
-      .matches(/^[\x21-\x7e]+$/, "components.provider_key_card.invalid_format")
-      .required("components.provider_key_card.key_required"),
-  })
-  .required();
+export type ProviderKeyFormRequest = z.infer<typeof ProviderKeySchema>;

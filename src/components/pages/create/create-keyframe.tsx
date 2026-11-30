@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { faImage, faList, faUpload } from "@fortawesome/free-solid-svg-icons";
 import { useCreateKeyframe } from "@/api/keyframe/mutation/useCreateKeyframe";
 import {
@@ -101,7 +101,7 @@ export const CreateKeyframe: React.FC = () => {
     control,
     formState: { errors },
   } = useForm<CreateKeyframeFormValues>({
-    resolver: yupResolver(CreateKeyframeSchema),
+    resolver: zodResolver(CreateKeyframeSchema),
   });
 
   const handleFileUploaderChange: HandleChangeFile = (files) => {
@@ -204,7 +204,7 @@ export const CreateKeyframe: React.FC = () => {
               options={playlistsOptions}
               onInputChange={(newValue) => setPlaylistSearch(newValue)}
               // onChange={handlePlaylistSelectChange}
-              error={errors.playlist?.label?.message}
+              error={errors.playlist?.message}
               isDisabled={isLoading}
             />
           )}

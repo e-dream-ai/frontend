@@ -14,6 +14,7 @@ import {
 } from "../utils/action-playlist-sync";
 import { deforumPlaylistDreams } from "../utils/deforum-targets";
 import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
+import { wait } from "@infinidream/shared/utils/function.util";
 
 const SYNC_DELAY_MS = 500;
 const RETRY_DELAY_MS = 5000;
@@ -28,9 +29,6 @@ const isRetryable = (err: unknown): boolean => {
   const status = err.response?.status;
   return status === undefined || status >= 500;
 };
-
-const wait = (ms: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
  * Keep the linked playlist in step with the clips: a new final render goes in,

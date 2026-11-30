@@ -14,10 +14,9 @@ import {
 // import InputPassword from "@/components/shared/input-password/input-password";
 import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import * as yup from "yup";
 import {
   LoginFormValues,
   LoginSchema,
@@ -57,7 +56,7 @@ export const LoginPage: React.FC = () => {
     clearErrors,
     setError,
   } = useForm<MagicLoginFormValues>({
-    resolver: yupResolver(MagicLoginSchema),
+    resolver: zodResolver(MagicLoginSchema),
   });
 
   const { mutate, isPending: isLoading } = useLogin();
@@ -74,27 +73,22 @@ export const LoginPage: React.FC = () => {
       setAuthError(null);
       const schema = submitType === "login" ? LoginSchema : MagicLoginSchema;
 
-      try {
-        await schema.validate(data, { abortEarly: false });
+      const result = schema.safeParse(data);
 
-        if (submitType === "login" && "password" in data) {
-          handleLogin(data.email, data.password);
-        } else {
-          handleMagicLogin(data.email);
-        }
-      } catch (error) {
-        if (error instanceof yup.ValidationError) {
-          error.inner.forEach((err) => {
-            if (err.path) {
-              setError(err.path as keyof MagicLoginFormValues, {
-                type: "manual",
-                message: err.message,
-              });
-            }
+      if (!result.success) {
+        result.error.issues.forEach((issue) => {
+          setError(issue.path.join(".") as keyof MagicLoginFormValues, {
+            type: "manual",
+            message: issue.message,
           });
-        } else {
-          // Handle unexpected errors
-        }
+        });
+        return;
+      }
+
+      if (submitType === "login" && "password" in data) {
+        handleLogin(data.email, data.password);
+      } else {
+        handleMagicLogin(data.email);
       }
     };
 

@@ -23,10 +23,10 @@ import {
   handleFileUploaderTypeError,
 } from "@infinidream/shared/utils/file-uploader.util";
 import {
-  UpdateVideoPlaylistFormValues,
+  UpdateVideoPlaylistFormOutput,
   UpdateVideoPlaylistSchema,
 } from "@infinidream/shared/schemas/update-playlist.schema";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, Controller } from "react-hook-form";
 import { toast } from "react-toastify";
 import Select from "@/components/shared/select/select";
@@ -52,12 +52,11 @@ export const UpdatePlaylist: React.FC = () => {
   const {
     handleSubmit,
     formState: { errors },
-    reset,
     control,
     setValue,
     register,
-  } = useForm<UpdateVideoPlaylistFormValues>({
-    resolver: yupResolver(UpdateVideoPlaylistSchema),
+  } = useForm({
+    resolver: zodResolver(UpdateVideoPlaylistSchema),
   });
 
   const {
@@ -91,7 +90,6 @@ export const UpdatePlaylist: React.FC = () => {
     playlists,
     playlist,
     videos,
-    reset,
     setValue,
     setPlaylist,
     setCurrentUploadFile,
@@ -99,7 +97,7 @@ export const UpdatePlaylist: React.FC = () => {
     setIsUploadingFiles,
   });
 
-  const onSubmit = async (formData: UpdateVideoPlaylistFormValues) => {
+  const onSubmit = async (formData: UpdateVideoPlaylistFormOutput) => {
     try {
       if (totalVideos === 0) {
         setIsUploadingFiles(false);
@@ -138,7 +136,7 @@ export const UpdatePlaylist: React.FC = () => {
                 options={playlistsOptions}
                 onInputChange={(newValue) => setPlaylistSearch(newValue)}
                 onChange={handlePlaylistSelectChange}
-                error={errors.playlist?.label?.message}
+                error={errors.playlist?.message}
                 isDisabled={isUploadingFiles}
               />
             )}

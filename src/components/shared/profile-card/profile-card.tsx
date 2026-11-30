@@ -1,4 +1,4 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import queryClient from "@infinidream/shared/api/query-client";
 import { useUpdateUser } from "@/api/user/mutation/useUpdateUser";
 import { useUpdateUserAvatar } from "@/api/user/mutation/useUpdateUserAvatar";
@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import ProfileSchema, {
   ProfileFormRequest,
-  ProfileFormValues,
+  ProfileFormOutput,
 } from "@/schemas/profile.schema";
 import { useTheme } from "styled-components";
 import { User } from "@infinidream/shared/types/auth.types";
@@ -357,8 +357,8 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
     formState: { errors },
     reset,
     control,
-  } = useForm<ProfileFormValues>({
-    resolver: yupResolver(ProfileSchema),
+  } = useForm({
+    resolver: zodResolver(ProfileSchema),
     values: {
       name: user?.name ?? "",
       description: user?.description ?? "",
@@ -406,7 +406,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
     }
   };
 
-  const handleMutateUpdateAvatar = (formData: ProfileFormValues) => {
+  const handleMutateUpdateAvatar = (formData: ProfileFormOutput) => {
     if (avatar?.file) {
       mutateUpdateAvatar(
         { file: avatar?.file as Blob },
@@ -432,21 +432,18 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
     }
   };
 
-  const handleMutateUpdateUser = (formData: ProfileFormValues) => {
+  const handleMutateUpdateUser = (formData: ProfileFormOutput) => {
     const data: ProfileFormRequest = {
-      name: formData?.name,
-      description: formData?.description,
-      role: formData?.role?.value,
-      nsfw: formData?.nsfw.value === NSFW.TRUE,
+      name: formData.name,
+      description: formData.description,
+      role: formData.role?.value,
+      nsfw: formData.nsfw?.value === NSFW.TRUE,
       enableMarketingEmails:
-        formData?.enableMarketingEmails.value === ENABLE_MARKETING_EMAILS.TRUE,
+        formData.enableMarketingEmails?.value === ENABLE_MARKETING_EMAILS.TRUE,
       enableCreatingProprietaryDreams:
-        formData?.enableCreatingProprietaryDreams.value ===
+        formData.enableCreatingProprietaryDreams?.value ===
         ENABLE_CREATING_PROPRIETARY_DREAMS.TRUE,
-      quota:
-        formData?.quota !== undefined
-          ? Math.round(GBToBytes(formData.quota))
-          : undefined,
+      quota: Math.round(GBToBytes(formData.quota)),
     };
 
     if (isUserAdmin) {
@@ -492,7 +489,7 @@ const ProfileForm: React.FC<ProfileFormProps> = ({
     });
   };
 
-  const onSubmit = (formData: ProfileFormValues) => {
+  const onSubmit = (formData: ProfileFormOutput) => {
     handleMutateUpdateAvatar(formData);
   };
 

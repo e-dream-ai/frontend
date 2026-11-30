@@ -4,7 +4,7 @@ import {
 } from "@infinidream/shared/hooks/useDreamProgress";
 import { DreamProgress } from "@infinidream/shared/components/dream-progress/dream-progress";
 import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useDeleteDream } from "@/api/dream/mutation/useDeleteDream";
 import { useUpdateDream } from "@/api/dream/mutation/useUpdateDream";
 import { useUpdateThumbnailDream } from "@/api/dream/mutation/useUpdateThumbnailDream";
@@ -36,7 +36,7 @@ import { toast } from "react-toastify";
 import type { Id } from "react-toastify";
 import router from "@/routes/router";
 import UpdateDreamSchema, {
-  UpdateDreamFormValues,
+  UpdateDreamFormOutput,
 } from "@/schemas/update-dream.schema";
 import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import {
@@ -337,8 +337,8 @@ const ViewDreamPage: React.FC = () => {
     isPending: isProcessingReport,
   } = useUpdateReport();
 
-  const formMethods = useForm<UpdateDreamFormValues>({
-    resolver: yupResolver(UpdateDreamSchema),
+  const formMethods = useForm({
+    resolver: zodResolver(UpdateDreamSchema),
     defaultValues: { name: "" },
     mode: "onChange",
   });
@@ -445,7 +445,7 @@ const ViewDreamPage: React.FC = () => {
   // Admins can create dreams as well (the backend allows both roles).
   const showRemixButton = (isCreator || isUserAdmin) && hasPrompt;
   // Handlers
-  const handleMutateVideoDream = async (data: UpdateDreamFormValues) => {
+  const handleMutateVideoDream = async (data: UpdateDreamFormOutput) => {
     if (isImageDream) {
       if (isOriginalImageRemoved || originalImage?.file) {
         try {
@@ -478,7 +478,7 @@ const ViewDreamPage: React.FC = () => {
     }
   };
 
-  const handleMutateThumbnailDream = (data: UpdateDreamFormValues) => {
+  const handleMutateThumbnailDream = (data: UpdateDreamFormOutput) => {
     if (isThumbnailRemoved || thumbnail?.file) {
       mutateThumbnailDream(
         { file: thumbnail?.file as Blob },
@@ -504,7 +504,7 @@ const ViewDreamPage: React.FC = () => {
     }
   };
 
-  const handleMutateDream = (data: UpdateDreamFormValues) => {
+  const handleMutateDream = (data: UpdateDreamFormOutput) => {
     mutateDream(formatDreamRequest(data, isUserAdmin), {
       onSuccess: (data) => {
         const dream = data?.data?.dream;
@@ -588,7 +588,7 @@ const ViewDreamPage: React.FC = () => {
     [mutateDeletePlaylistItem, removingPlaylistItemId, t, uuid],
   );
 
-  const onSubmit = (data: UpdateDreamFormValues) => {
+  const onSubmit = (data: UpdateDreamFormOutput) => {
     if (validatePromptRef.current) {
       const isValid = validatePromptRef.current();
       if (!isValid) {
