@@ -141,7 +141,7 @@ export const CreateKeyframe: React.FC = () => {
       }
 
       router.navigate(`${ROUTES.VIEW_KEYFRAME}/${newKeyframe!.uuid}`);
-      toast.success("page.create.keyframe_successfully_created");
+      toast.success(t("page.create.keyframe_successfully_created"));
     } catch {
       toast.error(t("page.create.error_creating_keyframe"));
     }

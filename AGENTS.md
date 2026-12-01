@@ -184,7 +184,7 @@ All browser-accessible env vars use the `VITE_` prefix. Locally both apps read t
 - A build fails when the other app's URL is missing or not an http(s) URL: `VITE_STUDIO_URL` for the main app, `VITE_FRONTEND_URL` for studio. The dev and preview servers fall back to `http://localhost:5174` and `http://localhost:5173`.
 - The local backend only accepts requests from its `FRONTEND_URL`, so studio on `localhost:5174` needs the backend to allow that origin as well.
 
-Build modes: `development`, `stage`, `prod` (not "production").
+Build modes: `development`, `stage`, `prod` (not "production"). The build scripts set `NODE_ENV=production` for `vite build`, so a `NODE_ENV` in `.env` or in the hosting's env vars cannot ship React's development build.
 
 ## Deployment
 

@@ -22,24 +22,6 @@
     "prettier:check": "prettier --check .",
     "prepare": "if [ -z \"$HUSKY_SKIP_INSTALL\" ]; then husky install; fi"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
   "devDependencies": {
     "@types/node": "catalog:",
     "@typescript-eslint/eslint-plugin": "^8.53.1",

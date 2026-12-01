@@ -21,8 +21,8 @@ export const numericInput = <Target extends z.ZodType>(target: Target) =>
 
 export const featureRankField = numericInput(
   z
-    .number("Activity level must be a integer")
-    .int("featureRank must be an integer"),
+    .number("Feature rank must be a number")
+    .int("Feature rank must be a whole number"),
 ).optional();
 
 export const selectOption = <Value extends z.ZodType>(value: Value) =>

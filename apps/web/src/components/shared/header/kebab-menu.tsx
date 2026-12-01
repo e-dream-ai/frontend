@@ -48,7 +48,7 @@ const createMenuRoutes = (user?: User | null, isCreator?: boolean) => {
     ...(isCreator
       ? [
           {
-            title: "Studio",
+            title: "header.studio",
             route: studioUrl(),
             display: "block",
           },

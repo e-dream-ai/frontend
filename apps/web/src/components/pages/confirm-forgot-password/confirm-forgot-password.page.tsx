@@ -60,7 +60,7 @@ export const ConfirmForgotPassword: React.FC = () => {
     <Container>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
-          placeholder={t("page.confirm_forgot_password.codes")}
+          placeholder={t("page.confirm_forgot_password.code")}
           type="text"
           before={<FontAwesomeIcon icon={faKey} />}
           error={errors.code?.message}

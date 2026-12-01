@@ -16,7 +16,8 @@
     "my_dreams": "My dreams",
     "invites": "Invites",
     "reports": "Reports",
-    "help": "Help"
+    "help": "Help",
+    "studio": "Studio"
   },
   "footer": {
     "license": "License / Re-use policy",
@@ -24,7 +25,8 @@
     "help": "Help"
   },
   "common": {
-    "unknown_author": "Unknown author"
+    "unknown_author": "Unknown author",
+    "loading": "Loading"
   },
   "actions": {
     "open": "Open",
@@ -33,7 +35,9 @@
     "like": "Like",
     "dislike": "Dislike",
     "next": "Next",
-    "repeat": "Repeat"
+    "repeat": "Repeat",
+    "captions_on": "Show credit",
+    "captions_off": "Hide credit"
   },
   "remote_control": {
     "player_tray": "Remote tray"
@@ -204,7 +208,8 @@
       "keyframe_file_instructions": "Upload or drop a keyframe file here.",
       "keyframe_successfully_created": "Keyframe successfully created.",
       "error_creating_keyframe": "Error creating keyframe.",
-      "keyframe_upload_cancelled_successfully": "Keyframe upload canceled successfully."
+      "keyframe_upload_cancelled_successfully": "Keyframe upload canceled successfully.",
+      "error_completing_upload": "Error completing upload."
     },
     "view_dream": {
       "title": "View Dream",
@@ -281,7 +286,10 @@
       "invalid_prompt_json": "Invalid JSON format in prompt field. Please fix the JSON syntax before saving.",
       "client_not_connected_modal_title": "App Not Connected",
       "client_not_connected_modal_body": "To play dreams, you need to run the infinidream client application. Please download and install the client app, then try again.",
-      "client_not_connected_modal_ok": "OK"
+      "client_not_connected_modal_ok": "OK",
+      "error_validating_form": "Some fields are not valid. Check the form and try again.",
+      "reports_processed_successfully": "Reports processed successfully.",
+      "error_processing_reports": "Error processing reports."
     },
     "view_playlist": {
       "title": "View Playlist",

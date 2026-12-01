@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --mode development",
-    "build": "tsc && vite build --mode prod",
-    "build:stage": "tsc && vite build --mode stage",
+    "build": "tsc && NODE_ENV=production vite build --mode prod",
+    "build:stage": "tsc && NODE_ENV=production vite build --mode stage",
     "serve": "vite preview",
     "test": "vitest run",
     "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
