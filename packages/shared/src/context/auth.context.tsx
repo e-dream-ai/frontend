@@ -20,6 +20,7 @@ type AuthContextType = {
   user: User | null;
   isLoading: boolean;
   isLoggingOut: boolean;
+  isSessionExpired: boolean;
   login: (user: User) => void;
   authenticateUser: () => Promise<void>;
   logout: (options?: LogoutOptions) => Promise<void>;
@@ -56,10 +57,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({
   const [isSessionVerified, setIsSessionVerified] = useState<boolean>(false);
 
   const [user, setUser] = useState<User | null>(null);
+  const [isSessionExpired, setIsSessionExpired] = useState<boolean>(false);
 
   const login = useCallback(
     (user: User) => {
       setUser(user);
+      setIsSessionExpired(false);
       onLogin(user);
     },
     [onLogin],
@@ -117,7 +120,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({
     [runSessionCheck, authUserRefetch],
   );
 
-  useHttpInterceptors({ logout, onUnauthorized });
+  const expireSession = useCallback(async () => {
+    setIsSessionExpired(true);
+    await logout();
+    onUnauthorized();
+  }, [logout, onUnauthorized]);
+
+  useHttpInterceptors(expireSession);
 
   useEffect(() => {
     if (isSessionVerified) return;
@@ -136,11 +145,20 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({
       user,
       isLoading,
       isLoggingOut,
+      isSessionExpired,
       login,
       authenticateUser,
       logout,
     }),
-    [user, isLoading, isLoggingOut, login, authenticateUser, logout],
+    [
+      user,
+      isLoading,
+      isLoggingOut,
+      isSessionExpired,
+      login,
+      authenticateUser,
+      logout,
+    ],
   );
 
   return (

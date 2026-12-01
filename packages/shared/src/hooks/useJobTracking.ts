@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { dreamKeys } from "../api/dream/dream.keys";
 import {
   dreamQuery,
-  fetchDream,
+  getDreamResponse,
   selectDream,
 } from "../api/dream/query/useDream";
 import { userKeys } from "../api/user/user.keys";
@@ -76,7 +76,8 @@ export const useJobTracking = ({
 
   const toastFailure = async (uuid: string, dream?: Dream) => {
     const failedDream =
-      dream ?? (await fetchDream(uuid).catch(() => undefined));
+      dream ??
+      (await getDreamResponse(uuid).then(selectDream, () => undefined));
     if (failedDream?.error) toast.error(failedDream.error);
   };
 

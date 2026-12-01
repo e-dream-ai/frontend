@@ -8,10 +8,12 @@ export const ProtectedRoute: React.FC<{
   children?: React.ReactNode;
   allowedRoles?: Array<RoleType>;
 }> = ({ children, allowedRoles }) => {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, isSessionExpired } = useAuth();
 
   if (!user && !isLoading) {
-    return <Navigate to={ROUTES.ABOUT} replace />;
+    return (
+      <Navigate to={isSessionExpired ? ROUTES.SIGNIN : ROUTES.ABOUT} replace />
+    );
   }
 
   if (isLoading) {

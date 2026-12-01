@@ -11,9 +11,9 @@ type Props = {
 
 const formatWhen = (iso?: string | null) => {
   if (!iso) return null;
-  const opened = new Date(iso);
-  if (Number.isNaN(opened.getTime())) return null;
-  return opened.toLocaleTimeString(undefined, {
+  const lastActive = new Date(iso);
+  if (Number.isNaN(lastActive.getTime())) return null;
+  return lastActive.toLocaleTimeString(undefined, {
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -36,7 +36,7 @@ export const ProjectLockedModal: React.FC<Props> = ({
       </Title>
       <Text>
         {when
-          ? `It was opened in another tab or on another device at ${when}.`
+          ? `It was last active in another tab or on another device at ${when}.`
           : "It is open in another tab or on another device."}{" "}
         Editing it here takes over, and the other one stops saving.
       </Text>

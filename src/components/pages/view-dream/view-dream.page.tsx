@@ -1204,7 +1204,10 @@ const ViewDreamPage: React.FC = () => {
           </Row>
 
           <FormProvider {...formMethods}>
-            <form onSubmit={formMethods.handleSubmit(onSubmit, onError)}>
+            <form
+              noValidate
+              onSubmit={formMethods.handleSubmit(onSubmit, onError)}
+            >
               <Row justifyContent="space-between" alignItems="center">
                 {isDreamProcessing && (
                   <Column mr={[0, 2, 2]} width="50%">

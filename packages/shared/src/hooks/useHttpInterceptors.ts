@@ -2,12 +2,9 @@ import { useEffect } from "react";
 import type { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { axiosClient } from "../client/axios.client";
 
-type UnauthorizedHandlers = {
-  logout: () => Promise<void>;
-  onUnauthorized: () => void;
-};
+type UnauthorizedHandler = () => Promise<void>;
 
-let handlers: UnauthorizedHandlers | undefined;
+let onUnauthorized: UnauthorizedHandler | undefined;
 let isInstalled = false;
 let isHandlingUnauthorized = false;
 
@@ -21,13 +18,12 @@ const handleUnauthorized = async (error: AxiosError) => {
   if (
     error?.response?.status === 401 &&
     !error.config?.skipUnauthorizedHandler &&
-    handlers &&
+    onUnauthorized &&
     !isHandlingUnauthorized
   ) {
     isHandlingUnauthorized = true;
     try {
-      await handlers.logout();
-      handlers.onUnauthorized();
+      await onUnauthorized();
     } finally {
       isHandlingUnauthorized = false;
     }
@@ -42,13 +38,10 @@ const installInterceptors = () => {
   axiosClient.interceptors.response.use(undefined, handleUnauthorized);
 };
 
-export const useHttpInterceptors = ({
-  logout,
-  onUnauthorized,
-}: UnauthorizedHandlers) => {
+export const useHttpInterceptors = (handler: UnauthorizedHandler) => {
   useEffect(() => {
-    handlers = { logout, onUnauthorized };
-  }, [logout, onUnauthorized]);
+    onUnauthorized = handler;
+  }, [handler]);
 
   useEffect(installInterceptors, []);
 };

@@ -430,7 +430,7 @@ export const ViewDreamInputs: React.FC<ViewDreamInputsProps> = ({
                 disabled={!editMode}
                 placeholder={t("page.view_dream.feature_rank")}
                 type="number"
-                step="0.01"
+                step="1"
                 before={<FontAwesomeIcon icon={faRankingStar} />}
                 tooltipPlace={tooltipPlaces.right}
                 {...register("featureRank")}

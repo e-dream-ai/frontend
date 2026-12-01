@@ -21,6 +21,7 @@ import { CCA_LICENSE } from "@/constants/select.constants";
 import { UpdateDreamRequestValues } from "@/schemas/update-dream.schema";
 import { parsePromptObject, serializeDreamPrompt } from "@/utils/dream.util";
 import { formatFileSize } from "@/utils/file.util";
+import { toFixedNumber } from "@/utils/number.util";
 import { filterCcaLicenceOption } from "@/utils/select.util";
 import { isHttpUrl, isUuid } from "@/utils/string.util";
 import { getUserName } from "@/utils/user.util";
@@ -29,6 +30,8 @@ import {
   toOwnershipRequest,
   toOwnershipValues,
 } from "./entity-ownership";
+
+const ACTIVITY_LEVEL_DECIMALS = 4;
 
 const keyframeOption = (name: string) =>
   selectOption(z.uuid(`${name}.value must be a valid UUID`));
@@ -115,7 +118,9 @@ export const dreamEditForm = {
     description: dream?.description ?? "",
     prompt: parsePromptObject(dream?.prompt),
     sourceUrl: dream?.sourceUrl ?? "",
-    activityLevel: dream?.activityLevel,
+    activityLevel: dream
+      ? toFixedNumber(dream.activityLevel, ACTIVITY_LEVEL_DECIMALS)
+      : undefined,
     featureRank: dream?.featureRank,
     ccbyLicense: filterCcaLicenceOption(dream?.ccbyLicense, t),
     /**

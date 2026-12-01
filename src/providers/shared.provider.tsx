@@ -19,7 +19,8 @@ const identifyUser = (user: User) => {
   Bugsnag.setUser(user.uuid, user.email, user.name);
 };
 const redirectToRoot = () => router.navigate(ROUTES.ROOT);
-const redirectToSignIn = () => router.navigate(ROUTES.SIGNIN);
+const redirectToSignIn = () =>
+  router.navigate(ROUTES.SIGNIN, { replace: true });
 
 export const SharedProvider: React.FC<{
   children?: React.ReactNode;
