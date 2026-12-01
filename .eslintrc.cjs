@@ -17,6 +17,26 @@ module.exports = {
   },
   overrides: [
     {
+      files: ["apps/**/*.{ts,tsx}"],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              {
+                group: ["**/apps/**", "**/web/src/**", "**/studio/src/**"],
+                message: "An app must not import another app's code.",
+              },
+              {
+                group: ["**/packages/**"],
+                message: "Import shared code as @infinidream/shared/...",
+              },
+            ],
+          },
+        ],
+      },
+    },
+    {
       files: ["packages/**/*.{ts,tsx}"],
       rules: {
         "@typescript-eslint/consistent-type-imports": [
@@ -28,7 +48,7 @@ module.exports = {
           {
             patterns: [
               {
-                group: ["@/*", "**/src/**"],
+                group: ["@/*", "**/src/**", "**/apps/**"],
                 message: "Code in packages/ must not import app code.",
               },
             ],

@@ -1,26 +1,29 @@
 ## Requeriments
 
 - node 20.x.x
-- pnpm 9.x.x
+- pnpm 10.x.x
 
 ## Project structure
+
+A pnpm workspace with two apps that build and deploy separately, and one package they share.
+
+```
+./apps/web          # Main app (http://localhost:5173)
+./apps/studio       # Studio: the projects page and the editors (http://localhost:5174)
+./packages/shared   # Code both apps use, imported as @infinidream/shared/...
+```
+
+Each app has the same layout:
 
 ```
 ./src
 ├── api/            # Api hooks
 ├── components/     # Project components
 ├── constants/      # Project constants
-├── context/        # Contexts definitions
 ├── hooks/          # Hooks
-├── i18n/           # Translations
-├── providers/      # Providers components
 ├── routes/         # Routes
-├── schemas/        # Validation form schemas
-├── types/          # Types
 ├── utils/          # Utils
-├── App.tsx         # App component file
-├── i18n.tsx        # Translations configuration
-└── index.ts        # Index App
+└── main.tsx        # Entry file
 ```
 
 ## Run locally
@@ -49,8 +52,10 @@ Then you can run:
 pnpm run dev
 ```
 
-Runs the app in the development mode.\
+Runs the main app in the development mode.\
 Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
+
+`pnpm run dev:studio` runs studio on [http://localhost:5174](http://localhost:5174), and `pnpm run dev:all` runs both. Both apps read the `.env` file at the repo root.
 
 The page will reload if you make edits.\
 You will also see any lint errors in the console.

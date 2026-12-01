@@ -25,20 +25,23 @@ export const ROUTES = {
   UNSUBSCRIBE: "/unsubscribe",
   TERMS_OF_SERVICE: "/tos",
   PLAYGROUND: "/playground",
-  STUDIO: "/studio",
 };
+
+export const RETURN_TO_PARAM = "returnTo";
+
+export const buildSignInPath = (returnTo: string) =>
+  `${ROUTES.SIGNIN}?${new URLSearchParams({ [RETURN_TO_PARAM]: returnTo })}`;
 
 export const STUDIO_ROUTES = {
-  PROJECTS: ROUTES.STUDIO,
-  EDITOR: `${ROUTES.STUDIO}/:editorId`,
-  PROJECT: `${ROUTES.STUDIO}/:editorId/:projectUuid`,
+  PROJECTS: "/",
+  EDITOR: "/:editorId",
+  PROJECT: "/:editorId/:projectUuid",
 };
 
-export const buildStudioEditorPath = (editorId: string) =>
-  `${ROUTES.STUDIO}/${editorId}`;
+export const buildStudioEditorPath = (editorId: string) => `/${editorId}`;
 
 export const buildStudioProjectPath = (editorId: string, projectUuid: string) =>
-  `${ROUTES.STUDIO}/${editorId}/${projectUuid}`;
+  `/${editorId}/${projectUuid}`;
 
 export const CREATE_ROUTES = {
   DREAM: "dream",

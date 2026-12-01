@@ -6,17 +6,18 @@ node_modules
 .pnp.js
 
 # dev
-/dev-dist
+dev-dist
 
 # testing
 /coverage
 
 # production
 /build
-/dist
+dist
 
-# build
-git-info.json
+
+# typescript
+*.tsbuildinfo
 
 # misc
 .DS_Store
