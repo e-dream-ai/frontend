@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: pnpm
 
       - run: pnpm install
@@ -42,13 +42,22 @@ jobs:
       - name: Prettier check
         run: pnpm run prettier:check
 
-      - name: Build project
-        run: pnpm run build
+      - name: Run tests
+        run: pnpm run test
 
-      - name: Start dev server & verify homepage
+      - name: Build projects
+        run: pnpm run build
+        env:
+          VITE_STUDIO_URL: http://localhost:4174
+          VITE_FRONTEND_URL: http://localhost:4173
+
+      - name: Start preview servers & verify both apps
         run: |
           pnpm run serve &
-          SERVER_PID=$!
+          WEB_PID=$!
+          pnpm run serve:studio &
+          STUDIO_PID=$!
           sleep 5
           curl -f http://localhost:4173
-          kill $SERVER_PID
+          curl -f http://localhost:4174
+          kill $WEB_PID $STUDIO_PID
