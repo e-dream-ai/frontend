@@ -4,7 +4,7 @@ import { JSON_HEADERS } from "../../../constants/auth.constants";
 import type { ApiResponse } from "../../../types/api.types";
 
 import type { AddPlaylistItemFormValues } from "../../../schemas/add-playlist-item.schema";
-import { playlistKeys } from "../playlist.keys";
+import { invalidatePlaylistContents } from "../playlist.cache";
 
 export const ADD_PLAYLIST_ITEMS_MUTATION_KEY = "addPlaylistItems";
 
@@ -32,15 +32,7 @@ export const useAddPlaylistItems = () => {
       return data;
     },
     onSuccess: (_data, { playlistUUID }) => {
-      void queryClient.invalidateQueries({
-        queryKey: playlistKeys.detail(playlistUUID),
-      });
-      void queryClient.invalidateQueries({
-        queryKey: playlistKeys.items(playlistUUID),
-      });
-      void queryClient.invalidateQueries({
-        queryKey: playlistKeys.keyframes(playlistUUID),
-      });
+      void invalidatePlaylistContents(queryClient, playlistUUID);
     },
   });
 };

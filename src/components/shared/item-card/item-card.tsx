@@ -67,7 +67,7 @@ import {
   emitPlayPlaylist,
 } from "@infinidream/shared/utils/socket.util";
 import useSocket from "@infinidream/shared/hooks/useSocket";
-import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
+import { useDesktopPresence } from "@infinidream/shared/hooks/useDesktopPresence";
 import { useImage } from "@infinidream/shared/hooks/useImage";
 import { useItemCardListState } from "../item-card-list/item-card-list";
 import { HighlightPosition } from "@/types/item-card.types";
@@ -218,7 +218,7 @@ const ItemCardComponent: React.FC<ItemCardProps> = ({
   const { t } = useTranslation();
   const theme = useTheme();
   const { socket } = useSocket();
-  const { isActive: isClientActive } = useDesktopClient();
+  const isClientActive = useDesktopPresence();
   const { isDragging, setDragging, setDragPreview } = useItemCardListState();
   const navigate = useNavigate();
 

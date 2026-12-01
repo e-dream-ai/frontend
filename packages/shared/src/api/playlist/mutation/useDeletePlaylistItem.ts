@@ -1,8 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { JSON_HEADERS } from "../../../constants/auth.constants";
 import type { DeletePlaylistItemFormValues } from "../../../schemas/delete-playlist-item.schema";
 import type { ApiResponse } from "../../../types/api.types";
 import { axiosClient } from "../../../client/axios.client";
+import { invalidatePlaylistContents } from "../playlist.cache";
 
 export const DELETE_PLAYLIST_ITEM_MUTATION_KEY = "deletePlaylistItem";
 
@@ -19,8 +20,20 @@ const deletePlaylistItem = ({
     )
     .then((res) => res.data);
 
-export const useDeletePlaylistItem = () =>
-  useMutation<DeletePlaylistItemResponse, Error, DeletePlaylistItemFormValues>({
+export const useDeletePlaylistItem = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<
+    DeletePlaylistItemResponse,
+    Error,
+    DeletePlaylistItemFormValues
+  >({
     mutationFn: deletePlaylistItem,
     mutationKey: [DELETE_PLAYLIST_ITEM_MUTATION_KEY],
+    onSuccess: (response, { playlistUUID }) => {
+      if (response.success) {
+        void invalidatePlaylistContents(queryClient, playlistUUID);
+      }
+    },
   });
+};

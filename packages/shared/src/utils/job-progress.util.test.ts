@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mapSocketStatus } from "./mapSocketStatus";
+import { mapSocketStatus } from "./job-progress.util";
 
 describe("mapSocketStatus", () => {
   it("maps COMPLETED to processed", () => {

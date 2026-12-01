@@ -1,4 +1,4 @@
-import WebClientContext from "../context/web-client.context";
+import WebClientContext from "@/context/web-client.context";
 import { useContext } from "react";
 
 // Create hook to use the shared state

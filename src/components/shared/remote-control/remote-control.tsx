@@ -5,7 +5,6 @@ import {
 } from "@infinidream/shared/constants/remote-control.constants";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
-import { useSocket } from "@infinidream/shared/hooks/useSocket";
 import {
   RemoteControlContainer,
   IconButton,
@@ -34,9 +33,7 @@ import {
   RemoteControlEvent,
   RemoteControlEventData,
 } from "@infinidream/shared/types/remote-control.types";
-import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
-import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
-import { usePlaybackMetrics } from "@/hooks/usePlaybackMetrics";
+import { usePlaybackSession } from "@/hooks/usePlaybackSession";
 import {
   FaThumbsUp,
   FaThumbsDown,
@@ -54,12 +51,9 @@ import { DEVICES_ON_PX } from "@/constants/devices.constants";
 import { ControlContainerDesktop } from "./control-container-desktop";
 import { ControlContainerMobile } from "./control-container-mobile";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
-import useAuth from "@infinidream/shared/hooks/useAuth";
-import { usePlaybackStore } from "@/stores/playback.store";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { ReportDreamModal } from "@/components/modals/report-dream.modal";
 import { toast } from "react-toastify";
-import { useCurrentDream } from "@infinidream/shared/api/dream/query/useCurrentDream";
 
 const formatTimecode = (s: number): string => {
   if (!Number.isFinite(s) || s < 0) return "--:--.--";
@@ -86,38 +80,18 @@ const isTypingTarget = (target: EventTarget | null): boolean => {
 
 export const RemoteControl: React.FC = () => {
   const { t } = useTranslation();
-  const { emit, connectedDevicesCount, hasWebPlayer } = useSocket();
-  const { user } = useAuth();
   const {
-    currentDream: queriedDream,
-    isLoadingCurrentDream: isQueriedDreamLoading,
-    refreshCurrentDream,
-  } = useCurrentDream();
-  const storeDream = usePlaybackStore((s) => s.currentDream);
-  const storeIsLoading = usePlaybackStore((s) => s.isLoadingCurrentDream);
-  const currentDream = storeDream ?? queriedDream;
-  const isLoadingCurrentDream = storeIsLoading || isQueriedDreamLoading;
-  const {
-    isWebClientActive,
+    currentDream,
+    isLoadingCurrentDream,
+    isDesktopActive,
+    isAnyClientActive,
     isCreditOverlayVisible,
-    isRepeatMode: webRepeatMode,
-    isShuffleMode: webShuffleMode,
-  } = useWebClient();
-  const {
-    isActive: isDesktopActive,
-    isCreditOverlayVisible: isDesktopCredit,
-    currentTime,
-    fps,
-    isRepeatMode: desktopRepeatMode,
-    isShuffleMode: desktopShuffleMode,
-  } = useDesktopClient();
-  const { fps: playbackFps } = usePlaybackMetrics();
+    isRepeatMode: repeatActive,
+    isShuffleMode: shuffleActive,
+    metrics: { currentTime, fps },
+    send,
+  } = usePlaybackSession();
   const [showReportModal, setShowReportModal] = useState(false);
-
-  const isAnyClientActive =
-    isDesktopActive ||
-    ((connectedDevicesCount ?? 0) > 1 && !!hasWebPlayer) ||
-    isWebClientActive;
 
   const handleRemoteControlEvent = onNewRemoteControlEvent(t);
 
@@ -125,12 +99,6 @@ export const RemoteControl: React.FC = () => {
     NEW_REMOTE_CONTROL_EVENT,
     handleRemoteControlEvent,
   );
-
-  useEffect(() => {
-    if (user && !queriedDream && !isQueriedDreamLoading) {
-      void refreshCurrentDream();
-    }
-  }, [user, queriedDream, isQueriedDreamLoading, refreshCurrentDream]);
 
   const title = currentDream?.name ?? t("components.current_dream.title");
   const artist = currentDream?.user?.name ?? t("common.unknown_author");
@@ -152,13 +120,9 @@ export const RemoteControl: React.FC = () => {
         return;
       }
 
-      emit(NEW_REMOTE_CONTROL_EVENT, {
-        event,
-        uuid: undefined,
-        isWebClientEvent: isWebClientActive,
-      });
+      send(event);
     },
-    [currentDream?.uuid, emit, isWebClientActive, t],
+    [currentDream?.uuid, send, t],
   );
 
   const sendMessage = (event: RemoteControlEvent) => () => {
@@ -200,18 +164,8 @@ export const RemoteControl: React.FC = () => {
   const { width } = useWindowSize();
   const isDesktop = (width ?? 0) >= DEVICES_ON_PX.TABLET;
 
-  const repeatActive = isWebClientActive
-    ? webRepeatMode
-    : isDesktopActive
-      ? desktopRepeatMode
-      : webRepeatMode;
-  const shuffleActive = isWebClientActive
-    ? webShuffleMode
-    : isDesktopActive
-      ? desktopShuffleMode
-      : webShuffleMode;
-  const isHighFps = playbackFps > 32;
-  const isLowFps = playbackFps > 0 && playbackFps < 1.5;
+  const isHighFps = fps > 32;
+  const isLowFps = fps > 0 && fps < 1.5;
   const slowerIcon = isHighFps ? (
     <LuRabbit size={30} />
   ) : isLowFps ? (
@@ -363,34 +317,16 @@ export const RemoteControl: React.FC = () => {
         <IconGroup style={{ flexDirection: "row", gap: "0.3em" }}>
           <IconButton
             aria-label={
-              (
-                isWebClientActive
-                  ? isCreditOverlayVisible
-                  : isDesktopActive
-                    ? isDesktopCredit
-                    : isCreditOverlayVisible
-              )
+              isCreditOverlayVisible
                 ? t("actions.captions_off")
                 : t("actions.captions_on")
             }
-            aria-pressed={
-              isWebClientActive
-                ? isCreditOverlayVisible
-                : isDesktopActive
-                  ? isDesktopCredit
-                  : isCreditOverlayVisible
-            }
+            aria-pressed={isCreditOverlayVisible}
             onClick={handleToggleCaptions}
             data-tooltip-id={isDesktop ? "remote-captions" : undefined}
             disabled={!isAnyClientActive}
           >
-            {(
-              isWebClientActive
-                ? isCreditOverlayVisible
-                : isDesktopActive
-                  ? isDesktopCredit
-                  : isCreditOverlayVisible
-            ) ? (
+            {isCreditOverlayVisible ? (
               <FaClosedCaptioning size={24} />
             ) : (
               <FaRegClosedCaptioning size={24} />

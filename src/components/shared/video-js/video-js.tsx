@@ -1,4 +1,4 @@
-import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
+import { useVideoJs } from "@/hooks/useVideoJS";
 import { FC, memo, useEffect, useRef } from "react";
 import {
   Controls,
@@ -22,8 +22,8 @@ import {
 import {
   PLAYER_POOL_SIZE,
   PRELOAD_OPTION,
-} from "@infinidream/shared/constants/video-js.constants";
-import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
+} from "@/constants/video-js.constants";
+import { useWebClient } from "@/hooks/useWebClient";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCompress,
@@ -48,7 +48,7 @@ type PlayerStageProps = Pick<
 export const VideoJS: FC = () => {
   const { videoWrapperRef, activePlayer, crossfadeMs, registerPlayer } =
     useVideoJs();
-  const { isWebClientActive, setWebClientActive } = useWebClient();
+  const { isWebClientActive, stopWebPlayer } = useWebClient();
 
   return (
     <Row style={{ display: isWebClientActive ? "flex" : "none" }}>
@@ -62,7 +62,7 @@ export const VideoJS: FC = () => {
             buttonType="danger"
             size="md"
             transparent
-            onClick={() => setWebClientActive(false)}
+            onClick={stopWebPlayer}
           >
             <FontAwesomeIcon icon={faTrash} />
           </Button>

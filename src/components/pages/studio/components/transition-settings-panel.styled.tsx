@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Link } from "react-router-dom";
+import { MainAppLink } from "@infinidream/shared/components/main-app-link/main-app-link";
 import {
   FLOW,
   flowSlideIn,
@@ -193,7 +193,7 @@ export const GenerateButton = styled.button<{ $disabled?: boolean }>`
   }
 `;
 
-export const OpenDreamLink = styled(Link)`
+export const OpenDreamLink = styled(MainAppLink)`
   color: ${FLOW.textDim};
   font-family: ${FLOW.fontFamily};
   font-size: 12px;

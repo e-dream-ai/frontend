@@ -3,7 +3,6 @@ import axios from "axios";
 import Bugsnag from "@bugsnag/js";
 import { toast } from "react-toastify";
 import { useShallow } from "zustand/react/shallow";
-import { useQueryClient } from "@tanstack/react-query";
 import { useStudioStore } from "@/stores/studio.store";
 import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import {
@@ -19,7 +18,6 @@ import {
   planPlaylistOrder,
   studioDreamUuids,
 } from "../utils/action-playlist-sync";
-import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 import { wait } from "@infinidream/shared/utils/function.util";
 
 const SYNC_DELAY_MS = 500;
@@ -47,7 +45,6 @@ const isMissingOrDuplicate = (err: unknown): boolean => {
  * clips sit in matrix order (rows of images, columns of actions).
  */
 export function useActionPlaylistSync(enabled: boolean) {
-  const queryClient = useQueryClient();
   const { mutateAsync: addItems } = useAddPlaylistItems();
   const { mutateAsync: addItem } = useAddPlaylistItem();
   const { mutateAsync: deleteItem } = useDeletePlaylistItem();
@@ -83,66 +80,51 @@ export function useActionPlaylistSync(enabled: boolean) {
 
     let items = await fetchAllPlaylistItems(playlistUUID);
     const { add, remove } = planPlaylistChanges(items, desired, studioDreams);
-    let staleCache = false;
 
-    try {
-      for (
-        let offset = 0;
-        offset < add.length;
-        offset += ADD_PLAYLIST_ITEMS_BATCH_SIZE
-      ) {
-        const batch = add.slice(offset, offset + ADD_PLAYLIST_ITEMS_BATCH_SIZE);
-        try {
-          await addItems({
-            playlistUUID,
-            items: batch.map((uuid) => ({ type: "dream" as const, uuid })),
-          });
-        } catch (err) {
-          if (!isMissingOrDuplicate(err)) throw err;
-          for (const uuid of batch) {
-            try {
-              await addItem({ playlistUUID, values: { type: "dream", uuid } });
-              staleCache = true;
-            } catch (itemErr) {
-              if (!isMissingOrDuplicate(itemErr)) throw itemErr;
-              if (statusOf(itemErr) === 404) Bugsnag.notify(itemErr as Error);
-            }
+    for (
+      let offset = 0;
+      offset < add.length;
+      offset += ADD_PLAYLIST_ITEMS_BATCH_SIZE
+    ) {
+      const batch = add.slice(offset, offset + ADD_PLAYLIST_ITEMS_BATCH_SIZE);
+      try {
+        await addItems({
+          playlistUUID,
+          items: batch.map((uuid) => ({ type: "dream" as const, uuid })),
+        });
+      } catch (err) {
+        if (!isMissingOrDuplicate(err)) throw err;
+        for (const uuid of batch) {
+          try {
+            await addItem({ playlistUUID, values: { type: "dream", uuid } });
+          } catch (itemErr) {
+            if (!isMissingOrDuplicate(itemErr)) throw itemErr;
+            if (statusOf(itemErr) === 404) Bugsnag.notify(itemErr as Error);
           }
         }
       }
+    }
 
-      for (const item of remove) {
-        try {
-          await deleteItem({ playlistUUID, itemId: item.id });
-          staleCache = true;
-        } catch (err) {
-          if (statusOf(err) !== 404) throw err;
-        }
-      }
-
-      if (add.length > 0 || remove.length > 0) {
-        items = await fetchAllPlaylistItems(playlistUUID);
-      }
-      const order = planPlaylistOrder(items, desired);
-      if (order) {
-        staleCache = false;
-        await orderPlaylist({
-          uuid: playlistUUID,
-          values: { order },
-          mode: "server-driven",
-        });
-      }
-    } finally {
-      if (staleCache) {
-        void queryClient.invalidateQueries({
-          queryKey: playlistKeys.detail(playlistUUID),
-        });
-        void queryClient.invalidateQueries({
-          queryKey: playlistKeys.items(playlistUUID),
-        });
+    for (const item of remove) {
+      try {
+        await deleteItem({ playlistUUID, itemId: item.id });
+      } catch (err) {
+        if (statusOf(err) !== 404) throw err;
       }
     }
-  }, [queryClient, addItems, addItem, deleteItem, orderPlaylist]);
+
+    if (add.length > 0 || remove.length > 0) {
+      items = await fetchAllPlaylistItems(playlistUUID);
+    }
+    const order = planPlaylistOrder(items, desired);
+    if (order) {
+      await orderPlaylist({
+        uuid: playlistUUID,
+        values: { order },
+        mode: "server-driven",
+      });
+    }
+  }, [addItems, addItem, deleteItem, orderPlaylist]);
 
   const runSync = useCallback(async () => {
     if (isSyncingRef.current) {

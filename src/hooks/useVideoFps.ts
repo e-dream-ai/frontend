@@ -1,28 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
 
-interface VideoElementWithFrameCallback extends HTMLVideoElement {
-  requestVideoFrameCallback(
-    callback: (now: number, metadata: VideoFrameCallbackMetadata) => void,
-  ): number;
-  cancelVideoFrameCallback(id: number): void;
-}
-
-interface VideoFrameCallbackMetadata {
-  presentationTime: number;
-  expectedDisplayTime: number;
-  width: number;
-  height: number;
-  mediaTime: number;
-  presentedFrames: number;
-  processingDuration?: number;
-  captureTime?: number;
-  receiveTime?: number;
-  rtpTimestamp?: number;
-}
-
-export const useVideoFPS = () => {
-  const { getActiveVideoElement, activePlayer, isReady } = useVideoJs();
+export const useVideoFps = (
+  getVideoElement: () => HTMLVideoElement | null,
+  activePlayer: string | null,
+) => {
   const [fps, setFps] = useState(0);
 
   const lastFrameTimeRef = useRef<number | null>(null);
@@ -38,7 +19,7 @@ export const useVideoFPS = () => {
     setFps(0);
   };
 
-  const stopTracking = (video: VideoElementWithFrameCallback) => {
+  const stopTracking = (video: HTMLVideoElement) => {
     if (rafIdRef.current != null) {
       cancelAnimationFrame(rafIdRef.current);
       rafIdRef.current = null;
@@ -50,13 +31,7 @@ export const useVideoFPS = () => {
   };
 
   useEffect(() => {
-    if (!isReady || !activePlayer) {
-      resetTracker();
-      return;
-    }
-
-    const video =
-      getActiveVideoElement() as VideoElementWithFrameCallback | null;
+    const video = activePlayer ? getVideoElement() : null;
     if (!video) {
       resetTracker();
       return;
@@ -122,7 +97,7 @@ export const useVideoFPS = () => {
       video.removeEventListener("ended", handleEnded);
       stopTracking(video);
     };
-  }, [getActiveVideoElement, activePlayer, isReady]);
+  }, [getVideoElement, activePlayer]);
 
-  return { fps };
+  return fps;
 };

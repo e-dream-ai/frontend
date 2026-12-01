@@ -1,12 +1,12 @@
 import {
   HIDE_OVERLAY_TRANSITION_MS,
   SHOW_OVERLAY_TRANSITION_MS,
-} from "../constants/web-client.constants";
+} from "@/constants/web-client.constants";
 import { useCallback, useRef, useEffect, useState } from "react";
 
 export type OverlayOptions = {
   id?: string;
-  content: string;
+  lines: string[];
   duration?: number; // in ms if want to autohide
 };
 
@@ -90,7 +90,7 @@ export const useVideoJSOverlay = (getHost: () => HTMLElement | null) => {
   // show overlay fn
   const showOverlay = useCallback(
     async (options: OverlayOptions) => {
-      const { id = "default", content, duration } = options;
+      const { id = "default", lines, duration } = options;
 
       // wait for pending operations
       await waitForOverlayTransition(id);
@@ -111,7 +111,11 @@ export const useVideoJSOverlay = (getHost: () => HTMLElement | null) => {
           const overlay = document.createElement("div");
           overlay.className = "video-js-overlay";
           overlay.id = `video-overlay-${id}`;
-          overlay.innerHTML = content;
+          lines.forEach((line) => {
+            const row = document.createElement("div");
+            row.textContent = line;
+            overlay.appendChild(row);
+          });
 
           host.appendChild(overlay);
           newOverlays.push(overlay);

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { MainAppLink } from "@infinidream/shared/components/main-app-link/main-app-link";
 import styled, { css } from "styled-components";
 import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 
@@ -75,7 +75,7 @@ export const ActionButton = styled.button`
   ${actionStyles}
 `;
 
-export const ActionLink = styled(Link)`
+export const ActionLink = styled(MainAppLink)`
   ${actionStyles}
   text-decoration: none;
 `;

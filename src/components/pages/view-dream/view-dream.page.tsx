@@ -4,7 +4,6 @@ import {
 } from "@infinidream/shared/hooks/useDreamProgress";
 import { DreamProgress } from "@infinidream/shared/components/dream-progress/dream-progress";
 import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useDeleteDream } from "@/api/dream/mutation/useDeleteDream";
 import { useUpdateDream } from "@/api/dream/mutation/useUpdateDream";
 import { useUpdateThumbnailDream } from "@/api/dream/mutation/useUpdateThumbnailDream";
@@ -35,9 +34,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import type { Id } from "react-toastify";
 import router from "@/routes/router";
-import UpdateDreamSchema, {
-  UpdateDreamFormOutput,
-} from "@/schemas/update-dream.schema";
+import { dreamEditForm, UpdateDreamFormOutput } from "@/forms/dream-edit-form";
 import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import {
   DreamVideoInput,
@@ -96,8 +93,6 @@ import { OpenInStudio } from "@/components/shared/open-in-studio";
 import { useEditorProjectByDream } from "@infinidream/shared/api/editor-project/query/useEditorProjects";
 import { NotFound } from "@/components/shared/not-found/not-found";
 import {
-  formatDreamForm,
-  formatDreamRequest,
   getDreamProcessingPhase,
   serializeDreamPrompt,
 } from "@/utils/dream.util";
@@ -338,7 +333,7 @@ const ViewDreamPage: React.FC = () => {
   } = useUpdateReport();
 
   const formMethods = useForm({
-    resolver: zodResolver(UpdateDreamSchema),
+    resolver: dreamEditForm.resolver,
     defaultValues: { name: "" },
     mode: "onChange",
   });
@@ -505,7 +500,7 @@ const ViewDreamPage: React.FC = () => {
   };
 
   const handleMutateDream = (data: UpdateDreamFormOutput) => {
-    mutateDream(formatDreamRequest(data, isUserAdmin), {
+    mutateDream(dreamEditForm.toRequest(data, isUserAdmin), {
       onSuccess: (data) => {
         const dream = data?.data?.dream;
         if (data.success) {
@@ -700,7 +695,9 @@ const ViewDreamPage: React.FC = () => {
   }, [isDreamReported, isUserAdmin, openModal]);
 
   const resetRemoteDreamForm = useCallback(() => {
-    formMethods.reset(formatDreamForm({ dream, isAdmin: isUserAdmin, t }));
+    formMethods.reset(
+      dreamEditForm.toValues({ dream, isAdmin: isUserAdmin, t }),
+    );
   }, [formMethods, dream, isUserAdmin, t]);
 
   const handleRemoveVideo = () => {

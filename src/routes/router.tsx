@@ -47,22 +47,20 @@ import Providers, { withProviders } from "@/providers/providers";
 import { PlayerTray } from "@/components/shared/player-tray/player-tray";
 import ScrollToHashElement from "@/components/shared/scroll-to-hash/scroll-to-hash";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
-import { useVideoJs } from "@infinidream/shared/hooks/useVideoJS";
-import useSocket from "@infinidream/shared/hooks/useSocket";
+import { usePlaybackPresence } from "@infinidream/shared/hooks/usePlaybackPresence";
+import { useVideoJs } from "@/hooks/useVideoJS";
 
 export const RootElement = () => {
   const location = useLocation();
   const { user } = useAuth();
-  const { isActive: isDesktopActive } = useDesktopClient();
+  const { hasRemoteClient } = usePlaybackPresence();
   const { isReady: isVideoReady } = useVideoJs();
-  const { connectedDevicesCount, hasWebPlayer } = useSocket();
 
   const shouldShowTray =
     Boolean(user) &&
     location.pathname !== ROUTES.REMOTE_CONTROL &&
     !isVideoReady &&
-    (isDesktopActive || ((connectedDevicesCount ?? 0) > 1 && !!hasWebPlayer));
+    hasRemoteClient;
 
   /**
    * Register pageview on location changes

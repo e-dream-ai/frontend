@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { JSON_HEADERS } from "../../../constants/auth.constants";
 import { axiosClient } from "../../../client/axios.client";
+import useAuth from "../../../hooks/useAuth";
 import type { DreamResponse } from "./useDream";
 
 export const CURRENT_DREAM_QUERY_KEY = "getCurrentDream";
@@ -12,10 +13,12 @@ const getCurrentDream = () =>
     .then((res) => res.data);
 
 export const useCurrentDream = () => {
-  const { data, refetch, isPending, isRefetching } = useQuery({
+  const { user } = useAuth();
+  const { data, refetch, isFetching } = useQuery({
     queryKey: [CURRENT_DREAM_QUERY_KEY],
     queryFn: getCurrentDream,
-    enabled: false,
+    enabled: Boolean(user),
+    staleTime: Infinity,
   });
 
   const refreshCurrentDream = useCallback(
@@ -25,7 +28,7 @@ export const useCurrentDream = () => {
 
   return {
     currentDream: data?.data?.dream,
-    isLoadingCurrentDream: isPending || isRefetching,
+    isLoadingCurrentDream: isFetching,
     refreshCurrentDream,
   };
 };

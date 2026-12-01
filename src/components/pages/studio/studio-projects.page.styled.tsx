@@ -1,5 +1,6 @@
 import styled, { css, keyframes } from "styled-components";
 import { Link } from "react-router-dom";
+import { MainAppLink } from "@infinidream/shared/components/main-app-link/main-app-link";
 import {
   FLOW,
   flowFadeSlideUp,
@@ -37,7 +38,7 @@ export const TitleGroup = styled.div`
   gap: 8px;
 `;
 
-export const LogoLink = styled(Link)`
+export const LogoLink = styled(MainAppLink)`
   display: flex;
   flex-shrink: 0;
 `;

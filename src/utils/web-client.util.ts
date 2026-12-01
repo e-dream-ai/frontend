@@ -1,9 +1,6 @@
-import { INITIAL_DECODER_FPS } from "../constants/web-client.constants";
-import type { Dream } from "../types/dream.types";
-import type {
-  HistoryItem,
-  PlaylistNavigation,
-} from "../types/web-client.types";
+import { INITIAL_DECODER_FPS } from "@/constants/web-client.constants";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { HistoryItem, PlaylistNavigation } from "@/types/web-client.types";
 
 // playlist navigation using keyframe concatenation based on -> https://github.com/e-dream-ai/client/issues/89
 export const getPlaylistNavigation = ({

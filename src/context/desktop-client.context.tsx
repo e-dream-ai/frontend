@@ -1,16 +1,15 @@
 import { createContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   GOOD_BYE_EVENT,
-  PING_EVENT,
   STATE_SYNC_EVENT,
-} from "../constants/remote-control.constants";
-import useAuth from "../hooks/useAuth";
-import useSocketEventListener from "../hooks/useSocketEventListener";
-import useSocket from "../hooks/useSocket";
-import { NEW_REMOTE_CONTROL_EVENT } from "../constants/remote-control.constants";
-import { REMOTE_CONTROLS } from "../constants/remote-control.constants";
-import type { RemoteControlEventData } from "../types/remote-control.types";
-import { useCurrentDream } from "../api/dream/query/useCurrentDream";
+} from "@infinidream/shared/constants/remote-control.constants";
+import { useDesktopPresence } from "@infinidream/shared/hooks/useDesktopPresence";
+import useSocketEventListener from "@infinidream/shared/hooks/useSocketEventListener";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import { NEW_REMOTE_CONTROL_EVENT } from "@infinidream/shared/constants/remote-control.constants";
+import { REMOTE_CONTROLS } from "@infinidream/shared/constants/remote-control.constants";
+import type { RemoteControlEventData } from "@infinidream/shared/types/remote-control.types";
+import { useCurrentDream } from "@infinidream/shared/api/dream/query/useCurrentDream";
 
 // Create context
 type DesktopClientContextType = {
@@ -30,32 +29,14 @@ const DesktopClientContext = createContext<
   DesktopClientContextType | undefined
 >(undefined);
 
-/**
- * Create provider component
- * @param inactivityTimeout ms timeout
- */
 export const DesktopClientProvider = ({
   children,
-  inactivityTimeout = 60 * 1000,
 }: {
-  children: React.ReactNode;
-  inactivityTimeout?: number;
+  children?: React.ReactNode;
 }) => {
-  const { user } = useAuth();
+  const isActive = useDesktopPresence();
   const { currentDream } = useCurrentDream();
   const { socket, isConnected } = useSocket();
-  const initialLastPingTime = user?.last_client_ping_at
-    ? new Date(user.last_client_ping_at).getTime()
-    : undefined;
-  const [lastEventTime, setLastEventTime] = useState<number | undefined>(
-    () => initialLastPingTime,
-  );
-  const [isActive, setIsActive] = useState<boolean>(() => {
-    if (!initialLastPingTime) {
-      return false;
-    }
-    return Date.now() - initialLastPingTime < inactivityTimeout;
-  });
   const hasRequestedStateRef = useRef<boolean>(false);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
@@ -76,22 +57,9 @@ export const DesktopClientProvider = ({
   };
 
   /**
-   * Handle ping event, set to active status when it arrives
-   */
-  const handlePingEvent = async (): Promise<void> => {
-    setIsActive(true);
-    console.log("handlePingEvent", user?.email, isActive);
-    const now = Date.now();
-    setLastEventTime(now);
-  };
-
-  /**
-   * Handle goodbye event, set to inactive status when it arrives
+   * Handle goodbye event, reset playback state when it arrives
    */
   const handleGoodbyeEvent = async (): Promise<void> => {
-    setIsActive(false);
-    console.log("handleGoodbyeEvent", user?.email, isActive);
-    setLastEventTime(undefined);
     setCurrentTime(0);
     setDuration(0);
     setFps(0);
@@ -106,7 +74,6 @@ export const DesktopClientProvider = ({
   /**
    * Handle new remote control events from the server for dream on profile
    */
-  useSocketEventListener(PING_EVENT, handlePingEvent);
   useSocketEventListener(GOOD_BYE_EVENT, handleGoodbyeEvent);
 
   useSocketEventListener<{
@@ -120,9 +87,7 @@ export const DesktopClientProvider = ({
   }>(STATE_SYNC_EVENT, async (data) => {
     if (!data) return;
 
-    setIsActive(true);
     const now = Date.now();
-    setLastEventTime(now);
 
     const nextTime = data.timecode ? Number(data.timecode) : undefined;
     const nextFps = data.playback_speed
@@ -157,14 +122,6 @@ export const DesktopClientProvider = ({
     NEW_REMOTE_CONTROL_EVENT,
     async (data?: RemoteControlEventData) => {
       if (!data?.event) return;
-
-      if (
-        data.isWebClientEvent !== true &&
-        data.event === REMOTE_CONTROLS.STATUS.event
-      ) {
-        setIsActive(true);
-        setLastEventTime(Date.now());
-      }
 
       // Update metrics on status payload
       if (data.event === REMOTE_CONTROLS.STATUS.event) {
@@ -288,78 +245,6 @@ export const DesktopClientProvider = ({
     duration,
     currentDream?.processedVideoFPS,
   ]);
-
-  /**
-   * Setup timer from socket
-   */
-  useEffect(() => {
-    /**
-     * If there's no last event time, return early
-     */
-    if (!lastEventTime) {
-      return;
-    }
-
-    /**
-     * Set up an inactivity timer using `setTimeout`.
-     * The timer will trigger after the specified `inactivityTimeout`
-     * Set isActive state after inn
-     */
-    const inactivityTimer = setTimeout(() => {
-      const now = Date.now();
-      /**
-       * Check if the current time minus the last event time is greater than or equal to the inactivity timeout
-       * If true client is not connected
-       */
-      if (now - lastEventTime >= inactivityTimeout) {
-        setIsActive(false);
-      }
-    }, inactivityTimeout);
-
-    // Clean up the timer
-    return () => clearTimeout(inactivityTimer);
-  }, [lastEventTime, inactivityTimeout]);
-
-  /**
-   * Setup timer from server
-   */
-  useEffect(() => {
-    const now = Date.now();
-    /**
-     * Take last ping time from user api data
-     */
-    const lastPingTime = user?.last_client_ping_at
-      ? new Date(user.last_client_ping_at).getTime()
-      : null;
-
-    if (!lastPingTime) {
-      return;
-    }
-
-    setLastEventTime(lastPingTime);
-
-    const timeSinceLastPing = now - lastPingTime;
-    const isCurrentlyActive = timeSinceLastPing < inactivityTimeout;
-
-    setIsActive(isCurrentlyActive);
-
-    let inactivityTimer: NodeJS.Timeout;
-
-    if (isCurrentlyActive) {
-      const remainingActiveTime = inactivityTimeout - timeSinceLastPing;
-      inactivityTimer = setTimeout(
-        () => setIsActive(false),
-        remainingActiveTime,
-      );
-    }
-
-    // Clean up the timer
-    return () => {
-      if (inactivityTimer) {
-        clearTimeout(inactivityTimer);
-      }
-    };
-  }, [user, inactivityTimeout]);
 
   return (
     <DesktopClientContext.Provider

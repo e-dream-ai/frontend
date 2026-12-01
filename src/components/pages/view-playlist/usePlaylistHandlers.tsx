@@ -1,21 +1,19 @@
 import queryClient from "@infinidream/shared/api/query-client";
 import {
+  playlistEditForm,
   UpdatePlaylistFormOutput,
   UpdatePlaylistFormValues,
-} from "@infinidream/shared/schemas/update-playlist.schema";
+} from "@/forms/playlist-edit-form";
 import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
 import { toast } from "react-toastify";
 import { SetStateAction, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { UseFormReset } from "react-hook-form";
 import { useUpdateThumbnailPlaylist } from "@/api/playlist/mutation/useUpdateThumbnailPlaylist";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import { MultiMediaState } from "@/types/media.types";
 import { TOAST_DEFAULT_CONFIG } from "@/constants/toast.constants";
 import { ItemOrder, SetItemOrder } from "@infinidream/shared/types/dnd.types";
-import {
-  formatPlaylistRequest,
-  getOrderedItemsPlaylistRequest,
-} from "@/utils/playlist.util";
+import { getOrderedItemsPlaylistRequest } from "@/utils/playlist.util";
 import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
 import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
 import { useDeletePlaylistKeyframe } from "@/api/playlist/mutation/useDeletePlaylistKeyframe";
@@ -25,18 +23,13 @@ import {
 } from "@infinidream/shared/types/playlist.types";
 import { User } from "@infinidream/shared/types/auth.types";
 import { useDeletePlaylist } from "@/api/playlist/mutation/useDeletePlaylist";
-import { useUploadDreamVideo } from "@/api/dream/hooks/useUploadDreamVideo";
-import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import router from "@/routes/router";
 import {
   FULL_CREATE_ROUTES,
   ROUTES,
 } from "@infinidream/shared/constants/routes.constants";
-import { FileState } from "@infinidream/shared/constants/file.constants";
-import { getFileNameWithoutExtension } from "@infinidream/shared/utils/file-uploader.util";
 import useSocket from "@infinidream/shared/hooks/useSocket";
 import { emitPlayPlaylist } from "@infinidream/shared/utils/socket.util";
-import { createAddFileHandler } from "@/utils/file.util";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
 import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
@@ -49,12 +42,8 @@ type HookParams = {
   items: PlaylistItem[];
   thumbnail: MultiMediaState;
   isThumbnailRemoved: boolean;
-  videos: FileState[];
   reset: UseFormReset<UpdatePlaylistFormValues>;
   setEditMode: (value: SetStateAction<boolean>) => void;
-  setCurrentUploadFile: (value: SetStateAction<number>) => void;
-  setVideos: (value: SetStateAction<FileState[]>) => void;
-  setIsUploadingFiles: (value: SetStateAction<boolean>) => void;
   onHideConfirmDeleteModal: () => void;
 };
 
@@ -64,12 +53,8 @@ export const usePlaylistHandlers = ({
   items,
   thumbnail,
   isThumbnailRemoved,
-  videos,
   reset,
   setEditMode,
-  setCurrentUploadFile,
-  setVideos,
-  setIsUploadingFiles,
   onHideConfirmDeleteModal,
 }: HookParams) => {
   const { t } = useTranslation();
@@ -94,18 +79,8 @@ export const usePlaylistHandlers = ({
   const { mutate: mutateDeletePlaylist, isPending: isLoadingDeletePlaylist } =
     useDeletePlaylist();
 
-  const {
-    isLoading: isUploadingSingleFile,
-    uploadProgress,
-    mutateAsync: uploadDreamVideoMutateAsync,
-  } = useUploadDreamVideo({ navigateToDream: false });
-
-  const addPlaylistItemMutation = useAddPlaylistItem();
-
   const isLoading =
-    isLoadingPlaylistMutation ||
-    isLoadingThumbnailPlaylistMutation ||
-    isUploadingSingleFile;
+    isLoadingPlaylistMutation || isLoadingThumbnailPlaylistMutation;
 
   const handleEdit = (event: React.MouseEvent) => {
     event.preventDefault();
@@ -113,7 +88,7 @@ export const usePlaylistHandlers = ({
   };
 
   const handleMutatePlaylist = (data: UpdatePlaylistFormOutput) => {
-    mutatePlaylist(formatPlaylistRequest(uuid!, data, isUserAdmin), {
+    mutatePlaylist(playlistEditForm.toRequest(uuid!, data, isUserAdmin), {
       onSuccess: (response) => {
         if (response.success) {
           queryClient.setQueryData(playlistKeys.detail(uuid), response);
@@ -175,14 +150,6 @@ export const usePlaylistHandlers = ({
         {
           onSuccess: (response) => {
             if (response.success) {
-              queryClient.invalidateQueries({
-                queryKey: playlistKeys.items(uuid),
-              });
-
-              queryClient.invalidateQueries({
-                queryKey: playlistKeys.detail(uuid),
-              });
-
               toast.update(toastId, {
                 render: t(
                   "page.view_playlist.playlist_item_deleted_successfully",
@@ -230,14 +197,6 @@ export const usePlaylistHandlers = ({
         {
           onSuccess: (response) => {
             if (response.success) {
-              queryClient.invalidateQueries({
-                queryKey: playlistKeys.keyframes(uuid),
-              });
-
-              queryClient.invalidateQueries({
-                queryKey: playlistKeys.detail(uuid),
-              });
-
               toast.update(toastId, {
                 render: t(
                   "page.view_playlist.playlist_keyframe_deleted_successfully",
@@ -326,56 +285,6 @@ export const usePlaylistHandlers = ({
     }
   };
 
-  const setVideoUploaded = (index: number) => {
-    setVideos((videos) =>
-      videos.map((v, i) => ({
-        ...v,
-        uploaded: i === index ? true : v.uploaded,
-      })),
-    );
-  };
-
-  const handleFileUploaderChange: HandleChangeFile = createAddFileHandler({
-    setFiles: setVideos,
-  });
-
-  const handleUploadVideos = async () => {
-    const playlistDreamItemsNames = playlist?.items
-      ?.filter((item) => Boolean(item?.dreamItem?.name))
-      ?.map((item) => item.dreamItem!.name);
-
-    for (let i = 0; i < videos.length; i++) {
-      setCurrentUploadFile(i);
-
-      const fileName = getFileNameWithoutExtension(videos[i]?.fileBlob);
-
-      if (playlistDreamItemsNames?.includes(fileName)) {
-        toast.warning(
-          `"${fileName}" ${t("page.view_playlist.dream_already_exists")}`,
-        );
-        continue;
-      }
-
-      const createdDream = await uploadDreamVideoMutateAsync({
-        file: videos[i]?.fileBlob,
-      });
-      setVideoUploaded(i);
-      if (createdDream) {
-        await addPlaylistItemMutation.mutateAsync({
-          playlistUUID: playlist!.uuid,
-          values: {
-            type: "dream",
-            uuid: createdDream.uuid,
-          },
-        });
-      }
-    }
-    setIsUploadingFiles(false);
-  };
-
-  const handleDeleteVideo = (index: number) => () =>
-    setVideos((videos) => videos.filter((_, i) => i !== index));
-
   const handleConfirmDeletePlaylist = () => {
     mutateDeletePlaylist(uuid!, {
       onSuccess: (response) => {
@@ -427,7 +336,6 @@ export const usePlaylistHandlers = ({
 
   return {
     isLoading,
-    uploadProgress,
     isLoadingDeletePlaylist,
     handleEdit,
     handleMutatePlaylist,
@@ -435,9 +343,6 @@ export const usePlaylistHandlers = ({
     handleDeletePlaylistItem,
     handleDeleteKeyframe,
     handleOrderPlaylist,
-    handleFileUploaderChange,
-    handleUploadVideos,
-    handleDeleteVideo,
     handleConfirmDeletePlaylist,
     handlePlayPlaylist,
     handleNavigateAddToPlaylist,

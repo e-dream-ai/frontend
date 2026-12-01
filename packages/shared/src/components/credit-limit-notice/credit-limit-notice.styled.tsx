@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Link } from "react-router-dom";
+import { MainAppLink } from "../main-app-link/main-app-link";
 
 export const NoticeRow = styled.div`
   margin-top: 0.75rem;
@@ -14,7 +14,7 @@ export const Root = styled.div`
   color: ${({ theme }) => theme.textSecondaryColor};
 `;
 
-export const SettingsLink = styled(Link)`
+export const SettingsLink = styled(MainAppLink)`
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;

@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
+import { MainAppLink } from "@infinidream/shared/components/main-app-link/main-app-link";
 import { FLOW } from "@infinidream/shared/constants/flow-theme.constants";
 import type { StudioMode } from "@infinidream/shared/types/flow.types";
 import { EDITOR_BADGE } from "@infinidream/shared/constants/editor-badge.constants";
@@ -42,7 +43,7 @@ export const TitleGroup = styled.div`
   gap: 8px;
 `;
 
-export const LogoLink = styled(Link)`
+export const LogoLink = styled(MainAppLink)`
   display: flex;
   flex-shrink: 0;
 `;

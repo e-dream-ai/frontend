@@ -2,7 +2,7 @@ import React, { useCallback } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faListUl } from "@fortawesome/free-solid-svg-icons";
 import useSocket from "@infinidream/shared/hooks/useSocket";
-import usePlaybackClient from "@infinidream/shared/hooks/usePlaybackClient";
+import { usePlaybackPresence } from "@infinidream/shared/hooks/usePlaybackPresence";
 import PlaylistPlay from "@infinidream/shared/icons/playlist-play";
 import { emitPlayPlaylist } from "@infinidream/shared/utils/socket.util";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
@@ -30,7 +30,7 @@ export const PlaylistActions: React.FC<Props> = ({
   children,
 }) => {
   const { socket } = useSocket();
-  const hasPlaybackClient = usePlaybackClient();
+  const { hasRemoteClient: hasPlaybackClient } = usePlaybackPresence();
 
   const handlePlay = useCallback(() => {
     if (playlist) emitPlayPlaylist(socket, playlist);

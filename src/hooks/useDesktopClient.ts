@@ -1,4 +1,4 @@
-import DesktopClientContext from "../context/desktop-client.context";
+import DesktopClientContext from "@/context/desktop-client.context";
 import { useContext } from "react";
 
 // Create hook to use the shared state

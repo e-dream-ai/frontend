@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { RemoteControl } from "@/components/shared/remote-control/remote-control";
 import { CurrentPlaylist } from "@/components/shared/current-playlist/current-playlist";
 import { VideoJS } from "@/components/shared/video-js/video-js";
-import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
+import { useWebClient } from "@/hooks/useWebClient";
 import { Button } from "@/components/shared";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -14,8 +14,7 @@ const SECTION_ID = "remote-control";
 
 const RemoteControlPage: React.FC = () => {
   const { t } = useTranslation();
-  const { isWebClientActive, startWebPlayer, setWebClientActive } =
-    useWebClient();
+  const { isWebClientActive, startWebPlayer, stopWebPlayer } = useWebClient();
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
@@ -24,11 +23,7 @@ const RemoteControlPage: React.FC = () => {
     }
   }, [searchParams, isWebClientActive, startWebPlayer]);
 
-  useEffect(() => {
-    return () => {
-      setWebClientActive(false);
-    };
-  }, [setWebClientActive]);
+  useEffect(() => stopWebPlayer, [stopWebPlayer]);
 
   return (
     <Container>

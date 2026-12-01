@@ -38,9 +38,7 @@ import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import router from "@/routes/router";
 import { useSearchParams } from "react-router-dom";
 import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
-import queryClient from "@infinidream/shared/api/query-client";
 import { ItemCardImage } from "@/components/shared/item-card/item-card-image";
-import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 export const CreateKeyframe: React.FC = () => {
   const { t } = useTranslation();
@@ -139,16 +137,6 @@ export const CreateKeyframe: React.FC = () => {
           values: {
             uuid: newKeyframe!.uuid,
           },
-        });
-
-        queryClient.invalidateQueries({
-          queryKey: playlistKeys.detail(playlistUUID),
-        });
-        queryClient.invalidateQueries({
-          queryKey: playlistKeys.items(playlistUUID),
-        });
-        queryClient.invalidateQueries({
-          queryKey: playlistKeys.keyframes(playlistUUID),
         });
       }
 

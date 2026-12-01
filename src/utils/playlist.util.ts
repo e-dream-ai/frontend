@@ -5,17 +5,6 @@ import {
   Playlist,
   PlaylistItem,
 } from "@infinidream/shared/types/playlist.types";
-import { TFunction } from "i18next";
-import { getUserName } from "./user.util";
-import moment from "moment";
-import { FORMAT } from "@infinidream/shared/constants/moment.constants";
-import { filterHiddenOption, filterNsfwOption } from "./select.util";
-import { parsePromptObject, serializeDreamPrompt } from "./dream.util";
-import {
-  UpdatePlaylistFormOutput,
-  UpdatePlaylistRequestValues,
-} from "@infinidream/shared/schemas/update-playlist.schema";
-import { HIDDEN, NSFW } from "@/constants/select.constants";
 
 export const getOrderedItemsPlaylistRequest = ({
   items = [],
@@ -123,67 +112,6 @@ export const sortPlaylistItemsByDate = (
       .map((item, index) => ({ id: item.id, order: index }))
   );
 };
-
-// format playlist obj to fill form
-export const formatPlaylistForm = ({
-  playlist,
-  isAdmin,
-  t,
-}: {
-  playlist?: Playlist;
-  isAdmin: boolean;
-  t: TFunction;
-}) => ({
-  name: playlist?.name,
-  description: playlist?.description,
-  prompt: parsePromptObject(playlist?.prompt),
-  user: playlist?.user?.name,
-  /**
-   * set displayedOwner
-   * for admins always show displayedOwner
-   * for normal users show displayedOwner, if doesn't exists, show user
-   */
-  displayedOwner: isAdmin
-    ? {
-        value: playlist?.displayedOwner?.id,
-        label: getUserName(playlist?.displayedOwner),
-      }
-    : {
-        value: playlist?.displayedOwner?.id ?? playlist?.user?.id,
-        label: getUserName(playlist?.displayedOwner ?? playlist?.user),
-      },
-  featureRank: playlist?.featureRank,
-  loops: playlist?.loops ?? 0,
-  transitionTime: playlist?.transitionTime ?? null,
-  nsfw: filterNsfwOption(playlist?.nsfw, t),
-  hidden: filterHiddenOption(playlist?.hidden, t),
-  created_at: moment(playlist?.created_at).format(FORMAT),
-});
-
-export const formatPlaylistRequest = (
-  uuid: string,
-  data: UpdatePlaylistFormOutput,
-  isAdmin: boolean = false,
-): UpdatePlaylistRequestValues => ({
-  uuid: uuid,
-  values: {
-    name: data.name,
-    description: data.description,
-    prompt: serializeDreamPrompt(data.prompt),
-    featureRank: data?.featureRank,
-    loops: data?.loops,
-    // Send null explicitly so clearing the field resets it to auto.
-    transitionTime: data?.transitionTime ?? null,
-    displayedOwner: data?.displayedOwner?.value,
-    nsfw: data.nsfw?.value === NSFW.TRUE,
-    // If user is admin, add allowed extra fields
-    ...(isAdmin
-      ? {
-          hidden: data.hidden?.value === HIDDEN.TRUE,
-        }
-      : {}),
-  },
-});
 
 /**
  * Recursively count the number of dreams in a playlist

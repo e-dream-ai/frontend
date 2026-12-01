@@ -7,15 +7,18 @@ import {
   useRef,
   useState,
 } from "react";
-import type { VideoJSEvent } from "../constants/video-js.constants";
+import type { VideoJSEvent } from "@/constants/video-js.constants";
 import {
   LONG_CROSSFADE_DURATION,
   PLAYBACK_TIME_SYNC_MS,
   PLAYER_POOL_SIZE,
   SHORT_CROSSFADE_DURATION,
   VIDEOJS_EVENTS,
-} from "../constants/video-js.constants";
-import { wait } from "../utils/function.util";
+} from "@/constants/video-js.constants";
+import type { OverlayOptions } from "@/hooks/useVideoJSOverlay";
+import { useVideoJSOverlay } from "@/hooks/useVideoJSOverlay";
+import { useVideoFps } from "@/hooks/useVideoFps";
+import { wait } from "@infinidream/shared/utils/function.util";
 
 type CrossfadeOptions = {
   skipCrossfade: boolean;
@@ -29,10 +32,6 @@ type VideoJSContextType = {
   activePlayer: string | null;
   crossfadeMs: number;
   videoWrapperRef: RefObject<HTMLDivElement | null>;
-  currentTime: number;
-  duration: number;
-  getActiveVideoElement: () => HTMLVideoElement | null;
-  getActiveLayerElement: () => HTMLElement | null;
   registerPlayer: (
     id: string,
     element: HTMLVideoElement,
@@ -45,8 +44,20 @@ type VideoJSContextType = {
   setBrightness: (value: number) => void;
   playVideo: (src: string, options?: CrossfadeOptions) => Promise<boolean>;
   preloadVideo: (src: string) => Promise<boolean>;
+  resume: () => boolean;
+  togglePaused: () => boolean;
+  seekBy: (seconds: number) => void;
+  getRemainingTime: () => number;
   toggleFullscreen: () => void;
   setPlaybackRate: (playbackRate: number) => void;
+  showOverlay: (options: OverlayOptions) => Promise<void>;
+  hideOverlay: (id?: string) => Promise<void>;
+};
+
+type VideoJSMetrics = {
+  currentTime: number;
+  duration: number;
+  fps: number;
 };
 
 type PlayerInstance = {
@@ -100,10 +111,16 @@ const unloadVideo = (element: HTMLVideoElement) => {
 
 const VideoJSContext = createContext<VideoJSContextType | undefined>(undefined);
 
+export const VideoJSMetricsContext = createContext<VideoJSMetrics>({
+  currentTime: 0,
+  duration: 0,
+  fps: 0,
+});
+
 export const VideoJSProvider = ({
   children,
 }: {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) => {
   const playersPoolRef = useRef(new Map<string, PlayerInstance>());
   const activePlayerIdRef = useRef<string | null>(null);
@@ -141,6 +158,9 @@ export const VideoJSProvider = ({
     () => getActivePlayer()?.layer ?? null,
     [getActivePlayer],
   );
+
+  const fps = useVideoFps(getActiveVideoElement, activePlayerId);
+  const { showOverlay, hideOverlay } = useVideoJSOverlay(getActiveLayerElement);
 
   const getInactivePlayers = useCallback(
     () =>
@@ -316,6 +336,37 @@ export const VideoJSProvider = ({
     [getInactivePlayers],
   );
 
+  const resume = useCallback(() => {
+    const element = getActiveVideoElement();
+    if (!element?.paused) return false;
+
+    void element.play();
+    return true;
+  }, [getActiveVideoElement]);
+
+  const togglePaused = useCallback(() => {
+    const element = getActiveVideoElement();
+    if (resume()) return false;
+
+    element?.pause();
+    return true;
+  }, [getActiveVideoElement, resume]);
+
+  const seekBy = useCallback(
+    (seconds: number) => {
+      const element = getActiveVideoElement();
+      if (element) {
+        element.currentTime = Math.max(0, element.currentTime + seconds);
+      }
+    },
+    [getActiveVideoElement],
+  );
+
+  const getRemainingTime = useCallback(() => {
+    const element = getActiveVideoElement();
+    return element ? element.duration - element.currentTime : NaN;
+  }, [getActiveVideoElement]);
+
   const setBrightness = useCallback((value: number) => {
     playersPoolRef.current.forEach((player) => {
       player.element.style.filter = `brightness(${value})`;
@@ -334,39 +385,49 @@ export const VideoJSProvider = ({
       activePlayer: activePlayerId,
       crossfadeMs,
       videoWrapperRef,
-      currentTime,
-      duration,
-      getActiveVideoElement,
-      getActiveLayerElement,
       registerPlayer,
       addEventListener,
       setBrightness,
       playVideo,
       preloadVideo,
+      resume,
+      togglePaused,
+      seekBy,
+      getRemainingTime,
       toggleFullscreen,
       setPlaybackRate,
+      showOverlay,
+      hideOverlay,
     }),
     [
       isReady,
       activePlayerId,
       crossfadeMs,
-      currentTime,
-      duration,
-      getActiveVideoElement,
-      getActiveLayerElement,
       registerPlayer,
       addEventListener,
       setBrightness,
       playVideo,
       preloadVideo,
+      resume,
+      togglePaused,
+      seekBy,
+      getRemainingTime,
       toggleFullscreen,
       setPlaybackRate,
+      showOverlay,
+      hideOverlay,
     ],
+  );
+  const metrics = useMemo(
+    () => ({ currentTime, duration, fps }),
+    [currentTime, duration, fps],
   );
 
   return (
     <VideoJSContext.Provider value={contextValue}>
-      {children}
+      <VideoJSMetricsContext.Provider value={metrics}>
+        {children}
+      </VideoJSMetricsContext.Provider>
     </VideoJSContext.Provider>
   );
 };

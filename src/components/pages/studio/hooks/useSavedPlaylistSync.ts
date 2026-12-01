@@ -8,7 +8,7 @@ import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation
 import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
 import { fetchAllPlaylistItems } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
 import { syncFlowPlaylistKeyframes } from "@/components/pages/studio/utils/flow-keyframes";
-import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
+import { invalidatePlaylistContents } from "@infinidream/shared/api/playlist/playlist.cache";
 
 const PLAYLIST_PLAYBACK_ITEMS_QUERY_KEY = "getPlaylistPlaybackItems";
 
@@ -132,7 +132,6 @@ export function useSavedPlaylistSync(enabled = true) {
                 values: { order },
                 mode: "server-driven",
               });
-              changed = true;
             } catch (err) {
               Bugsnag.notify(err as Error);
             }
@@ -168,16 +167,8 @@ export function useSavedPlaylistSync(enabled = true) {
           }
         }
 
-        if (changed || keyframesSynced) {
-          queryClient.invalidateQueries({
-            queryKey: playlistKeys.detail(savedPlaylistUuid),
-          });
-          queryClient.invalidateQueries({
-            queryKey: playlistKeys.items(savedPlaylistUuid),
-          });
-          queryClient.invalidateQueries({
-            queryKey: playlistKeys.keyframes(savedPlaylistUuid),
-          });
+        if (keyframesSynced) {
+          void invalidatePlaylistContents(queryClient, savedPlaylistUuid);
         }
 
         setPlaylistDreamsSynced(desiredUuids);

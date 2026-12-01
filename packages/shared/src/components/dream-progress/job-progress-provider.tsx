@@ -1,34 +1,30 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   focusManager,
   onlineManager,
   useQueryClient,
   type QueryClient,
 } from "@tanstack/react-query";
-import type { Socket } from "socket.io-client";
-import useSocket from "@infinidream/shared/hooks/useSocket";
-import {
-  DREAM_PROGRESS_QUERY_KEY,
-  applyProgress,
-} from "@infinidream/shared/hooks/useDreamProgress";
-import { JOB_PROGRESS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
 import {
   DREAMS_QUERY_KEY,
   DREAM_QUERY_KEY,
   MY_DREAMS_QUERY_KEY,
   dreamKeys,
-} from "@infinidream/shared/api/dream/dream.keys";
-import { MY_IMAGE_DREAMS_QUERY_KEY } from "@infinidream/shared/api/dream/query/useMyImageDreams";
-import { FEED_QUERY_KEY } from "@/api/feed/query/useFeed";
-import { RANKED_FEED_QUERY_KEY } from "@/api/feed/query/useRankedFeed";
-import { GROUPED_FEED_QUERY_KEY } from "@/api/feed/query/useGroupedFeed";
-import type { DreamJobProgress } from "@infinidream/shared/types/job-progress.types";
-import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
+} from "../../api/dream/dream.keys";
+import { MY_IMAGE_DREAMS_QUERY_KEY } from "../../api/dream/query/useMyImageDreams";
 import {
   PLAYLISTS_QUERY_KEY,
   PLAYLIST_ITEMS_QUERY_KEY,
   PLAYLIST_QUERY_KEY,
-} from "@infinidream/shared/api/playlist/playlist.keys";
+} from "../../api/playlist/playlist.keys";
+import { JOB_PROGRESS_EVENT } from "../../constants/remote-control.constants";
+import {
+  DREAM_PROGRESS_QUERY_KEY,
+  applyProgress,
+} from "../../hooks/useDreamProgress";
+import useSocket from "../../hooks/useSocket";
+import type { DreamJobProgress } from "../../types/job-progress.types";
+import { isActiveProgress } from "../../utils/job-progress.util";
 
 const REFRESH_DELAY_MS = 300;
 const LIST_QUERY_KEYS = [
@@ -38,17 +34,9 @@ const LIST_QUERY_KEYS = [
   PLAYLIST_QUERY_KEY,
   PLAYLIST_ITEMS_QUERY_KEY,
   PLAYLISTS_QUERY_KEY,
-  FEED_QUERY_KEY,
-  RANKED_FEED_QUERY_KEY,
-  GROUPED_FEED_QUERY_KEY,
 ];
-const RECONCILE_QUERY_KEYS = [
-  DREAM_QUERY_KEY,
-  DREAM_PROGRESS_QUERY_KEY,
-  ...LIST_QUERY_KEYS,
-];
-const COMPLETION_QUERY_KEYS = LIST_QUERY_KEYS;
 const SUMMARY_QUERY_KEYS = [PLAYLIST_QUERY_KEY];
+const NO_QUERY_KEYS: readonly string[] = [];
 
 function invalidateQueries(queryClient: QueryClient, keys: readonly string[]) {
   keys.forEach((key) => {
@@ -63,8 +51,22 @@ function getProgressVersion(progress: DreamJobProgress) {
   return `${progress.run_id}:${progress.stage}:${progress.status}`;
 }
 
-function useJobProgressSync(socket: Socket | null | undefined) {
+type JobProgressProviderProps = {
+  children?: ReactNode;
+  listQueryKeys?: readonly string[];
+};
+
+export function JobProgressProvider({
+  children,
+  listQueryKeys = NO_QUERY_KEYS,
+}: JobProgressProviderProps) {
   const queryClient = useQueryClient();
+  const { socket } = useSocket();
+  const listQueryKeysRef = useRef(listQueryKeys);
+
+  useEffect(() => {
+    listQueryKeysRef.current = listQueryKeys;
+  }, [listQueryKeys]);
 
   useEffect(() => {
     const active = new Set<string>();
@@ -73,10 +75,19 @@ function useJobProgressSync(socket: Socket | null | undefined) {
     let summaryStale = false;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 
+    const getListQueryKeys = () => [
+      ...LIST_QUERY_KEYS,
+      ...listQueryKeysRef.current,
+    ];
+
     const reconcile = (force = false) => {
       if (!focusManager.isFocused() || !onlineManager.isOnline()) return;
       if (!force && active.size === 0) return;
-      invalidateQueries(queryClient, RECONCILE_QUERY_KEYS);
+      invalidateQueries(queryClient, [
+        DREAM_QUERY_KEY,
+        DREAM_PROGRESS_QUERY_KEY,
+        ...getListQueryKeys(),
+      ]);
     };
 
     const refresh = () => {
@@ -95,7 +106,7 @@ function useJobProgressSync(socket: Socket | null | undefined) {
         });
       });
       completed.clear();
-      invalidateQueries(queryClient, COMPLETION_QUERY_KEYS);
+      invalidateQueries(queryClient, getListQueryKeys());
     };
 
     const track = (progress: DreamJobProgress) => {
@@ -155,10 +166,6 @@ function useJobProgressSync(socket: Socket | null | undefined) {
       queryClient.removeQueries({ queryKey: [DREAM_PROGRESS_QUERY_KEY] });
     };
   }, [socket, queryClient]);
-}
 
-export function JobProgressProvider({ children }: { children?: ReactNode }) {
-  const { socket } = useSocket();
-  useJobProgressSync(socket);
   return <>{children}</>;
 }

@@ -1,6 +1,5 @@
 import { useState, useMemo } from "react";
 import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
-import { FileState } from "@infinidream/shared/constants/file.constants";
 import { MultiMediaState } from "@/types/media.types";
 import { useParams } from "react-router-dom";
 import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
@@ -21,9 +20,6 @@ export const usePlaylistState = () => {
   const { user } = useAuth();
   const { uuid } = useParams<Params>();
   const [userSearch, setUserSearch] = useState<string>("");
-  const [videos, setVideos] = useState<FileState[]>([]);
-  const [isUploadingFiles, setIsUploadingFiles] = useState(false);
-  const [currentUploadFile, setCurrentUploadFile] = useState(0);
   const [editMode, setEditMode] = useState<boolean>(false);
   const [isThumbnailRemoved, setIsThumbnailRemoved] = useState<boolean>(false);
   const [thumbnail, setTumbnail] = useState<MultiMediaState>();
@@ -32,18 +28,6 @@ export const usePlaylistState = () => {
   const [searchValue, setSearchValue] = useState("");
   const [order, setOrder] = useState<"asc" | "desc">("asc");
   const search = useDebounce(searchValue.trim(), 300);
-
-  /**
-   * videos data
-   */
-  const totalVideos: number = videos.length;
-  const totalUploadedVideos: number = videos.reduce(
-    (prev, video) => prev + (video.uploaded ? 1 : 0),
-    0,
-  );
-  const totalUploadedVideosPercentage = Math.round(
-    (totalUploadedVideos / (totalVideos === 0 ? 1 : totalVideos)) * 100,
-  );
 
   /**
    * API queries
@@ -170,12 +154,6 @@ export const usePlaylistState = () => {
     hasNextPlaylistKeyframesPage,
     userSearch,
     setUserSearch,
-    videos,
-    setVideos,
-    isUploadingFiles,
-    setIsUploadingFiles,
-    currentUploadFile,
-    setCurrentUploadFile,
     editMode,
     setEditMode,
     isThumbnailRemoved,
@@ -184,9 +162,6 @@ export const usePlaylistState = () => {
     setTumbnail,
     showConfirmDeleteModal,
     setShowConfirmDeleteModal,
-    totalVideos,
-    totalUploadedVideos,
-    totalUploadedVideosPercentage,
     searchValue,
     setSearchValue,
     search,

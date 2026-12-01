@@ -1,5 +1,5 @@
 import styled, { keyframes } from "styled-components";
-import { Link } from "react-router-dom";
+import { MainAppLink } from "@infinidream/shared/components/main-app-link/main-app-link";
 import {
   FLOW,
   flowSlideIn,
@@ -45,7 +45,7 @@ export const Panel = styled.div`
   }
 `;
 
-export const Owner = styled(Link)`
+export const Owner = styled(MainAppLink)`
   display: flex;
   align-items: center;
   gap: 10px;

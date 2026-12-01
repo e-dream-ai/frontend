@@ -19,7 +19,7 @@ import {
 } from "./transition-history.styled";
 import { HISTORY_THUMB, sizedImageUrl } from "../utils/sized-image";
 import { FlowTakeDialog } from "./flow-take-dialog";
-import { isPendingStatus } from "../hooks/mapSocketStatus";
+import { isPendingStatus } from "@infinidream/shared/utils/job-progress.util";
 import { dreamQuery } from "@infinidream/shared/api/dream/query/useDream";
 import { selectDream } from "@infinidream/shared/api/dream/query/useDream";
 

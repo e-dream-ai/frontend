@@ -17,7 +17,8 @@ import {
 } from "@infinidream/shared/constants/file.constants";
 import { useTranslation } from "react-i18next";
 import { usePlaylistState } from "./usePlaylistState";
-import { usePlaylistHandlers } from "./usePlaylistHandlers";
+import { usePlaylistVideoUpload } from "../usePlaylistVideoUpload";
+import router from "@/routes/router";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
@@ -25,7 +26,7 @@ import {
 import {
   UpdateVideoPlaylistFormOutput,
   UpdateVideoPlaylistSchema,
-} from "@infinidream/shared/schemas/update-playlist.schema";
+} from "@/schemas/update-video-playlist.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, Controller } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -60,59 +61,30 @@ export const UpdatePlaylist: React.FC = () => {
   });
 
   const {
-    playlistUUID,
-    playlists,
     playlist,
     playlistsOptions,
     isPlaylistsLoading,
-    videos,
-    isUploadingFiles,
-    currentUploadFile,
-    totalVideos,
-    totalUploadedVideos,
-    totalUploadedVideosPercentage,
-    setPlaylist,
+    selectPlaylist,
     setPlaylistSearch,
-    setVideos,
-    setIsUploadingFiles,
-    setCurrentUploadFile,
-  } = usePlaylistState({ setValue, control });
+  } = usePlaylistState({ setValue });
 
-  const {
-    isLoading,
-    uploadProgress,
-    handleFileUploaderChange,
-    handleUploadVideos,
-    handleDeleteVideo,
-    handlePlaylistSelectChange,
-  } = usePlaylistHandlers({
-    playlistUUID,
-    playlists,
-    playlist,
-    videos,
-    setValue,
-    setPlaylist,
-    setCurrentUploadFile,
-    setVideos,
-    setIsUploadingFiles,
-  });
+  const upload = usePlaylistVideoUpload();
 
-  const onSubmit = async (formData: UpdateVideoPlaylistFormOutput) => {
+  const onSubmit = async ({
+    playlist: selectedPlaylist,
+    ...dreamValues
+  }: UpdateVideoPlaylistFormOutput) => {
+    if (upload.videos.length === 0) return;
+
+    const playlistUUID = selectedPlaylist.value;
     try {
-      if (totalVideos === 0) {
-        setIsUploadingFiles(false);
-      } else {
-        setIsUploadingFiles(true);
-        await handleUploadVideos({
-          nsfw: formData?.nsfw,
-          hidden: formData?.hidden,
-          ccbyLicense: formData?.ccbyLicense,
-          description: formData?.description,
-          sourceUrl: formData?.sourceUrl,
-        });
-      }
+      await upload.uploadTo({
+        playlistUUID,
+        dreamValues,
+        existingItems: playlist?.items,
+      });
+      router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlistUUID}`);
     } catch {
-      setIsUploadingFiles(false);
       toast.error(t("components.update_playlist.error_updating_playlist"));
     }
   };
@@ -135,9 +107,9 @@ export const UpdatePlaylist: React.FC = () => {
                 before={<FontAwesomeIcon icon={faList} />}
                 options={playlistsOptions}
                 onInputChange={(newValue) => setPlaylistSearch(newValue)}
-                onChange={handlePlaylistSelectChange}
+                onChange={selectPlaylist}
                 error={errors.playlist?.message}
-                isDisabled={isUploadingFiles}
+                isDisabled={upload.isUploading}
               />
             )}
           />
@@ -147,15 +119,15 @@ export const UpdatePlaylist: React.FC = () => {
           </Row>
 
           <VideoList
-            videos={videos}
-            isUploadingVideos={isLoading}
-            handleDeleteVideo={handleDeleteVideo}
+            videos={upload.videos}
+            isUploadingVideos={upload.isUploadingFile}
+            handleDeleteVideo={upload.removeVideo}
           />
 
           <FileUploader
             multiple
             maxSize={MAX_FILE_SIZE_MB}
-            handleChange={handleFileUploaderChange}
+            handleChange={upload.addVideos}
             onSizeError={handleFileUploaderSizeError(t)}
             onTypeError={handleFileUploaderTypeError(t)}
             name="file"
@@ -163,12 +135,8 @@ export const UpdatePlaylist: React.FC = () => {
           />
 
           <UploadVideosProgress
-            isUploading={isUploadingFiles}
-            totalVideos={totalVideos}
-            totalUploadedVideos={totalUploadedVideos}
-            totalUploadedVideosPercentage={totalUploadedVideosPercentage}
-            currentUploadFile={currentUploadFile}
-            uploadProgress={uploadProgress}
+            isUploading={upload.isUploading}
+            {...upload.progress}
           />
 
           <Row my={4} justifyContent="space-between">
@@ -221,10 +189,10 @@ export const UpdatePlaylist: React.FC = () => {
             <Button
               type="submit"
               after={<FontAwesomeIcon icon={faUpload} />}
-              isLoading={isLoading || isUploadingFiles}
-              disabled={!videos.length}
+              isLoading={upload.isUploadingFile || upload.isUploading}
+              disabled={!upload.videos.length}
             >
-              {isLoading
+              {upload.isUploadingFile
                 ? t("components.update_playlist.adding")
                 : t("components.update_playlist.add")}
             </Button>

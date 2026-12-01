@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useKeyframes } from "@/api/keyframe/query/useKeyframes";
 import { Control, Controller, useWatch } from "react-hook-form";
-import { UpdateDreamFormValues } from "@/schemas/update-dream.schema";
+import { UpdateDreamFormValues } from "@/forms/dream-edit-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faImage } from "@fortawesome/free-solid-svg-icons";
 import Select from "@/components/shared/select/select";

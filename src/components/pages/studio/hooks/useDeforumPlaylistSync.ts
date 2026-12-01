@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef } from "react";
 import axios from "axios";
 import Bugsnag from "@bugsnag/js";
 import { toast } from "react-toastify";
-import { useQueryClient } from "@tanstack/react-query";
 import { useDeforumStore } from "@/stores/deforum.store";
 import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
@@ -13,7 +12,6 @@ import {
   planPlaylistOrder,
 } from "../utils/action-playlist-sync";
 import { deforumPlaylistDreams } from "../utils/deforum-targets";
-import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 import { wait } from "@infinidream/shared/utils/function.util";
 
 const SYNC_DELAY_MS = 500;
@@ -36,7 +34,6 @@ const isRetryable = (err: unknown): boolean => {
  * never reach the playlist. Items this editor didn't put there are untouched.
  */
 export function useDeforumPlaylistSync(enabled: boolean) {
-  const queryClient = useQueryClient();
   const { mutateAsync: addItem } = useAddPlaylistItem();
   const { mutateAsync: deleteItem } = useDeletePlaylistItem();
   const { mutateAsync: orderPlaylist } = useOrderPlaylist();
@@ -71,53 +68,38 @@ export function useDeforumPlaylistSync(enabled: boolean) {
       desired,
       new Set(synced),
     );
-    let staleCache = false;
 
-    try {
-      for (const uuid of add) {
-        try {
-          await addItem({ playlistUUID, values: { type: "dream", uuid } });
-          staleCache = true;
-        } catch (err) {
-          const status = statusOf(err);
-          if (status !== 404 && status !== 409) throw err;
-          if (status === 404) Bugsnag.notify(err as Error);
-        }
-      }
-
-      for (const item of remove) {
-        try {
-          await deleteItem({ playlistUUID, itemId: item.id });
-          staleCache = true;
-        } catch (err) {
-          if (statusOf(err) !== 404) throw err;
-        }
-      }
-
-      if (add.length > 0 || remove.length > 0) {
-        items = await fetchAllPlaylistItems(playlistUUID);
-      }
-      const order = planPlaylistOrder(items, desired);
-      if (order) {
-        staleCache = false;
-        await orderPlaylist({
-          uuid: playlistUUID,
-          values: { order },
-          mode: "server-driven",
-        });
-      }
-      useDeforumStore.getState().setPlaylistDreamsSynced(desired);
-    } finally {
-      if (staleCache) {
-        void queryClient.invalidateQueries({
-          queryKey: playlistKeys.detail(playlistUUID),
-        });
-        void queryClient.invalidateQueries({
-          queryKey: playlistKeys.items(playlistUUID),
-        });
+    for (const uuid of add) {
+      try {
+        await addItem({ playlistUUID, values: { type: "dream", uuid } });
+      } catch (err) {
+        const status = statusOf(err);
+        if (status !== 404 && status !== 409) throw err;
+        if (status === 404) Bugsnag.notify(err as Error);
       }
     }
-  }, [queryClient, addItem, deleteItem, orderPlaylist]);
+
+    for (const item of remove) {
+      try {
+        await deleteItem({ playlistUUID, itemId: item.id });
+      } catch (err) {
+        if (statusOf(err) !== 404) throw err;
+      }
+    }
+
+    if (add.length > 0 || remove.length > 0) {
+      items = await fetchAllPlaylistItems(playlistUUID);
+    }
+    const order = planPlaylistOrder(items, desired);
+    if (order) {
+      await orderPlaylist({
+        uuid: playlistUUID,
+        values: { order },
+        mode: "server-driven",
+      });
+    }
+    useDeforumStore.getState().setPlaylistDreamsSynced(desired);
+  }, [addItem, deleteItem, orderPlaylist]);
 
   const runSync = useCallback(async () => {
     if (isSyncingRef.current) {

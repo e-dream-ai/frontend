@@ -23,9 +23,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLock, faPencil, faUser } from "@fortawesome/free-solid-svg-icons";
 import { getUserNameOrEmail } from "@/utils/user.util";
 import { useImage } from "@infinidream/shared/hooks/useImage";
-import { useDesktopClient } from "@infinidream/shared/hooks/useDesktopClient";
+import { usePlaybackPresence } from "@infinidream/shared/hooks/usePlaybackPresence";
 import useSocket from "@infinidream/shared/hooks/useSocket";
-import { useWebClient } from "@infinidream/shared/hooks/useWebClient";
+import { useWebClient } from "@/hooks/useWebClient";
 
 const AuthAnchor: React.FC<{
   text: string;
@@ -43,8 +43,8 @@ const AuthAnchor: React.FC<{
 export const HeaderProfile: React.FC = () => {
   const { t } = useTranslation();
   const { user, isLoading } = useAuth();
-  const { isActive } = useDesktopClient();
-  const { isConnected, connectedDevicesCount, hasWebPlayer } = useSocket();
+  const { hasRemoteClient } = usePlaybackPresence();
+  const { isConnected } = useSocket();
   const { isWebClientActive } = useWebClient();
 
   const avatarUrl = useImage(user?.avatar, {
@@ -63,11 +63,7 @@ export const HeaderProfile: React.FC = () => {
               <HeaderAvatarWrapper>
                 <StatusDot
                   socketConnected={isConnected}
-                  desktopClientConnected={
-                    isActive ||
-                    ((connectedDevicesCount ?? 0) > 1 && !!hasWebPlayer) ||
-                    isWebClientActive
-                  }
+                  desktopClientConnected={hasRemoteClient || isWebClientActive}
                 />
                 {user?.avatar ? (
                   <HeaderAvatar url={avatarUrl} />

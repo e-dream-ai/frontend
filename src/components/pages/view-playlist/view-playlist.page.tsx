@@ -1,5 +1,4 @@
 import { PlaylistProgress } from "@infinidream/shared/components/dream-progress/playlist-progress";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, ItemCardList, Row } from "@/components/shared";
 import { EnhancePlaylistControls } from "./components/enhance-playlist-controls";
 import { PlaylistBrowseList } from "./components/playlist-browse-list";
@@ -22,9 +21,10 @@ import {
 import { useForm, Controller, FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useParams } from "react-router-dom";
-import UpdatePlaylistSchema, {
+import {
+  playlistEditForm,
   UpdatePlaylistFormOutput,
-} from "@infinidream/shared/schemas/update-playlist.schema";
+} from "@/forms/playlist-edit-form";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { ItemCard } from "@/components/shared";
 import Restricted from "@/components/shared/restricted/restricted";
@@ -70,7 +70,6 @@ import { getDisplayedOwnerProfileRoute } from "@infinidream/shared/utils/router.
 import Input, { FormInput } from "@/components/shared/input/input";
 import { FormTextArea } from "@/components/shared/text-area/text-area";
 import { PromptEditor } from "@/components/shared/prompt-editor";
-import { formatPlaylistForm } from "@/utils/playlist.util";
 import { AnchorLink } from "@/components/shared";
 import { faClock, faListOl } from "@fortawesome/free-solid-svg-icons";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
@@ -225,10 +224,6 @@ const ViewPlaylistContent = () => {
     fetchNextPlaylistKeyframesPage,
     hasNextPlaylistKeyframesPage,
     setUserSearch,
-    videos,
-    setVideos,
-    setIsUploadingFiles,
-    setCurrentUploadFile,
     editMode,
     setEditMode,
     isThumbnailRemoved,
@@ -237,7 +232,6 @@ const ViewPlaylistContent = () => {
     setTumbnail,
     showConfirmDeleteModal,
     setShowConfirmDeleteModal,
-    totalVideos,
     searchValue,
     setSearchValue,
     search,
@@ -305,7 +299,7 @@ const ViewPlaylistContent = () => {
   );
 
   const formMethods = useForm({
-    resolver: zodResolver(UpdatePlaylistSchema),
+    resolver: playlistEditForm.resolver,
     defaultValues: { name: "", description: "" },
   });
 
@@ -334,7 +328,6 @@ const ViewPlaylistContent = () => {
     handleDeletePlaylistItem,
     handleDeleteKeyframe,
     handleOrderPlaylist,
-    handleUploadVideos,
     handleConfirmDeletePlaylist,
     handlePlayPlaylist,
     handleNavigateAddToPlaylist,
@@ -345,12 +338,8 @@ const ViewPlaylistContent = () => {
     items,
     thumbnail,
     isThumbnailRemoved,
-    videos,
     reset: formMethods.reset,
     setEditMode,
-    setCurrentUploadFile,
-    setVideos,
-    setIsUploadingFiles,
     onHideConfirmDeleteModal,
   });
 
@@ -451,15 +440,8 @@ const ViewPlaylistContent = () => {
       return;
     }
     try {
-      if (totalVideos === 0) {
-        setIsUploadingFiles(false);
-      } else {
-        setIsUploadingFiles(true);
-        await handleUploadVideos();
-      }
       await handleMutateThumbnailPlaylist(data);
     } catch {
-      setIsUploadingFiles(false);
       toast.error(t("page.view_playlist.error_updating_playlist"));
     }
   };
@@ -540,7 +522,7 @@ const ViewPlaylistContent = () => {
 
   const resetRemotePlaylistForm = useCallback(() => {
     formMethods.reset(
-      formatPlaylistForm({ playlist, isAdmin: isUserAdmin, t }),
+      playlistEditForm.toValues({ playlist, isAdmin: isUserAdmin, t }),
     );
   }, [formMethods, playlist, isUserAdmin, t]);
 

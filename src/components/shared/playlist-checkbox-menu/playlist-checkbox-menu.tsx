@@ -25,7 +25,6 @@ import { Button } from "@infinidream/shared/components/button/button";
 import { PLAYLIST_REFERENCES_QUERY_KEY } from "@/api/playlist/query/usePlaylistReferences";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 import { dreamKeys } from "@infinidream/shared/api/dream/dream.keys";
-import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 const StyledInput = styled.input`
   background: ${(props) => props.theme.inputBackgroundColor};
@@ -213,13 +212,6 @@ const PlaylistMenuItem = ({
           });
         }
 
-        /**
-         * Reset queries
-         */
-        queryClient.resetQueries({
-          queryKey: playlistKeys.detail(menuItemPlaylist?.uuid),
-        });
-
         toast.success(
           t(
             "components.playlist_checkbox_menu.playlist_item_successfully_added",
@@ -258,13 +250,6 @@ const PlaylistMenuItem = ({
             queryKey: [PLAYLIST_REFERENCES_QUERY_KEY, targetItem?.uuid],
           });
         }
-
-        /**
-         * Reset queries
-         */
-        queryClient.resetQueries({
-          queryKey: playlistKeys.detail(menuItemPlaylist?.uuid),
-        });
 
         toast.success(
           t(
