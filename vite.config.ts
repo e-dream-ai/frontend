@@ -1,8 +1,42 @@
-import { defineConfig, mergeConfig, type Plugin } from "vite";
+import { execFileSync } from "node:child_process";
+import react from "@vitejs/plugin-react";
+import { defineConfig, loadEnv, type ConfigEnv, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { appConfig, appOrigin } from "../../vite.base";
+import tsconfigPaths from "vite-tsconfig-paths";
+import { z } from "zod";
 
+const STUDIO_DEV_ORIGIN = "http://localhost:5174";
 const LEGACY_STUDIO_PATH = "/studio";
+
+const originSchema = z
+  .url({ protocol: /^https?$/ })
+  .transform((value) => new URL(value).origin);
+
+const git = (...args: string[]) => {
+  try {
+    return execFileSync("git", args, { stdio: ["ignore", "pipe", "ignore"] })
+      .toString()
+      .trim();
+  } catch {
+    return "unknown";
+  }
+};
+
+const studioOriginFor = ({ mode, command }: ConfigEnv) => {
+  const configured = loadEnv(mode, process.cwd(), "VITE_").VITE_STUDIO_URL;
+  const fallback = command === "serve" ? STUDIO_DEV_ORIGIN : undefined;
+  const origin = originSchema.safeParse(configured || fallback);
+
+  if (!origin.success) {
+    throw new Error(
+      `VITE_STUDIO_URL must be set to an http(s) URL to build in "${mode}" mode. Received: ${JSON.stringify(
+        configured,
+      )}`,
+    );
+  }
+
+  return origin.data;
+};
 
 const hostRedirects = (studioOrigin: string): Plugin => ({
   name: "host-redirects",
@@ -23,10 +57,16 @@ const hostRedirects = (studioOrigin: string): Plugin => ({
 
 // https://vitejs.dev/config/
 export default defineConfig((env) => {
-  const studioOrigin = appOrigin("studio", env);
+  const studioOrigin = studioOriginFor(env);
 
-  return mergeConfig(appConfig("web"), {
+  return {
+    server: { host: true, port: 5173, strictPort: true },
+    preview: { port: 4173, strictPort: true },
+    worker: { format: "es", plugins: () => [tsconfigPaths()] },
+    optimizeDeps: { exclude: ["@jsquash/webp", "@infinidream/shared"] },
     plugins: [
+      react(),
+      tsconfigPaths(),
       hostRedirects(studioOrigin),
       VitePWA({
         registerType: "autoUpdate",
@@ -86,7 +126,17 @@ export default defineConfig((env) => {
       }),
     ],
     define: {
+      "import.meta.env.VITE_COMMIT_REF": JSON.stringify(
+        git("rev-parse", "--short", "HEAD"),
+      ),
+      "import.meta.env.VITE_BRANCH": JSON.stringify(
+        process.env.CF_PAGES_BRANCH ?? git("rev-parse", "--abbrev-ref", "HEAD"),
+      ),
+      "import.meta.env.VITE_BUILD_DATE": JSON.stringify(
+        new Date().toISOString(),
+      ),
       "import.meta.env.VITE_STUDIO_URL": JSON.stringify(studioOrigin),
     },
-  });
+    build: { target: "esnext" },
+  };
 });

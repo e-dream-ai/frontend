@@ -5,15 +5,7 @@
 
 ## Project structure
 
-A pnpm workspace with two apps that build and deploy separately, and one package they share.
-
-```
-./apps/web          # Main app (http://localhost:5173)
-./apps/studio       # Studio: the projects page and the editors (http://localhost:5174)
-./packages/shared   # Code both apps use, imported as @infinidream/shared/...
-```
-
-Each app has the same layout:
+The main infinidream web app. Studio (the projects page and the editors) is a separate app in [e-dream-ai/studio](https://github.com/e-dream-ai/studio). The code both use comes from [`@infinidream/shared`](https://www.npmjs.com/package/@infinidream/shared) on npm ([e-dream-ai/shared](https://github.com/e-dream-ai/shared)).
 
 ```
 ./src
@@ -55,7 +47,7 @@ pnpm run dev
 Runs the main app in the development mode.\
 Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
 
-`pnpm run dev:studio` runs studio on [http://localhost:5174](http://localhost:5174), and `pnpm run dev:all` runs both. Both apps read the `.env` file at the repo root.
+Studio runs from its own repo on [http://localhost:5174](http://localhost:5174) (`pnpm dev` there). Links from the main app to studio use `VITE_STUDIO_URL`.
 
 The page will reload if you make edits.\
 You will also see any lint errors in the console.

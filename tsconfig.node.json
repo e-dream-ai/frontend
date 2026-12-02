@@ -8,5 +8,5 @@
     "allowSyntheticDefaultImports": true,
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },
-  "include": ["vite.config.ts", "../../vite.base.ts"]
+  "include": ["vite.config.ts"]
 }

@@ -9,7 +9,9 @@ import { startTelemetry } from "@infinidream/shared/telemetry/telemetry";
 import { clearLegacyStorage } from "@/utils/legacy-storage.util";
 import { captureReturnTo } from "@/utils/return-to.util";
 import strings from "./i18n/en.json";
+import { TELEMETRY_KEYS, configureSharedFromEnv } from "./shared-config";
 
+configureSharedFromEnv();
 clearLegacyStorage();
 captureReturnTo();
 initI18n(strings);
@@ -20,7 +22,7 @@ enableDragDropTouch(undefined, undefined, {
   allowDragScroll: true,
 });
 
-const ErrorBoundary = startTelemetry();
+const ErrorBoundary = startTelemetry(TELEMETRY_KEYS);
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <ErrorBoundary FallbackComponent={ErrorFallback}>
