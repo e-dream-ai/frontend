@@ -1,115 +1,110 @@
-## Requeriments
+# infinidream frontend
 
-- node 26.x.x (see `.nvmrc`; pnpm also downloads it to run the scripts)
-- pnpm 12.x.x (see `packageManager` in `package.json`)
+The main infinidream web app: feed, playlists, dreams, the web player and remote control, profile and sign-in.
+
+Studio (the projects page and the editors) is a separate app in [e-dream-ai/studio](https://github.com/e-dream-ai/studio), on its own host. The code both apps use comes from [`@infinidream/shared`](https://www.npmjs.com/package/@infinidream/shared) on npm ([e-dream-ai/shared](https://github.com/e-dream-ai/shared)).
+
+## Requirements
+
+- Node 26 (see `.nvmrc`; pnpm also downloads it to run the scripts)
+- pnpm 12 (see `packageManager` in `package.json`)
+
+npm and `npx` stop with `EBADDEVENGINES` on any other Node version, so run tools with `pnpm exec <tool>`.
+
+## Run locally
+
+```bash
+cp .env.example .env   # then fill in the values
+pnpm install
+pnpm dev
+```
+
+The app runs on [http://localhost:5173](http://localhost:5173).
+
+### Full stack
+
+1. Start the backend from `e-dream-ai/backend` (`pnpm install`, then `pnpm dev`). `presign-service` is no longer needed.
+2. Start this app with `pnpm dev`.
+3. For studio, also run `pnpm dev` in `e-dream-ai/studio`. It runs on [http://localhost:5174](http://localhost:5174) and needs `STUDIO_URL=http://localhost:5174` in the backend's env. Studio has no sign-in page of its own and sends you here to log in.
+
+## Environment variables
+
+| Variable                 | Purpose                                                                     |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `VITE_BACKEND_URL`       | API base URL, for example `http://localhost:8080/api/v1`                    |
+| `VITE_SOCKET_URL`        | WebSocket URL, for example `ws://localhost:8080`                            |
+| `VITE_STUDIO_URL`        | Origin of the studio app. Links to studio and old `/studio/...` URLs use it |
+| `VITE_FRONTEND_URL`      | Origin of this app                                                          |
+| `VITE_BUGSNAG_API_KEY`   | Bugsnag error tracking                                                      |
+| `VITE_GA_MEASUREMENT_ID` | Google Analytics                                                            |
+| `VITE_GTM_ID`            | Google Tag Manager                                                          |
+
+A build fails when `VITE_STUDIO_URL` is missing or is not an http(s) URL. The dev and preview servers fall back to `http://localhost:5174`.
+
+`VITE_COMMIT_REF`, `VITE_BRANCH` and `VITE_BUILD_DATE` are set by `vite.config.ts` at build time; do not set them yourself.
+
+## Commands
+
+```bash
+pnpm dev             # dev server on :5173
+pnpm build           # production build (tsc + vite build --mode prod) into dist
+pnpm build:stage     # staging build (tsc + vite build --mode stage)
+pnpm serve           # preview the build on :4173
+pnpm test            # vitest, single run
+pnpm test:watch
+pnpm type-check
+pnpm lint
+pnpm lint:fix
+pnpm prettier:check
+pnpm prettier        # fix formatting
+```
+
+The build modes are `development`, `stage` and `prod` (not `production`).
+
+CI (`.github/workflows/lint.yml` and `sanity.yml`) runs lint, type check, Prettier, tests, a build and a smoke test of the built app on every pull request and on pushes to `main` and `stage`. A commit hook runs ESLint and Prettier on the staged files.
 
 ## Project structure
 
-The main infinidream web app. Studio (the projects page and the editors) is a separate app in [e-dream-ai/studio](https://github.com/e-dream-ai/studio). The code both use comes from [`@infinidream/shared`](https://www.npmjs.com/package/@infinidream/shared) on npm ([e-dream-ai/shared](https://github.com/e-dream-ai/shared)).
-
 ```
 ./src
-├── api/            # Api hooks
-├── components/     # Project components
-├── constants/      # Project constants
+├── api/            # API hooks used only by this app
+├── components/     # Pages and components
+├── constants/      # Constants
+├── context/        # Web player, desktop client and other app contexts
 ├── hooks/          # Hooks
-├── routes/         # Routes
+├── i18n/           # The app's strings
+├── routes/         # Router and route guards
 ├── utils/          # Utils
 └── main.tsx        # Entry file
 ```
 
-## Run locally
+## Shared code
 
-Install pnpm:
-
-```bash
-npm install -g pnpm
-```
-
-Copy env file, replace data with correct environment info.
+Anything this app and studio both need lives in `@infinidream/shared`. Change it in the `shared` repo; every merge to its `main` publishes a new patch version. Then take it here:
 
 ```bash
-cp .env.example .env
+pnpm up @infinidream/shared --latest
 ```
 
-Install all packages
+To try a change before it is published, run `pnpm build` in a local clone of `shared` and link it with `pnpm link ../shared`. Undo the link with `pnpm install` before committing.
 
-```bash
-pnpm install
-```
+## Deployment
 
-Then you can run:
+Cloudflare Pages builds this repo: build command `pnpm build`, output directory `dist`. The environment variables above are set per Pages project in the Cloudflare dashboard.
 
-```bash
-pnpm run dev
-```
+- `stage` deploys to staging ([stage.infinidream.ai](https://stage.infinidream.ai)).
+- `main` deploys to alpha, which is production ([alpha.infinidream.ai](https://alpha.infinidream.ai)).
 
-Runs the main app in the development mode.\
-Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
+Work goes in a `feat/...` or `fix/...` branch with a pull request into `stage`. Once it is tested on stage, merge `stage` into `main` to release it.
 
-Studio runs from its own repo on [http://localhost:5174](http://localhost:5174) (`pnpm dev` there). Links from the main app to studio use `VITE_STUDIO_URL`.
+Studio deploys from its own repo and `@infinidream/shared` from npm, so a release of this app does not change them.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+What the build adds for Pages:
 
-## Run full stack locally
+- A `_redirects` file that sends old `/studio/...` URLs to the same path on the studio host, and serves `index.html` for every other path.
+- The response headers in `public/_headers`. Its content security policy is report-only, so when the app starts loading from a new origin, add the origin there.
+- On Pages, if `VITE_BUGSNAG_API_KEY` is set, source maps are uploaded to Bugsnag and then deleted from `dist`, so they are never served.
 
-Make sure you already have the env files ready.
+## License
 
-1. ~~Start `presign-service` first~~ (**deprecated** — no longer required):
-
-   > **Note:** `presign-service` is deprecated and no longer needed to run the full stack locally.
-
-2. Start `backend` in a new terminal:
-
-```bash
-cd backend
-pnpm i
-pnpm dev
-```
-
-3. Start `frontend` in a new terminal:
-
-```bash
-cd frontend
-pnpm i
-pnpm dev
-```
-
-After all three are running, the app should be ready.
-
-## Build
-
-Run build command
-
-```bash
-pnpm run build
-```
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-## Deployment process
-
-### Stage
-
-- When you merge a change from a branch feat/name or fix/name to stage, or push changes directly to stage a deploy review on netlify. Only owners might deploy directly without permissions.
-- To trigger a deploy on netlify, go to netlify dashboard and find stage app > **deploys** on sidemenu, find **trigger deploy** > **deploy site**
-- Deploy will be trigger, wait for the build and deploy should be done.
-
-### Production
-
-- When you merge a change from stage branch to production brach (**main**), or push changes directly to production (**main**) a deploy review will be created on netlify. Only owners might deploy directly without permissions.
-- To trigger a deploy to production (**main**) on netlify, go to netlify dashboard and find stage app > **deploys** on sidemenu, find **trigger deploy** > **deploy site**
-- Deploy will be trigger, wait for the build and deploy should be done.
-
-#### Note
-
-On Netlify, we use "prod" instead of "production" value, since "production" removes dev dependencies, needed to build this project, read [here](https://docs.netlify.com/configure-builds/manage-dependencies/#node-js-environment).
-
-changed.
+[AGPL-3.0](LICENSE)
