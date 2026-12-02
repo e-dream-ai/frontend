@@ -11,11 +11,9 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import {
-  CreateReportFormValues,
-  CreateReportSchema,
-} from "@/schemas/create-report.schema";
-import { ConfirmModalTypes } from "@infinidream/shared/types/modal.types";
+import type { CreateReportFormValues } from "@/schemas/create-report.schema";
+import { CreateReportSchema } from "@/schemas/create-report.schema";
+import type { ConfirmModalTypes } from "@infinidream/shared/types/modal.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAngleRight,
@@ -26,7 +24,7 @@ import {
 import { useCreateReport } from "@/api/report/mutation/useCreateReport";
 import { UNLICENSED_TYPE_ID } from "@/constants/report.constants";
 import { useReportTypes } from "@/api/report/query/useReportTypes";
-import { Dream } from "@infinidream/shared/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { removeEmptyString } from "@/utils/string.util";
 
 export const ReportDreamModal: React.FC<

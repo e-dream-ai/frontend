@@ -1,11 +1,12 @@
-import {
+import type {
   ModalAction,
-  ModalActionType,
   ModalContextType,
   ModalState,
   ModalsKeys,
 } from "@/constants/modal.constants";
-import React, { createContext, useCallback, useMemo, useReducer } from "react";
+import { ModalActionType } from "@/constants/modal.constants";
+import type React from "react";
+import { createContext, useCallback, useMemo, useReducer } from "react";
 
 const initialState: ModalState = {
   forgotPasswordModal: false,

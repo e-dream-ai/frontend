@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useKeyframes } from "@/api/keyframe/query/useKeyframes";
-import { Control, Controller, useWatch } from "react-hook-form";
-import { UpdateDreamFormValues } from "@/forms/dream-edit-form";
+import type { Control } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
+import type { UpdateDreamFormValues } from "@/forms/dream-edit-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faImage } from "@fortawesome/free-solid-svg-icons";
 import Select from "@/components/shared/select/select";
-import { PlacesType } from "react-tooltip";
+import type { PlacesType } from "react-tooltip";
 import { getKeyframeRoute } from "@infinidream/shared/utils/router.util";
 
 type KeyframeSelectProps = {

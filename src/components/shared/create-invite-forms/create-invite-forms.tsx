@@ -12,10 +12,12 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
+import type {
   InviteByEmailFormValues,
-  InviteByEmailSchema,
   InviteCustomCodeFormOutput,
+} from "@/schemas/invite.schema";
+import {
+  InviteByEmailSchema,
   InviteCustomCodeSchema,
 } from "@/schemas/invite.schema";
 import { useCreateInvite } from "@/api/invites/mutation/useCreateInvite";

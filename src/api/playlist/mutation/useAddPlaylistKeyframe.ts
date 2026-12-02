@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { AddPlaylistKeyframeFormValues } from "@/schemas/add-playlist-keyframe.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { AddPlaylistKeyframeFormValues } from "@/schemas/add-playlist-keyframe.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { invalidatePlaylistContents } from "@infinidream/shared/api/playlist/playlist.cache";
 

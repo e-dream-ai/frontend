@@ -21,10 +21,8 @@ import {
 import { useForm, Controller, FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useParams } from "react-router-dom";
-import {
-  playlistEditForm,
-  UpdatePlaylistFormOutput,
-} from "@/forms/playlist-edit-form";
+import type { UpdatePlaylistFormOutput } from "@/forms/playlist-edit-form";
+import { playlistEditForm } from "@/forms/playlist-edit-form";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { ItemCard } from "@/components/shared";
 import Restricted from "@/components/shared/restricted/restricted";
@@ -37,7 +35,7 @@ import {
 } from "@infinidream/shared/constants/permissions.constants";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { HandleChangeFile } from "@/types/media.types";
+import type { HandleChangeFile } from "@/types/media.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PlaylistPlay from "@infinidream/shared/icons/playlist-play";
 import {
@@ -80,8 +78,8 @@ import { useImage } from "@infinidream/shared/hooks/useImage";
 import { secondsToTimeFormat } from "@infinidream/shared/utils/video.utils";
 import { FilmstripGallery } from "@/components/shared/filmstrip-gallery/filmstrip-gallery";
 import PermissionContext from "@infinidream/shared/context/permission.context";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { PlaylistItem } from "@infinidream/shared/types/playlist.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { PlaylistItem } from "@infinidream/shared/types/playlist.types";
 import { PlaylistBrowseControls } from "./components/playlist-browse-controls";
 
 const SectionID = "playlist";

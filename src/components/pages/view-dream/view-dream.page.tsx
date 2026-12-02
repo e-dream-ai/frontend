@@ -34,8 +34,9 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import type { Id } from "react-toastify";
 import router from "@/routes/router";
-import { dreamEditForm, UpdateDreamFormOutput } from "@/forms/dream-edit-form";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import type { UpdateDreamFormOutput } from "@/forms/dream-edit-form";
+import { dreamEditForm } from "@/forms/dream-edit-form";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import {
   DreamVideoInput,
   DreamImageInput,
@@ -81,7 +82,7 @@ import { useProcessDream } from "@/api/dream/mutation/useProcessDream";
 import { useCreateDreamFromPrompt } from "@infinidream/shared/api/dream/mutation/useCreateDreamFromPrompt";
 import { useCancelDream } from "@/api/dream/mutation/useCancelDream";
 import { useGetDreamPreview } from "@/api/dream/mutation/useGetDreamPreview";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { useUpvoteDream } from "@/api/dream/mutation/useUpvoteDream";
 import { useDownvoteDream } from "@/api/dream/mutation/useDownvoteDream";
 import { useUnvoteDream } from "@/api/dream/mutation/useUnvoteDream";
@@ -106,8 +107,8 @@ import {
 import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
 import { PLAYLIST_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import PermissionContext from "@infinidream/shared/context/permission.context";
-import { Dream } from "@infinidream/shared/types/dream.types";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import Text from "@/components/shared/text/text";
 import { useModels } from "@infinidream/shared/api/model/query/useModels";
 import { estimateUnitCostUsd } from "@infinidream/shared/utils/model-cost.util";
@@ -285,7 +286,7 @@ const ViewDreamPage: React.FC = () => {
   }, [dream?.status, editMode]);
 
   useEffect(() => {
-    let intervalId: NodeJS.Timeout | null = null;
+    let intervalId: ReturnType<typeof setInterval> | null = null;
 
     if (
       dream &&
@@ -293,7 +294,7 @@ const ViewDreamPage: React.FC = () => {
       dream.status !== DreamStatusType.FAILED
     ) {
       intervalId = setInterval(() => {
-        refetch();
+        void refetch();
       }, 5000);
     }
 
@@ -590,7 +591,7 @@ const ViewDreamPage: React.FC = () => {
         return;
       }
     }
-    handleMutateVideoDream(data);
+    void handleMutateVideoDream(data);
   };
 
   const onError = (errors: unknown) => {
@@ -636,7 +637,7 @@ const ViewDreamPage: React.FC = () => {
       queryClient.setQueryData(dreamKeys.detail(newDream.uuid), response);
       closeModal();
       setEditingDreamUuid(newDream.uuid);
-      navigate(`${ROUTES.VIEW_DREAM}/${newDream.uuid}`);
+      void navigate(`${ROUTES.VIEW_DREAM}/${newDream.uuid}`);
     } catch {
       toast.error(t("page.view_dream.error_remixing_dream"));
     }
@@ -748,8 +749,8 @@ const ViewDreamPage: React.FC = () => {
         void queryClient.invalidateQueries({
           queryKey: getDreamProgressQueryKey(uuid),
         });
-        refetch();
-        queryClient.invalidateQueries({
+        void refetch();
+        void queryClient.invalidateQueries({
           queryKey: userKeys.detail(user?.uuid),
         });
         closeModal();
@@ -784,7 +785,7 @@ const ViewDreamPage: React.FC = () => {
             ? `${t("page.view_dream.dream_stale_state_cleared")}`
             : `${t("page.view_dream.dream_job_already_finished")}`,
         );
-        refetch();
+        void refetch();
         return;
       }
 
@@ -806,7 +807,7 @@ const ViewDreamPage: React.FC = () => {
               : oldData,
         );
       } else {
-        refetch();
+        void refetch();
       }
     } catch {
       toast.error(`${t("page.view_dream.error_cancelling_dream")}`);
@@ -819,7 +820,7 @@ const ViewDreamPage: React.FC = () => {
         if (response.success) {
           toast.success(`${t("page.view_dream.dream_deleted_successfully")}`);
           closeModal();
-          router.navigate(ROUTES.MY_DREAMS);
+          void router.navigate(ROUTES.MY_DREAMS);
         } else {
           toast.error(
             `${t("page.view_dream.error_deleting_dream")} ${response.message}`,

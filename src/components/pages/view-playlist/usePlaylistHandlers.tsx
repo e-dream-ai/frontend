@@ -1,27 +1,31 @@
 import queryClient from "@infinidream/shared/api/query-client";
-import {
-  playlistEditForm,
+import type {
   UpdatePlaylistFormOutput,
   UpdatePlaylistFormValues,
 } from "@/forms/playlist-edit-form";
+import { playlistEditForm } from "@/forms/playlist-edit-form";
 import { useUpdatePlaylist } from "@infinidream/shared/api/playlist/mutation/useUpdatePlaylist";
 import { toast } from "react-toastify";
-import { SetStateAction, useMemo } from "react";
+import type { SetStateAction } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { UseFormReset } from "react-hook-form";
+import type { UseFormReset } from "react-hook-form";
 import { useUpdateThumbnailPlaylist } from "@/api/playlist/mutation/useUpdateThumbnailPlaylist";
-import { MultiMediaState } from "@/types/media.types";
+import type { MultiMediaState } from "@/types/media.types";
 import { TOAST_DEFAULT_CONFIG } from "@/constants/toast.constants";
-import { ItemOrder, SetItemOrder } from "@infinidream/shared/types/dnd.types";
+import type {
+  ItemOrder,
+  SetItemOrder,
+} from "@infinidream/shared/types/dnd.types";
 import { getOrderedItemsPlaylistRequest } from "@/utils/playlist.util";
 import { useOrderPlaylist } from "@infinidream/shared/api/playlist/mutation/useOrderPlaylist";
 import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
 import { useDeletePlaylistKeyframe } from "@/api/playlist/mutation/useDeletePlaylistKeyframe";
-import {
+import type {
   Playlist,
   PlaylistItem,
 } from "@infinidream/shared/types/playlist.types";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { useDeletePlaylist } from "@/api/playlist/mutation/useDeletePlaylist";
 import router from "@/routes/router";
 import {
@@ -293,7 +297,7 @@ export const usePlaylistHandlers = ({
             `${t("page.view_playlist.playlist_deleted_successfully")}`,
           );
           onHideConfirmDeleteModal();
-          router.navigate(ROUTES.FEED);
+          void router.navigate(ROUTES.FEED);
         } else {
           toast.error(
             `${t("page.view_playlist.error_deleting_playlist")} ${
@@ -318,7 +322,7 @@ export const usePlaylistHandlers = ({
       playlistName: String(playlist?.name ?? ""),
     }).toString();
 
-    router.navigate(
+    void router.navigate(
       `${FULL_CREATE_ROUTES.ADD_ITEM_TO_PLAYLIST}?${queryParams}`,
     );
   };
@@ -329,7 +333,7 @@ export const usePlaylistHandlers = ({
       playlistName: String(playlist?.name ?? ""),
     }).toString();
 
-    router.navigate(
+    void router.navigate(
       `${FULL_CREATE_ROUTES.ADD_KEYFRAME_TO_PLAYLIST}?${queryParams}`,
     );
   };

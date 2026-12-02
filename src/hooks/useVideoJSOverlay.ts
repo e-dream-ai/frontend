@@ -132,7 +132,7 @@ export const useVideoJSOverlay = (getHost: () => HTMLElement | null) => {
 
         if (duration) {
           setTimeout(() => {
-            hideOverlay(id);
+            void hideOverlay(id);
           }, duration);
         }
 

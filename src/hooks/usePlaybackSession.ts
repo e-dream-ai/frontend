@@ -5,7 +5,7 @@ import { useDesktopClient } from "@/hooks/useDesktopClient";
 import { usePlaybackPresence } from "@infinidream/shared/hooks/usePlaybackPresence";
 import { useSocket } from "@infinidream/shared/hooks/useSocket";
 import { useWebClient } from "@/hooks/useWebClient";
-import { RemoteControlEvent } from "@infinidream/shared/types/remote-control.types";
+import type { RemoteControlEvent } from "@infinidream/shared/types/remote-control.types";
 import { usePlaybackMetrics } from "@/hooks/usePlaybackMetrics";
 
 export const usePlaybackSession = () => {

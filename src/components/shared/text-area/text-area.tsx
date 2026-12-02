@@ -1,10 +1,6 @@
-import React, {
-  KeyboardEventHandler,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-} from "react";
+import type { KeyboardEventHandler } from "react";
+import type React from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef } from "react";
 import {
   StyledTextArea,
   DisabledTextArea,
@@ -15,9 +11,12 @@ import {
   TextAreaRow,
 } from "./text-area.styled";
 import { Anchor } from "..";
-import Linkify from "react-linkify";
+import LinkifyImport from "react-linkify";
+import { cjsDefault } from "@/utils/cjs-default.util";
 import { Tooltip } from "react-tooltip";
 import { useFormContext } from "react-hook-form";
+
+const Linkify = cjsDefault(LinkifyImport);
 
 export type TextAreaProps = React.ComponentProps<"textarea"> & {
   // linkify boolean to show links

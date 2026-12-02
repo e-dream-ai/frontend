@@ -1,5 +1,6 @@
-import { Sizes } from "@infinidream/shared/types/sizes.types";
-import { useState, ImgHTMLAttributes, useCallback } from "react";
+import type { Sizes } from "@infinidream/shared/types/sizes.types";
+import type { ImgHTMLAttributes } from "react";
+import { useState, useCallback } from "react";
 import {
   ImageSkeleton,
   StyledErrorContainer,

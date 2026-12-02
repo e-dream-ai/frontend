@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReports } from "@/api/report/query/useReports";
 import { Anchor, AnchorLink, Button, Column, Row } from "@/components/shared";
@@ -6,7 +7,7 @@ import { Paginate } from "@/components/shared/paginate/paginate";
 import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import Text from "@/components/shared/text/text";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
-import { Report } from "@infinidream/shared/types/report.types";
+import type { Report } from "@infinidream/shared/types/report.types";
 import { Ul, Li } from "@/components/shared/list/list.styled";
 import { useTheme } from "styled-components";
 import useHighlight from "@/hooks/useHighlight";

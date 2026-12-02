@@ -1,4 +1,5 @@
-import { ReactElement, Fragment } from "react";
+import type { ReactElement } from "react";
+import { Fragment } from "react";
 import { AnchorLink } from "@/components/shared";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { useAuth } from "@infinidream/shared/hooks/useAuth";

@@ -1,4 +1,4 @@
-import { FileState } from "@infinidream/shared/constants/file.constants";
+import type { FileState } from "@infinidream/shared/constants/file.constants";
 import { generateFileState } from "@infinidream/shared/utils/file-uploader.util";
 
 export const bytesToMegabytes = (bytes: number) => {

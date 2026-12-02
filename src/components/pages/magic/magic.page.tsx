@@ -11,7 +11,7 @@ import {
   OtpInput,
   Row,
 } from "@/components/shared";
-import { OtpInputHandle } from "@/components/shared/otp-input/otp-input";
+import type { OtpInputHandle } from "@/components/shared/otp-input/otp-input";
 import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -20,15 +20,13 @@ import { RotateCw } from "lucide-react";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { AuthActionsRow, ResendButton, ResendIcon } from "./magic.styled";
 import useMagic from "@/api/auth/useMagic";
-import MagicSchema, { MagicFormValues } from "@/schemas/magic.schema";
+import type { MagicFormValues } from "@/schemas/magic.schema";
+import MagicSchema from "@/schemas/magic.schema";
 import { useLocation, Navigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import {
-  AuthErrorInfo,
-  classifyAuthError,
-  extractAuthError,
-} from "@/utils/auth-error.util";
+import type { AuthErrorInfo } from "@/utils/auth-error.util";
+import { classifyAuthError, extractAuthError } from "@/utils/auth-error.util";
 import { useCountdown } from "@/hooks/useCountdown";
 
 const SECTION_ID = "magic";
@@ -102,8 +100,8 @@ export const MagicPage: React.FC = () => {
               })}.`,
             );
             reset();
-            if (isEmailVerification) router.navigate(ROUTES.HELP);
-            else if (!readReturnTo()) router.navigate(ROUTES.PLAYLISTS);
+            if (isEmailVerification) void router.navigate(ROUTES.HELP);
+            else if (!readReturnTo()) void router.navigate(ROUTES.PLAYLISTS);
           } else {
             presentError(response.errorCode, response.retryAfterSeconds);
           }
@@ -157,7 +155,7 @@ export const MagicPage: React.FC = () => {
   };
 
   const handleStartOver = () => {
-    router.navigate(isEmailVerification ? ROUTES.SIGNUP : ROUTES.SIGNIN);
+    void router.navigate(isEmailVerification ? ROUTES.SIGNUP : ROUTES.SIGNIN);
   };
 
   useEffect(() => {

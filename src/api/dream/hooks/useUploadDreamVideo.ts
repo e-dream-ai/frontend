@@ -1,15 +1,16 @@
 import { useEffect, useCallback, useReducer } from "react";
 import axios from "axios";
 import { useGlobalMutationLoading } from "@/hooks/useGlobalMutationLoading";
-import { toast, Id as ToastId } from "react-toastify";
+import type { Id as ToastId } from "react-toastify";
+import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import {
+import type {
   Dream,
-  DreamFileType,
   MultipartUpload,
   MultipartUploadRequest,
   RefreshMultipartUpload,
 } from "@infinidream/shared/types/dream.types";
+import { DreamFileType } from "@infinidream/shared/types/dream.types";
 import {
   getFileExtension,
   getFileNameWithoutExtension,
@@ -20,7 +21,7 @@ import { useUploadFilePart } from "../mutation/useUploadFilePart";
 import { MULTIPART_FILE_PART_SIZE } from "@/constants/modal.constants";
 import router from "@/routes/router";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
-import {
+import type {
   CompleteMultipartUploadFormValues,
   CompletedPart,
   CreateMultipartUploadFormValues,
@@ -28,10 +29,10 @@ import {
 } from "@infinidream/shared/schemas/multipart-upload";
 import { useAbortMultipartUpload } from "../mutation/useAbortMultipartUpload";
 import { useRefreshMultipartUploadUrl } from "../mutation/useRefreshMultipartUploadUrl";
-import { UseMutationResult } from "@tanstack/react-query";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { TFunction } from "i18next";
-import { CreateDreamFormOutput } from "@/schemas/dream.schema";
+import type { UseMutationResult } from "@tanstack/react-query";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { TFunction } from "i18next";
+import type { CreateDreamFormOutput } from "@/schemas/dream.schema";
 import { encodeImageForUpload } from "@infinidream/shared/utils/image-encode/image-encode";
 
 export type AsyncMutationProps = {
@@ -455,7 +456,7 @@ const completeMultipartUpload = async ({
     resetStates(toastId);
     if (navigateToDream && dream?.uuid) {
       // Navigate to the dream view page
-      router.navigate(`${ROUTES.VIEW_DREAM}/${dream.uuid}`);
+      void router.navigate(`${ROUTES.VIEW_DREAM}/${dream.uuid}`);
     }
   } catch {
     // Handle potential errors from the mutation or other operations

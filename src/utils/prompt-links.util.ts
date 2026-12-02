@@ -42,7 +42,7 @@ export const findPromptUuidLinks = (doc: string): PromptUuidLink[] => {
   let match: RegExpExecArray | null;
 
   while ((match = stringLiterals.exec(doc)) !== null) {
-    const [, content, colon] = match;
+    const [, content = "", colon] = match;
     const uuid = content.trim();
 
     if (isUuid(uuid)) {

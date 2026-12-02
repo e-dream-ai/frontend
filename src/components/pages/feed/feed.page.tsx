@@ -7,11 +7,11 @@ import { Section } from "@/components/shared/section/section";
 import { useTranslation } from "react-i18next";
 import { FEED_FILTERS, getFeedFilterData } from "@/constants/feed.constants";
 import { useEffect, useMemo, useState } from "react";
-import { FeedItemFilterType, FeedItemType } from "@/types/feed.types";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { FeedItemFilterType, FeedItemType } from "@/types/feed.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import Text from "@/components/shared/text/text";
 import { ROLES } from "@infinidream/shared/constants/role.constants";
-import { RoleType } from "@infinidream/shared/types/role.types";
+import type { RoleType } from "@infinidream/shared/types/role.types";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
 import InfiniteScroll from "react-infinite-scroll-component";
@@ -190,7 +190,7 @@ export const FeedPage: React.FC = () => {
               dataLength={feedPagesLength}
               next={() => {
                 if (!isFetchingNextPage) {
-                  fetchNextFeedPage();
+                  void fetchNextFeedPage();
                 }
               }}
               hasMore={hasNextFeedPage ?? false}

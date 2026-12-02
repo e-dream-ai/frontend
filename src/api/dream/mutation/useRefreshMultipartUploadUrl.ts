@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { RefreshMultipartUpload } from "@infinidream/shared/types/dream.types";
-import { CancelTokenSource } from "axios";
-import { RefreshMultipartUploadUrlFormValues } from "@infinidream/shared/schemas/multipart-upload";
+import type { RefreshMultipartUpload } from "@infinidream/shared/types/dream.types";
+import type { CancelTokenSource } from "axios";
+import type { RefreshMultipartUploadUrlFormValues } from "@infinidream/shared/schemas/multipart-upload";
 
 export const REFRESH_MULTIPART_UPLOAD_URL_MUTATION_KEY =
   "refreshMultipartUploadUrl";

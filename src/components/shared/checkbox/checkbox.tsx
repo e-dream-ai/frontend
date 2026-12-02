@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { InputError, InputGroup } from "../input/input.styled";
 import {
   CheckboxContainer,

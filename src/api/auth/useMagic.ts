@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { MagicFormValues } from "@/schemas/magic.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { MagicFormValues } from "@/schemas/magic.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { MagicLoginFormValues } from "@/schemas/login.schema";
+import type { MagicLoginFormValues } from "@/schemas/login.schema";
 
 export const MAGIC_MUTATION_KEY = "magic";
 

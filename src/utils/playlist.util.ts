@@ -1,7 +1,10 @@
-import { PlaylistApiResponse } from "@/schemas/playlist.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { ItemOrder, SetItemOrder } from "@infinidream/shared/types/dnd.types";
-import {
+import type { PlaylistApiResponse } from "@/schemas/playlist.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type {
+  ItemOrder,
+  SetItemOrder,
+} from "@infinidream/shared/types/dnd.types";
+import type {
   Playlist,
   PlaylistItem,
 } from "@infinidream/shared/types/playlist.types";
@@ -23,8 +26,13 @@ export const getOrderedItemsPlaylistRequest = ({
     return items;
   }
 
+  const itemToMove = items[dropItem.currentIndex];
+  if (!itemToMove) {
+    return items;
+  }
+
   // Remove the item from the current position
-  const itemToMove = items.splice(dropItem.currentIndex, 1)[0];
+  items.splice(dropItem.currentIndex, 1);
 
   // Insert the item at the new position
   items.splice(dropItem.newIndex, 0, itemToMove);

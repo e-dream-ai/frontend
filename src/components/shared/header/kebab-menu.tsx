@@ -11,7 +11,7 @@ import { Menu, MenuItem } from "@/components/shared/menu/menu";
 import { useTranslation } from "react-i18next";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { joinPaths } from "@infinidream/shared/utils/router.util";
 import { VoidFunction } from "@infinidream/shared/utils/function.util";
 import usePermission from "@infinidream/shared/hooks/usePermission";

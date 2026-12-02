@@ -16,13 +16,13 @@ import { useImage } from "@infinidream/shared/hooks/useImage";
 import { getUserNameOrEmail } from "@/utils/user.util";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import { FeedItemFilterType, UserFeedType } from "@/types/feed.types";
+import type { FeedItemFilterType, UserFeedType } from "@/types/feed.types";
 import UserVotedDreams from "@/components/shared/user-dreams/user-voted-dreams";
-import { VoteType } from "@/types/vote.types";
+import type { VoteType } from "@/types/vote.types";
 import { useUserFeedFilter } from "./useUserFeedFilter";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 
 const SECTION_ID = "user-feed";
 

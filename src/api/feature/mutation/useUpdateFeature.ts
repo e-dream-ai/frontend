@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { Feature } from "@/types/feature.types";
-import { UpdateFeatureRequestValues } from "@/schemas/feature.schema";
+import type { Feature } from "@/types/feature.types";
+import type { UpdateFeatureRequestValues } from "@/schemas/feature.schema";
 import { FEATURES_QUERY_KEY } from "../query/useFeatures";
 
 export const UPDATE_FEATURE_MUTATION_KEY = "updateFeature";
@@ -31,7 +31,7 @@ export const useUpdateFeature = () => {
     mutationKey: [UPDATE_FEATURE_MUTATION_KEY],
     onSuccess: () => {
       // Invalidate and refetch the 'invites' query
-      queryClient.invalidateQueries({ queryKey: [FEATURES_QUERY_KEY] });
+      void queryClient.invalidateQueries({ queryKey: [FEATURES_QUERY_KEY] });
     },
   });
 };

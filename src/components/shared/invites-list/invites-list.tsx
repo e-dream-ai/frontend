@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useInvites } from "@/api/invites/query/useInvites";
 import { Button, Column, Row } from "@/components/shared";
@@ -6,7 +7,7 @@ import { Paginate } from "@/components/shared/paginate/paginate";
 import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import Text from "@/components/shared/text/text";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
-import { Invite } from "@infinidream/shared/types/invite.types";
+import type { Invite } from "@infinidream/shared/types/invite.types";
 import { useInvalidateInvite } from "@/api/invites/mutation/useInvalidateInvite";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

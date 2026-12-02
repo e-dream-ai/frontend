@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { isDreamPlayable } from "./dream.util";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import {
-  Dream,
   DreamMediaType,
   DreamStatusType,
 } from "@infinidream/shared/types/dream.types";

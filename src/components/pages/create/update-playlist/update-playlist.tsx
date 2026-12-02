@@ -23,10 +23,8 @@ import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
 } from "@infinidream/shared/utils/file-uploader.util";
-import {
-  UpdateVideoPlaylistFormOutput,
-  UpdateVideoPlaylistSchema,
-} from "@/schemas/update-video-playlist.schema";
+import type { UpdateVideoPlaylistFormOutput } from "@/schemas/update-video-playlist.schema";
+import { UpdateVideoPlaylistSchema } from "@/schemas/update-video-playlist.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, Controller } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -83,7 +81,7 @@ export const UpdatePlaylist: React.FC = () => {
         dreamValues,
         existingItems: playlist?.items,
       });
-      router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlistUUID}`);
+      void router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlistUUID}`);
     } catch {
       toast.error(t("components.update_playlist.error_updating_playlist"));
     }

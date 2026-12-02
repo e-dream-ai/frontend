@@ -1,5 +1,5 @@
 import { Row, Text } from "@/components/shared";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { useTranslation } from "react-i18next";
 import UserCard, { UserCardList } from "../user-card/user-card";
 

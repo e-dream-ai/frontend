@@ -1,15 +1,12 @@
 import { DEVICES } from "@/constants/devices.constants";
 import styled, { css } from "styled-components";
-import {
-  display,
+import type {
   DisplayProps,
-  order,
   OrderProps,
-  flexbox,
   FlexboxProps,
   SpaceProps,
-  space,
 } from "styled-system";
+import { display, order, flexbox, space } from "styled-system";
 import { Link, NavLink } from "react-router-dom";
 
 const StyledHeader = styled.header<FlexboxProps & { $isScrolled?: boolean }>`

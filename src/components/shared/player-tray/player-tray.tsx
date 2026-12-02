@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import styled, { keyframes } from "styled-components";
 import { Row, Text } from "@/components/shared";
 import { useTranslation } from "react-i18next";
@@ -56,7 +57,7 @@ export const PlayerTray: React.FC = () => {
   const [isHidden, setIsHidden] = useState<boolean>(false);
 
   const navigateToRemoteControl = (): void => {
-    navigate(ROUTES.REMOTE_CONTROL);
+    void navigate(ROUTES.REMOTE_CONTROL);
   };
 
   const title = currentDream?.name ?? t("components.current_dream.title");

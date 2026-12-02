@@ -1,6 +1,6 @@
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { Navigate } from "react-router-dom";
-import { RoleType } from "@infinidream/shared/types/role.types";
+import type { RoleType } from "@infinidream/shared/types/role.types";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { RouteLoader } from "@infinidream/shared/components/route-loader/route-loader";
 

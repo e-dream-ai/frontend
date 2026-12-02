@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import type React from "react";
+import { useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -7,10 +8,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGears, faTimes } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "@/components/shared";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
-import {
-  Playlist,
-  parseEnhancePlaylistPrompt,
-} from "@infinidream/shared/types/playlist.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import { parseEnhancePlaylistPrompt } from "@infinidream/shared/types/playlist.types";
 import { useRunPlaylist } from "@infinidream/shared/api/playlist/mutation/useRunPlaylist";
 import { useCancelPlaylist } from "@/api/playlist/mutation/useCancelPlaylist";
 import {

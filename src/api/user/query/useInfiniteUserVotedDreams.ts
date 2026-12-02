@@ -2,10 +2,10 @@ import { usePagedInfiniteQuery } from "@infinidream/shared/api/shared/pagination
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { Dream } from "@infinidream/shared/types/dream.types";
-import { VoteType } from "@/types/vote.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { VoteType } from "@/types/vote.types";
 
 export const USER_INFINITE_VOTED_DREAMS_QUERY_KEY =
   "getInfiniteUserVotedDreams";

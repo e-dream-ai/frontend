@@ -66,7 +66,10 @@ export const CreatePage: React.FC = () => {
       FULL_CREATE_ROUTES.ADD_ITEM_TO_PLAYLIST,
       FULL_CREATE_ROUTES.ADD_KEYFRAME_TO_PLAYLIST,
     ];
-    navigate(paths[index]);
+    const path = paths[index];
+    if (path) {
+      void navigate(path);
+    }
   };
 
   return (

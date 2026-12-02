@@ -1,12 +1,6 @@
 import styled from "styled-components";
-import {
-  ColorProps,
-  SpaceProps,
-  TypographyProps,
-  color,
-  space,
-  typography,
-} from "styled-system";
+import type { ColorProps, SpaceProps, TypographyProps } from "styled-system";
+import { color, space, typography } from "styled-system";
 
 export const Text = styled.span<TypographyProps & SpaceProps & ColorProps>`
   ${space}

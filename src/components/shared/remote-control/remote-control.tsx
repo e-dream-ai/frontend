@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useState } from "react";
+import type React from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   REMOTE_CONTROLS,
   NEW_REMOTE_CONTROL_EVENT,
@@ -29,7 +30,7 @@ import {
 } from "./remote-control.styled";
 import { onNewRemoteControlEvent } from "@infinidream/shared/utils/socket.util";
 import useSocketEventListener from "@infinidream/shared/hooks/useSocketEventListener";
-import {
+import type {
   RemoteControlEvent,
   RemoteControlEventData,
 } from "@infinidream/shared/types/remote-control.types";

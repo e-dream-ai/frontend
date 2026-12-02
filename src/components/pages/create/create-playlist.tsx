@@ -22,9 +22,8 @@ import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import router from "@/routes/router";
-import CreatePlaylistSchema, {
-  CreatePlaylistFormValues,
-} from "@infinidream/shared/schemas/create-playlist.schema";
+import type { CreatePlaylistFormValues } from "@infinidream/shared/schemas/create-playlist.schema";
+import CreatePlaylistSchema from "@infinidream/shared/schemas/create-playlist.schema";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
@@ -88,7 +87,7 @@ export const CreatePlaylist: React.FC = () => {
         },
       });
     }
-    router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlist.uuid}`);
+    void router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlist.uuid}`);
   };
 
   return (

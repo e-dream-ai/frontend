@@ -49,7 +49,7 @@ export const DeleteAccount = () => {
     await queryClient.cancelQueries();
     await logout({ callFetchLogout: false });
     queryClient.clear();
-    navigate(ROUTES.ROOT, { replace: true });
+    void navigate(ROUTES.ROOT, { replace: true });
     toast.success(t("page.profile.delete_account.success"));
   };
 

@@ -7,9 +7,8 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import ConfirmForgotPasswordSchema, {
-  ConfirmForgotPasswordFormValues,
-} from "@/schemas/confirm-forgot-password.schema";
+import type { ConfirmForgotPasswordFormValues } from "@/schemas/confirm-forgot-password.schema";
+import ConfirmForgotPasswordSchema from "@/schemas/confirm-forgot-password.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleRight, faKey, faLock } from "@fortawesome/free-solid-svg-icons";
 
@@ -38,7 +37,7 @@ export const ConfirmForgotPassword: React.FC = () => {
             toast.success(
               t("page.confirm_forgot_password.password_change_successfully"),
             );
-            navigate(ROUTES.ROOT);
+            void navigate(ROUTES.ROOT);
           } else {
             toast.error(
               `${t("page.confirm_forgot_password.error_changing_password")} ${

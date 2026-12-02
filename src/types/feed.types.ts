@@ -1,6 +1,6 @@
-import { User } from "@infinidream/shared/types/auth.types";
-import { Dream } from "@infinidream/shared/types/dream.types";
-import { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
 
 export enum FeedItemFilter {
   ALL = "all",

@@ -1,9 +1,11 @@
 import type { JobStage } from "@infinidream/shared/types/job-progress.types";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import {
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type {
   Dream,
-  DreamMediaType,
   DreamProcessingPhase,
+} from "@infinidream/shared/types/dream.types";
+import {
+  DreamMediaType,
   DreamStatusType,
 } from "@infinidream/shared/types/dream.types";
 

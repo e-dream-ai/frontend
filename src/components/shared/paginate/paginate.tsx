@@ -1,8 +1,9 @@
 import { DEVICES } from "@/constants/devices.constants";
-import ReactPaginate from "react-paginate";
+import ReactPaginateImport from "react-paginate";
+import { cjsDefault } from "@/utils/cjs-default.util";
 import styled from "styled-components";
 
-export const Paginate = styled(ReactPaginate)`
+export const Paginate = styled(cjsDefault(ReactPaginateImport))`
   display: inline-flex;
   margin: 0;
   margin-top: 1rem;

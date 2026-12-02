@@ -1,12 +1,12 @@
 import styled, { css, keyframes } from "styled-components";
-import { Sizes } from "@infinidream/shared/types/sizes.types";
+import type { Sizes } from "@infinidream/shared/types/sizes.types";
 import { Link } from "react-router-dom";
 import { DEVICES } from "@/constants/devices.constants";
 import Text from "@/components/shared/text/text";
 import { Button } from "@infinidream/shared/components/button/button";
-import { HighlightPosition } from "@/types/item-card.types";
-import { ItemType } from "./item-card";
-import { DreamStatusBadgeTone } from "@/utils/dream.util";
+import type { HighlightPosition } from "@/types/item-card.types";
+import type { ItemType } from "./item-card";
+import type { DreamStatusBadgeTone } from "@/utils/dream.util";
 
 const ItemCardSizes = {
   sm: css``,

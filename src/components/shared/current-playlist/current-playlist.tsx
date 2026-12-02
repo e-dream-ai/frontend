@@ -32,12 +32,12 @@ export const CurrentPlaylist = () => {
       event: REMOTE_CONTROLS.RESET_PLAYLIST.event,
     });
 
-    refreshCurrentPlaylist();
+    void refreshCurrentPlaylist();
   };
 
   // update current playlist on component mount
   useEffect(() => {
-    refreshCurrentPlaylist();
+    void refreshCurrentPlaylist();
   }, [refreshCurrentPlaylist]);
 
   return (

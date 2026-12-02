@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { UpdateReportRequestValues } from "@/schemas/update-report.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Report } from "@infinidream/shared/types/report.types";
+import type { UpdateReportRequestValues } from "@/schemas/update-report.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Report } from "@infinidream/shared/types/report.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import queryClient from "@infinidream/shared/api/query-client";
 import { REPORTS_QUERY_KEY } from "../query/useReports";
@@ -32,7 +32,7 @@ export const useUpdateReport = () => {
     mutationKey: [UPDATE_REPORT_MUTATION_KEY],
     onSuccess: () => {
       // Invalidate and refetch the 'reports' query
-      queryClient.invalidateQueries({ queryKey: [REPORTS_QUERY_KEY] });
+      void queryClient.invalidateQueries({ queryKey: [REPORTS_QUERY_KEY] });
     },
   });
 };

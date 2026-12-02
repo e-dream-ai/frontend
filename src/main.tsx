@@ -8,12 +8,14 @@ import { StyledProvider } from "@infinidream/shared/styles/styled-provider";
 import { startTelemetry } from "@infinidream/shared/telemetry/telemetry";
 import { clearLegacyStorage } from "@/utils/legacy-storage.util";
 import { captureReturnTo } from "@/utils/return-to.util";
+import { reloadOnStaleChunk } from "@/utils/stale-chunk.util";
 import strings from "./i18n/en.json";
 import { TELEMETRY_KEYS, configureSharedFromEnv } from "./shared-config";
 
 configureSharedFromEnv();
 clearLegacyStorage();
 captureReturnTo();
+reloadOnStaleChunk();
 initI18n(strings);
 
 enableDragDropTouch(undefined, undefined, {

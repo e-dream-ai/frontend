@@ -3,9 +3,9 @@ import {
   ContentType,
   getRequestHeaders,
 } from "@infinidream/shared/constants/auth.constants";
-import { CreateReportFormRequest } from "@/schemas/create-report.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Report } from "@infinidream/shared/types/report.types";
+import type { CreateReportFormRequest } from "@/schemas/create-report.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Report } from "@infinidream/shared/types/report.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CREATE_REPORT_MUTATION_KEY = "createReport";

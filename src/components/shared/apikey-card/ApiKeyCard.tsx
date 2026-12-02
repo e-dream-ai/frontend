@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useTheme } from "styled-components";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { Button, Column, Row, Text } from "@/components/shared";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {

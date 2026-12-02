@@ -8,19 +8,19 @@ import { faPlus, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "styled-components";
 import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
 import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
-import { Dream } from "@infinidream/shared/types/dream.types";
-import {
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type {
   Playlist,
   PlaylistItem,
 } from "@infinidream/shared/types/playlist.types";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import queryClient from "@infinidream/shared/api/query-client";
-import { ClickEvent, EventHandler } from "@szhsin/react-menu";
+import type { ClickEvent, EventHandler } from "@szhsin/react-menu";
 import { Tooltip } from "react-tooltip";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { Button } from "@infinidream/shared/components/button/button";
 import { PLAYLIST_REFERENCES_QUERY_KEY } from "@/api/playlist/query/usePlaylistReferences";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
@@ -202,12 +202,12 @@ const PlaylistMenuItem = ({
          * Refetch queries
          */
         if (type === "dream") {
-          queryClient.refetchQueries({
+          void queryClient.refetchQueries({
             queryKey: dreamKeys.detail(targetItem?.uuid),
           });
         } else {
           // Refetch playlist references
-          queryClient.refetchQueries({
+          void queryClient.refetchQueries({
             queryKey: [PLAYLIST_REFERENCES_QUERY_KEY, targetItem?.uuid],
           });
         }
@@ -241,12 +241,12 @@ const PlaylistMenuItem = ({
          * Refetch queries
          */
         if (type === "dream") {
-          queryClient.refetchQueries({
+          void queryClient.refetchQueries({
             queryKey: dreamKeys.detail(targetItem?.uuid),
           });
         } else {
           // Refetch playlist references
-          queryClient.refetchQueries({
+          void queryClient.refetchQueries({
             queryKey: [PLAYLIST_REFERENCES_QUERY_KEY, targetItem?.uuid],
           });
         }

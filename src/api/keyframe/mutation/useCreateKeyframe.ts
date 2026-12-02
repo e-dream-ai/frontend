@@ -3,9 +3,9 @@ import {
   ContentType,
   getRequestHeaders,
 } from "@infinidream/shared/constants/auth.constants";
-import { CreateKeyframeFormRequest } from "@/schemas/create-keyframe.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import type { CreateKeyframeFormRequest } from "@/schemas/create-keyframe.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Keyframe } from "@infinidream/shared/types/keyframe.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CREATE_KEYFRAME_MUTATION_KEY = "createKeyframe";

@@ -5,7 +5,7 @@ import { Section } from "@/components/shared/section/section";
 import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import { AuthAlert, AuthAlertActionLink, AuthCard } from "@/components/shared";
@@ -13,11 +13,8 @@ import { useCallback, useEffect, useState } from "react";
 import useAuthenticate from "@/api/auth/useAuthenticate";
 import { Navigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import {
-  AuthErrorInfo,
-  classifyAuthError,
-  extractAuthError,
-} from "@/utils/auth-error.util";
+import type { AuthErrorInfo } from "@/utils/auth-error.util";
+import { classifyAuthError, extractAuthError } from "@/utils/auth-error.util";
 import { VerifyingBlock } from "./authenticate.styled";
 
 const SECTION_ID = "authenticate";
@@ -45,7 +42,7 @@ export const AuthenticatePage: React.FC = () => {
                 username: user.name ?? user.email,
               })}.`,
             );
-            if (!readReturnTo()) router.navigate(ROUTES.PLAYLISTS);
+            if (!readReturnTo()) void router.navigate(ROUTES.PLAYLISTS);
           } else {
             setAuthError(
               classifyAuthError(data.errorCode, data.retryAfterSeconds),

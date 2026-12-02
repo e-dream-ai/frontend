@@ -5,10 +5,10 @@ import {
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { RoleType } from "@infinidream/shared/types/role.types";
+import type { RoleType } from "@infinidream/shared/types/role.types";
 
 export const USERS_INFINITE_QUERY_KEY = "getInfiniteUsers";
 

@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { DesktopClientProvider } from "@/context/desktop-client.context";
 import { VideoJSProvider } from "@/context/video-js.context";
 import { WebClientProvider } from "@/context/web-client.context";

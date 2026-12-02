@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Role } from "@infinidream/shared/types/auth.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Role } from "@infinidream/shared/types/auth.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const ROLES_QUERY_KEY = "getRoles";

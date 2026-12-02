@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import usePermission from "@infinidream/shared/hooks/usePermission";
 import React from "react";
-import { Permission } from "@infinidream/shared/types/role.types";
+import type { Permission } from "@infinidream/shared/types/role.types";
 
 type Props = {
   to: Permission;

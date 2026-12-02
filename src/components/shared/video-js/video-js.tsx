@@ -1,5 +1,6 @@
 import { useVideoJs } from "@/hooks/useVideoJS";
-import { FC, memo, useEffect, useRef } from "react";
+import type { FC } from "react";
+import { memo, useEffect, useRef } from "react";
 import {
   Controls,
   FullscreenButton,

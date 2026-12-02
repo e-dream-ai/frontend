@@ -3,24 +3,17 @@ import { PlaylistProgressOverlay } from "@infinidream/shared/components/dream-pr
 import type { PlaylistProgress as PlaylistProgressData } from "@infinidream/shared/types/job-progress.types";
 import { DND_ACTIONS, DND_METADATA } from "@/constants/dnd.constants";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
-import {
-  useMemo,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  memo,
-  MouseEventHandler,
-} from "react";
+import type { MouseEventHandler } from "react";
+import { useMemo, useCallback, useEffect, useRef, useState, memo } from "react";
 import { useTranslation } from "react-i18next";
-import { SetItemOrder } from "@infinidream/shared/types/dnd.types";
+import type { SetItemOrder } from "@infinidream/shared/types/dnd.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import {
-  Dream,
   DreamMediaType,
   DreamStatusType,
 } from "@infinidream/shared/types/dream.types";
-import { Playlist } from "@infinidream/shared/types/playlist.types";
-import { Sizes } from "@infinidream/shared/types/sizes.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { Sizes } from "@infinidream/shared/types/sizes.types";
 import { Button } from "@infinidream/shared/components/button/button";
 import { Column, Row } from "@infinidream/shared/components/row/row";
 import {
@@ -41,6 +34,7 @@ import {
   UsernameText,
 } from "./item-card.styled";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import {
   faAnglesDown,
   faAnglesUp,
@@ -57,7 +51,6 @@ import {
   faPlay,
   faWandMagicSparkles,
   faXmark,
-  IconDefinition,
 } from "@fortawesome/free-solid-svg-icons";
 import { getUserName } from "@/utils/user.util";
 import { useTheme } from "styled-components";
@@ -70,20 +63,17 @@ import useSocket from "@infinidream/shared/hooks/useSocket";
 import { useDesktopPresence } from "@infinidream/shared/hooks/useDesktopPresence";
 import { useImage } from "@infinidream/shared/hooks/useImage";
 import { useItemCardListState } from "../item-card-list/item-card-list";
-import { HighlightPosition } from "@/types/item-card.types";
-import { Keyframe } from "@infinidream/shared/types/keyframe.types";
-import { VirtualPlaylist } from "@/types/feed.types";
+import type { HighlightPosition } from "@/types/item-card.types";
+import type { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import type { VirtualPlaylist } from "@/types/feed.types";
 import Text from "../text/text";
 import {
   getVirtualPlaylistThumbnailDreams,
   shouldVirtualPlaylistDisplayDots,
 } from "@/utils/virtual-playlist.util";
 import { ItemCardImage } from "./item-card-image";
-import {
-  DreamStatusBadgeTone,
-  getDreamStatusBadge,
-  isDreamPlayable,
-} from "@/utils/dream.util";
+import type { DreamStatusBadgeTone } from "@/utils/dream.util";
+import { getDreamStatusBadge, isDreamPlayable } from "@/utils/dream.util";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { AnchorLink } from "@/components/shared";
 import PlaylistPlay from "@infinidream/shared/icons/playlist-play";
@@ -351,8 +341,8 @@ const ItemCardComponent: React.FC<ItemCardProps> = ({
       setDragPreview(undefined);
       const dt = event.dataTransfer;
       const action = dt?.getData(DND_METADATA.ACTION);
-      const dropOrder = Number(dt?.getData(DND_METADATA.ORDER)) ?? 0;
-      const dropItemId = Number(dt?.getData(DND_METADATA.ITEM_ID)) ?? 0;
+      const dropOrder = Number(dt?.getData(DND_METADATA.ORDER));
+      const dropItemId = Number(dt?.getData(DND_METADATA.ITEM_ID));
 
       if (
         dndMode === "local" &&

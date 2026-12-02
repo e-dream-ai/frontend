@@ -3,8 +3,8 @@ import {
   ContentType,
   getRequestHeaders,
 } from "@infinidream/shared/constants/auth.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Keyframe } from "@infinidream/shared/types/keyframe.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const DELETE_KEYFRAME_MUTATION_KEY = "deleteKeyframe";

@@ -3,9 +3,9 @@ import {
   ContentType,
   getRequestHeaders,
 } from "@infinidream/shared/constants/auth.constants";
-import { FileFormValues } from "@/schemas/file.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { FileFormValues } from "@/schemas/file.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { createImageFormData } from "@infinidream/shared/utils/image-encode/image-encode";
 

@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { DeletePlaylistKeyframeFormValues } from "@/schemas/delete-playlist-keyframe.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { DeletePlaylistKeyframeFormValues } from "@/schemas/delete-playlist-keyframe.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { invalidatePlaylistContents } from "@infinidream/shared/api/playlist/playlist.cache";
 

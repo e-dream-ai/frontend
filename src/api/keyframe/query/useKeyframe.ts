@@ -1,9 +1,9 @@
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import type { Keyframe } from "@infinidream/shared/types/keyframe.types";
 import useApiQuery from "@infinidream/shared/api/shared/useApiQuery";
 import queryClient from "@infinidream/shared/api/query-client";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 
 export const KEYFRAME_QUERY_KEY = "getKeyframe";
 

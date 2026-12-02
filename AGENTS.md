@@ -14,8 +14,8 @@ pnpm run build:stage        # Staging build (tsc + vite build --mode stage)
 pnpm run serve              # Preview the build on :4173
 pnpm run test               # Run all tests (vitest, single run)
 pnpm run test:watch         # Run tests in watch mode
-pnpm run type-check         # TypeScript check (the app and the Vite config)
-pnpm run lint               # ESLint (js/ts/tsx)
+pnpm run type-check         # TypeScript check (the app, its tests and the Vite config)
+pnpm run lint               # ESLint
 pnpm run lint:fix           # ESLint with auto-fix
 pnpm run prettier:check     # Check formatting
 pnpm run prettier            # Fix formatting
@@ -36,11 +36,15 @@ This repo is the main app: feed, playlists, dreams, remote control, profile and 
 - **Main app to studio:** build the URL with `studioUrl(path)` (`src/constants/studio.constants.ts`), which prefixes `VITE_STUDIO_URL`. Old `/studio/...` URLs on the main host redirect to the same path on the studio host, through the `_redirects` file the build generates and through a router fallback (`src/routes/studio-redirect.tsx`).
 - **Sign-in:** only the main app has sign-in pages. Studio sends a logged-out visitor to `/signin?returnTo=<studio URL>` here. The main app stores a `returnTo` it accepts (it must be on the studio origin) and `PublicRoute` sends the user back after login (`src/utils/return-to.util.ts`).
 - **Build config:** `vite.config.ts` sets the dev and preview ports, the plugins and the git build info. It reads `VITE_STUDIO_URL` and fails a build when it is missing. `pnpm type-check` also checks the Vite config.
-- **pnpm settings** (dependency overrides, peer dependency rules, which packages may run install scripts) are in `pnpm-workspace.yaml`, not in `package.json`.
+- **pnpm settings** (dependency overrides, the trust policy, peer dependency rules, the release-age exemption for `@infinidream/shared`) are in `pnpm-workspace.yaml`, not in `package.json`. pnpm waits a day before it installs a newly published version of any other package. `trustPolicy: no-downgrade` refuses a version published with weaker provenance than an earlier version of the same package; `trustPolicyExclude` lists the exceptions that were checked by hand. Each override only raises the versions of one package that have a security advisory; `pnpm audit --fix` adds them.
+- **Node:** `devEngines.runtime` in `package.json` makes pnpm download Node 26 and run the scripts with it, whatever Node is installed. The lockfile holds the exact version. npm and `npx` do not download it and stop with `EBADDEVENGINES` on any other Node version, so run tools with `pnpm exec <tool>`; the commit hook does.
+- **Vite:** `vite.config.ts` resolves the `@/` alias with `resolve.tsconfigPaths`. `legacy.inconsistentCjsInterop` is on because `@infinidream/shared` 0.2.0 default-imports `react-ga4` and `@ramonak/react-progress-bar` in a way Vite 8 only resolves with it; remove it once the app uses a later version of the package. The app's own default imports of CommonJS packages (`react-linkify`, `react-paginate`) go through `cjsDefault` (`src/utils/cjs-default.util.ts`) and work with or without the flag.
+- **Code splitting:** every page in `src/routes/router.tsx` is loaded with `lazy()`, and `RootElement` shows `RouteLoader` while a page loads. Add a new page the same way. React, React Router, styled-components and React Query are built into one `framework` chunk. After a deploy, a tab that is still on the old build asks for page chunks that no longer exist; `reloadOnStaleChunk` (`src/utils/stale-chunk.util.ts`) reloads the page once when that happens.
+- **Source maps:** a Cloudflare Pages build (`CF_PAGES=1`) that has `VITE_BUGSNAG_API_KEY` builds hidden source maps, uploads them to Bugsnag with the BugSnag CLI (`pnpm dlx`, the commit as app version) and deletes them from `dist`, so they are never served. Any other build makes no source maps. A failed upload prints a warning and does not fail the build.
 
 ## Quality Gates (CI)
 
-These checks run on every push. All must pass before merging:
+These checks run on every pull request and on pushes to `main` and `stage`. All must pass before merging:
 
 1. **ESLint** — `pnpm run lint`
 2. **Type check** — `pnpm run type-check`
@@ -159,7 +163,8 @@ React Hook Form + Zod 4 schemas (`src/schemas/`, `src/forms/` for the edit forms
 ## Code Style
 
 - **Prettier**: 2-space indent, semicolons, double quotes
-- **ESLint**: react, react-hooks, import, jsx-a11y, @typescript-eslint, prettier integration
+- **ESLint**: flat config in `eslint.config.js` with the ESLint and typescript-eslint recommended rules, react-hooks and react-refresh. In `src` two type-aware rules also run: `no-floating-promises` (await a promise, or mark it with `void` when it is not awaited on purpose) and `no-misused-promises`
+- **TypeScript**: `verbatimModuleSyntax` (a type-only import must use `import type`) and `noUncheckedIndexedAccess` (`list[i]` and `record[key]` are `T | undefined`; narrow them, do not use `!`)
 - **Unused vars**: error (args prefixed with `_` are exempt)
 - **Path alias**: `@/*` maps to the `src/` folder of the app the file is in
 
@@ -185,6 +190,10 @@ Build modes: `development`, `stage`, `prod` (not "production"). The build script
 ## Deployment
 
 Cloudflare Pages builds this repo with `pnpm build` and serves `dist`. `main` is alpha/prod and `stage` is staging. Build settings and variables live in the Cloudflare dashboard. Studio deploys from its own repo.
+
+`public/_headers` sets the response headers Pages sends: the app may not be shown inside a frame (`frame-ancestors`), plus `nosniff`, a referrer policy and a permissions policy that turns off camera, microphone and location. The content security policy in it is report-only: the browser logs what it would block in the console and blocks nothing. When the app starts loading scripts, styles, fonts or frames from a new origin, add the origin there.
+
+The service worker is in self-destroying mode (`selfDestroying` in `vite.config.ts`): the one the build ships only unregisters the service workers that older versions installed. `vite-plugin-pwa` still builds `manifest.json`, which the install prompt needs. `pnpm dev` serves no service worker and no manifest.
 
 Git info is injected at build time by `vite.config.ts` → `VITE_COMMIT_REF`, `VITE_BRANCH`, `VITE_BUILD_DATE`.
 

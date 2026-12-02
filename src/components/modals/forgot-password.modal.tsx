@@ -6,10 +6,8 @@ import useModal from "@/hooks/useModal";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import {
-  CreatePasswordResetSchema,
-  CreatePasswordResetFormValues,
-} from "@/schemas/forgot-password.schema";
+import type { CreatePasswordResetFormValues } from "@/schemas/forgot-password.schema";
+import { CreatePasswordResetSchema } from "@/schemas/forgot-password.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleRight, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 

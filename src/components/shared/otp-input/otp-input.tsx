@@ -1,4 +1,5 @@
-import React, { useImperativeHandle, useRef } from "react";
+import type React from "react";
+import { useImperativeHandle, useRef } from "react";
 import { OtpBox, OtpWrapper } from "./otp-input.styled";
 
 export type OtpInputHandle = { focus: () => void };
@@ -45,7 +46,7 @@ export const OtpInput = ({
   ) => {
     const cleaned = event.target.value.replace(/\D/g, "");
     if (!cleaned) return;
-    const char = cleaned[cleaned.length - 1];
+    const char = cleaned.slice(-1);
     const joined = commit(index, char);
     if (index < length - 1) {
       inputsRef.current[index + 1]?.focus();

@@ -3,9 +3,9 @@ import {
   ContentType,
   getRequestHeaders,
 } from "@infinidream/shared/constants/auth.constants";
-import { ProfileFormRequest } from "@/schemas/profile.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { ProfileFormRequest } from "@/schemas/profile.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const UPDATE_USER_MUTATION_KEY = "updateUser";

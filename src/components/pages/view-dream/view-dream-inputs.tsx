@@ -15,14 +15,17 @@ import {
 } from "@infinidream/shared/constants/file.constants";
 import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { UpdateDreamFormValues } from "@/forms/dream-edit-form";
-import {
+import type { UpdateDreamFormValues } from "@/forms/dream-edit-form";
+import type {
   Dream,
-  DreamMediaType,
   DreamProcessingPhase,
+} from "@infinidream/shared/types/dream.types";
+import {
+  DreamMediaType,
   DreamStatusType,
 } from "@infinidream/shared/types/dream.types";
-import { HandleChangeFile, type MultiMediaState } from "@/types/media.types";
+import type { HandleChangeFile } from "@/types/media.types";
+import { type MultiMediaState } from "@/types/media.types";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
@@ -64,7 +67,7 @@ import { useMemo, useState } from "react";
 import { useUsers } from "@/api/user/query/useUsers";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import {
   getCcaLicenceOptions,
   getHiddenOptions,

@@ -32,15 +32,15 @@ export const AboutPage: React.FC = () => {
   const { t } = useTranslation();
 
   const handleCreateAccount = () => {
-    router.navigate(ROUTES.SIGNUP);
+    void router.navigate(ROUTES.SIGNUP);
   };
 
   const handleInstallApp = () => {
-    router.navigate(ROUTES.INSTALL);
+    void router.navigate(ROUTES.INSTALL);
   };
 
   const handleSignIn = () => {
-    router.navigate(ROUTES.SIGNIN);
+    void router.navigate(ROUTES.SIGNIN);
   };
 
   return (

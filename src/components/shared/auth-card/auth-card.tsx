@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { AuthCardBox, AuthScreen, AuthSubtitle } from "./auth-card.styled";
 
 type AuthCardProps = {

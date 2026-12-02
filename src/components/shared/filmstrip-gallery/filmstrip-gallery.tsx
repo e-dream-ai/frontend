@@ -3,7 +3,7 @@ import {
   REMOTE_CONTROLS,
 } from "@infinidream/shared/constants/remote-control.constants";
 import useSocket from "@infinidream/shared/hooks/useSocket";
-import { Dream, Frame } from "@infinidream/shared/types/dream.types";
+import type { Dream, Frame } from "@infinidream/shared/types/dream.types";
 import { useTranslation } from "react-i18next";
 import {
   ImageContainer,

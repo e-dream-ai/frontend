@@ -1,8 +1,8 @@
 import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import Text from "@/components/shared/text/text";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { StyledUserCard, StyledUserCardList } from "./user-card.styled";
-import { Sizes } from "@infinidream/shared/types/sizes.types";
+import type { Sizes } from "@infinidream/shared/types/sizes.types";
 import { Column, Row } from "@/components/shared";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";

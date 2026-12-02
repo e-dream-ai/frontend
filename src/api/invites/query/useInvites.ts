@@ -2,9 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { Invite } from "@infinidream/shared/types/invite.types";
+import type { Invite } from "@infinidream/shared/types/invite.types";
 
 export const INVITES_QUERY_KEY = "getInvites";
 

@@ -1,11 +1,11 @@
 import { useState, useMemo } from "react";
 import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
-import { MultiMediaState } from "@/types/media.types";
+import type { MultiMediaState } from "@/types/media.types";
 import { useParams } from "react-router-dom";
 import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import { useUsers } from "@/api/user/query/useUsers";
 import { useImage } from "@infinidream/shared/hooks/useImage";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import usePermission from "@infinidream/shared/hooks/usePermission";
 import { isAdmin } from "@/utils/user.util";
 import { PLAYLIST_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";

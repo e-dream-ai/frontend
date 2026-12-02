@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { UpdateDreamRequestValues } from "@/schemas/update-dream.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Dream } from "@infinidream/shared/types/dream.types";
+import type { UpdateDreamRequestValues } from "@/schemas/update-dream.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 type MutateFunctionParams = {

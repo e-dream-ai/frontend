@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { motion } from "framer-motion";
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import {

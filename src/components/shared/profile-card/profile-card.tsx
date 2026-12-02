@@ -9,13 +9,14 @@ import { useMemo, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import ProfileSchema, {
+import type {
   ProfileFormRequest,
   ProfileFormOutput,
 } from "@/schemas/profile.schema";
+import ProfileSchema from "@/schemas/profile.schema";
 import { useTheme } from "styled-components";
-import { User } from "@infinidream/shared/types/auth.types";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import { AvatarUploader } from "../avatar-uploader/avatar-uploader";
 import { Button } from "@infinidream/shared/components/button/button";
 import Input from "../input/input";
@@ -112,7 +113,7 @@ const ProfileDetails: React.FC<ProfileDetailsProps> = ({
       user?.uuid ?? "",
       ROUTES.USER_FEED,
     ])}`;
-    router.navigate(path);
+    void router.navigate(path);
   };
 
   const nsfwOption = filterNsfwOption(user?.nsfw, t);

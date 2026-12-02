@@ -5,8 +5,8 @@ import {
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { FeedItem } from "@/types/feed.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { FeedItem } from "@/types/feed.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const RANKED_FEED_QUERY_KEY = "getRankedFeed";

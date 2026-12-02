@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { MultipartUpload } from "@infinidream/shared/types/dream.types";
-import { CancelTokenSource } from "axios";
-import { CreateMultipartUploadFormValues } from "@infinidream/shared/schemas/multipart-upload";
+import type { MultipartUpload } from "@infinidream/shared/types/dream.types";
+import type { CancelTokenSource } from "axios";
+import type { CreateMultipartUploadFormValues } from "@infinidream/shared/schemas/multipart-upload";
 
 export const CREATE_MULTIPART_UPLOAD_MUTATION_KEY = "createMultipartUpload";
 

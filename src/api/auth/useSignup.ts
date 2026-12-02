@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { SignupRequestValues } from "@/schemas/signup.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { SignupRequestValues } from "@/schemas/signup.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const SIGNUP_MUTATION_KEY = "signup";

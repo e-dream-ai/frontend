@@ -1,7 +1,7 @@
-import { TFunction } from "i18next";
+import type { TFunction } from "i18next";
 import { z } from "zod";
 import { selectOption } from "@infinidream/shared/schemas/form-fields";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { HIDDEN, NSFW } from "@/constants/select.constants";
 import { filterHiddenOption, filterNsfwOption } from "@/utils/select.util";
 import { getUserName } from "@/utils/user.util";

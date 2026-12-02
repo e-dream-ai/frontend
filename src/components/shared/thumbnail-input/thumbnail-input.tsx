@@ -16,8 +16,8 @@ import {
   MAX_IMAGE_FILE_SIZE_MB,
 } from "@infinidream/shared/constants/file.constants";
 import { useTranslation } from "react-i18next";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
-import { DreamProcessingPhase } from "@infinidream/shared/types/dream.types";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import type { DreamProcessingPhase } from "@infinidream/shared/types/dream.types";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,

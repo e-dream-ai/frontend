@@ -157,8 +157,8 @@ export const DesktopClientProvider = ({
         [REMOTE_CONTROLS.PAUSE_1.event]: 0,
       } as const;
 
-      if (data.event in speedMap) {
-        const newSpeed = speedMap[data.event];
+      const newSpeed = speedMap[data.event];
+      if (newSpeed !== undefined) {
         setSpeedLevel(newSpeed);
         if (newSpeed === 0) {
           setFps(0);

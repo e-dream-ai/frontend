@@ -38,7 +38,7 @@ export const getPlaylistNavigation = ({
 
   // if history position doesn't match last played dream, return proper next dream
   if (!isHistoryMatchingPlayback) {
-    const nextDream = history[nextHistoryPosition].dream;
+    const nextDream = history[nextHistoryPosition]?.dream;
 
     return {
       previous: previousDream ?? null,
@@ -73,7 +73,7 @@ export const getPlaylistNavigation = ({
 
     return {
       previous: previousDream ?? null,
-      next: randomDream,
+      next: randomDream ?? null,
       isNextConcatenated: true,
       allDreamsPlayed,
     };

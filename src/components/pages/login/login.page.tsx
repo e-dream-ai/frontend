@@ -18,12 +18,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import {
+import type {
   LoginFormValues,
-  LoginSchema,
   MagicLoginFormValues,
-  MagicLoginSchema,
 } from "@/schemas/login.schema";
+import { LoginSchema, MagicLoginSchema } from "@/schemas/login.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope /* , faLock */ } from "@fortawesome/free-solid-svg-icons";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
@@ -32,11 +31,8 @@ import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import useMagic from "@/api/auth/useMagic";
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import {
-  AuthErrorInfo,
-  classifyAuthError,
-  extractAuthError,
-} from "@/utils/auth-error.util";
+import type { AuthErrorInfo } from "@/utils/auth-error.util";
+import { classifyAuthError, extractAuthError } from "@/utils/auth-error.util";
 
 type SubmitType = "login" | "magic";
 
@@ -89,7 +85,7 @@ export const LoginPage: React.FC = () => {
       if (submitType === "login" && "password" in data) {
         handleLogin(data.email, data.password);
       } else {
-        handleMagicLogin(data.email);
+        void handleMagicLogin(data.email);
       }
     };
 
@@ -107,7 +103,7 @@ export const LoginPage: React.FC = () => {
               })}.`,
             );
             reset();
-            if (!readReturnTo()) router.navigate(ROUTES.PLAYLISTS);
+            if (!readReturnTo()) void router.navigate(ROUTES.PLAYLISTS);
           } else {
             setAuthError(
               classifyAuthError(data.errorCode, data.retryAfterSeconds),
@@ -130,7 +126,7 @@ export const LoginPage: React.FC = () => {
           if (data.success) {
             toast.success(t("page.login.email_code_sent"));
             reset();
-            router.navigate(ROUTES.MAGIC, {
+            void router.navigate(ROUTES.MAGIC, {
               state: {
                 email,
               },

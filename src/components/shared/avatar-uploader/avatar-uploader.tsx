@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 import { fileTypeFromBlob } from "file-type";
-import { HandleChangeFile } from "@/types/media.types";
+import type { HandleChangeFile } from "@/types/media.types";
 import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlusSquare } from "@fortawesome/free-solid-svg-icons";

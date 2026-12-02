@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { UpdateKeyframeRequestValues } from "@/schemas/update-keyframe.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import type { UpdateKeyframeRequestValues } from "@/schemas/update-keyframe.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Keyframe } from "@infinidream/shared/types/keyframe.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const UPDATE_KEYFRAME_MUTATION_KEY = "updateKeyframe";

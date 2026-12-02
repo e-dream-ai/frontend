@@ -1,4 +1,4 @@
-import { Vote } from "@/types/vote.types";
+import type { Vote } from "@/types/vote.types";
 import useApiQuery from "@infinidream/shared/api/shared/useApiQuery";
 
 export const DREAM_VOTE_QUERY_KEY = "getDreamVote";

@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { PlaylistItem } from "@infinidream/shared/types/playlist.types";
+import type { PlaylistItem } from "@infinidream/shared/types/playlist.types";
 
 export const PLAYLIST_REFERENCES_QUERY_KEY = "getPlaylistReferences";
 

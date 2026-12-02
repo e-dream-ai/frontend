@@ -1,12 +1,6 @@
 import styled from "styled-components";
-import {
-  space,
-  SpaceProps,
-  width,
-  WidthProps,
-  flexbox,
-  FlexboxProps,
-} from "styled-system";
+import type { SpaceProps, WidthProps, FlexboxProps } from "styled-system";
+import { space, width, flexbox } from "styled-system";
 
 type CardProps = SpaceProps & WidthProps & FlexboxProps;
 

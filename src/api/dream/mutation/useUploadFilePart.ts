@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { CancelTokenSource } from "axios";
-import { MultipartUploadRequest } from "@infinidream/shared/types/dream.types";
+import type { CancelTokenSource } from "axios";
+import type { MultipartUploadRequest } from "@infinidream/shared/types/dream.types";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
 

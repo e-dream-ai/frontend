@@ -18,7 +18,7 @@ import {
   TextArea,
 } from "@/components/shared";
 import ProgressBar from "@infinidream/shared/components/progress-bar/progress-bar";
-import { HandleChangeFile } from "@/types/media.types";
+import type { HandleChangeFile } from "@/types/media.types";
 import { Column } from "@infinidream/shared/components/row/row";
 import Text from "@/components/shared/text/text";
 import {
@@ -26,9 +26,9 @@ import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
 } from "@infinidream/shared/utils/file-uploader.util";
+import type { FileState } from "@infinidream/shared/constants/file.constants";
 import {
   ALLOWED_VIDEO_TYPES,
-  FileState,
   MAX_FILE_SIZE_MB,
 } from "@infinidream/shared/constants/file.constants";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
@@ -41,10 +41,8 @@ import {
 import { toast } from "react-toastify";
 import { useTheme } from "styled-components";
 import { useForm } from "react-hook-form";
-import {
-  CreateDreamFormOutput,
-  CreateDreamSchema,
-} from "@/schemas/dream.schema";
+import type { CreateDreamFormOutput } from "@/schemas/dream.schema";
+import { CreateDreamSchema } from "@/schemas/dream.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Tooltip } from "react-tooltip";
 import { CCBY_ID } from "@/constants/terms-of-service";
@@ -52,7 +50,7 @@ import Restricted from "@/components/shared/restricted/restricted";
 import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { hasOptedIntoNsfw, isAdmin } from "@/utils/user.util";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 
 export const CreateDream: React.FC = () => {
   const { t } = useTranslation();

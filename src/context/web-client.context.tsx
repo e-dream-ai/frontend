@@ -1,4 +1,5 @@
-import React, {
+import type React from "react";
+import {
   createContext,
   useCallback,
   useEffect,
@@ -151,7 +152,7 @@ export const WebClientProvider: React.FC<{
 
   const updateCreditOverlay = useCallback(() => {
     // Hide overlay if is showing one already
-    hideOverlay(CREDIT_OVERLAY_ID);
+    void hideOverlay(CREDIT_OVERLAY_ID);
 
     // Early return if no current dream is playing
     if (!queue.playingDream) {
@@ -170,7 +171,7 @@ export const WebClientProvider: React.FC<{
     const playlist = playlistName || playlistUuid || "Default Playlist";
 
     // Update overlay with new content
-    showOverlay({
+    void showOverlay({
       id: CREDIT_OVERLAY_ID,
       lines: [
         ...(dreamName ? [`title: ${dreamName}`] : []),
@@ -182,7 +183,7 @@ export const WebClientProvider: React.FC<{
 
   const toggleCreditOverlay = useCallback(() => {
     if (showCreditOverlayRef.current) {
-      hideOverlay(CREDIT_OVERLAY_ID);
+      void hideOverlay(CREDIT_OVERLAY_ID);
       showCreditOverlayRef.current = false;
       setIsCreditOverlayVisible(false);
     } else {
@@ -198,10 +199,10 @@ export const WebClientProvider: React.FC<{
   const preloadNavigationVideos = useCallback(
     (navigation: PlaylistNavigation) => {
       if (navigation.previous?.video) {
-        preloadVideo(navigation.previous.video);
+        void preloadVideo(navigation.previous.video);
       }
       if (navigation.next?.video) {
-        preloadVideo(navigation.next.video);
+        void preloadVideo(navigation.next.video);
       }
     },
     [preloadVideo],
@@ -459,7 +460,7 @@ export const WebClientProvider: React.FC<{
           await playDreamWithHistory(newDream);
         } else {
           queue.playingDream = newDream;
-          preloadVideo(newDream.video);
+          void preloadVideo(newDream.video);
           queue.resetHistory();
           preloadNavigationVideos(queue.refreshNavigation());
           // Update current dream in client cache so UI (e.g., CurrentDream) reflects the change immediately
@@ -469,7 +470,7 @@ export const WebClientProvider: React.FC<{
       }
 
       if (event === REMOTE_CONTROLS.PLAYING.event) {
-        refreshCurrentDream();
+        void refreshCurrentDream();
       }
 
       // Only react to other events when the web player is active
@@ -478,7 +479,7 @@ export const WebClientProvider: React.FC<{
       }
 
       // execute handler synced with event
-      handlers?.[event]?.();
+      void handlers?.[event]?.();
 
       /**
        * Handle playlist events
@@ -493,13 +494,13 @@ export const WebClientProvider: React.FC<{
 
           if (newDream) {
             queue.resetHistory();
-            playDreamWithHistory(newDream);
+            void playDreamWithHistory(newDream);
           }
         }
       }
 
       if (event === REMOTE_CONTROLS.RESET_PLAYLIST.event) {
-        refreshCurrentPlaylist();
+        void refreshCurrentPlaylist();
       }
     },
   );
@@ -565,7 +566,7 @@ export const WebClientProvider: React.FC<{
       startRequestedRef.current = false;
       void playDreamWithHistory(dream);
     } else {
-      preloadVideo(dream.video);
+      void preloadVideo(dream.video);
     }
   }, [
     queue,
@@ -585,7 +586,7 @@ export const WebClientProvider: React.FC<{
     queue.playlist = currentPlaylist;
 
     if (currentPlaylist?.uuid) {
-      fetchAllPlaylistItems(currentPlaylist.uuid).then((items) => {
+      void fetchAllPlaylistItems(currentPlaylist.uuid).then((items) => {
         if (queue.playlist?.uuid === currentPlaylist.uuid) {
           queue.playlist = { ...currentPlaylist, items };
         }

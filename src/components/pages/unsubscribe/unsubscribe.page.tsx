@@ -1,13 +1,13 @@
-import useUnsubscribeMarketing, {
-  UnsubscribeMarketingResponse,
-} from "@/api/marketing/useUnsubscribeMarketing";
+import type { UnsubscribeMarketingResponse } from "@/api/marketing/useUnsubscribeMarketing";
+import useUnsubscribeMarketing from "@/api/marketing/useUnsubscribeMarketing";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
 import { Anchor, Button, Row, Text } from "@/components/shared";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import axios, { AxiosError } from "axios";
+import type { AxiosError } from "axios";
+import axios from "axios";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -24,7 +24,9 @@ type UnsubscribeState =
 
 const decodeTokenEmail = (token: string): string | null => {
   try {
-    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const segment = token.split(".")[1];
+    if (!segment) return null;
+    const base64 = segment.replace(/-/g, "+").replace(/_/g, "/");
     const payload = JSON.parse(atob(base64));
     return typeof payload.email === "string" ? payload.email : null;
   } catch {

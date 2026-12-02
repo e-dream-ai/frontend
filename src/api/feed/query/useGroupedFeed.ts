@@ -3,18 +3,20 @@ import { usePagedInfiniteQuery } from "@infinidream/shared/api/shared/pagination
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import {
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type {
   FeedItemFilterType,
   FeedOrphansFilter,
   RequestFeedItemType,
 } from "@/types/feed.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type {
+  GroupedFeedData,
+  GroupedFeedResponse,
+} from "@/helpers/groupedFeed.helpers";
 import {
   dedupeGroupedFeedPages,
   getGroupedFeedNextPageParam,
-  GroupedFeedData,
-  GroupedFeedResponse,
   shouldAutoFetchGroupedFeed,
 } from "@/helpers/groupedFeed.helpers";
 
@@ -140,7 +142,7 @@ export const useGroupedFeed = ({
   // no cards; stop on error so a failing page isn't retried in a loop
   useEffect(() => {
     if (needsMore && hasNextPage && !isFetching && !isError) {
-      fetchNextPage();
+      void fetchNextPage();
     }
   }, [needsMore, hasNextPage, isFetching, isError, fetchNextPage]);
 

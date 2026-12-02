@@ -1,7 +1,10 @@
-import React, { useCallback, useRef } from "react";
-import { PlacesType, Tooltip, TooltipRefProps } from "react-tooltip";
-import ReactSelect, { Props } from "react-select";
-import { GroupBase } from "react-select";
+import type React from "react";
+import { useCallback, useRef } from "react";
+import type { PlacesType, TooltipRefProps } from "react-tooltip";
+import { Tooltip } from "react-tooltip";
+import type { Props } from "react-select";
+import ReactSelect from "react-select";
+import type { GroupBase } from "react-select";
 import styled from "styled-components";
 import {
   DisabledInput,
@@ -13,7 +16,7 @@ import {
 } from "../input/input.styled";
 import { Anchor, AnchorLink } from "..";
 import { truncateString } from "@/utils/string.util";
-import { Option } from "@/types/select.types";
+import type { Option } from "@/types/select.types";
 
 const StyledSelect = styled(ReactSelect)`
   display: flex;

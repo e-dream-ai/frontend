@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { TFunction } from "i18next";
+import type { TFunction } from "i18next";
 import moment from "moment";
 import { z } from "zod";
 import { FORMAT } from "@infinidream/shared/constants/moment.constants";
@@ -11,14 +11,14 @@ import {
   selectOption,
   unvalidated,
 } from "@infinidream/shared/schemas/form-fields";
-import { Dream } from "@infinidream/shared/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import {
   formatEta,
   framesToSeconds,
   secondsToTimeFormat,
 } from "@infinidream/shared/utils/video.utils";
 import { CCA_LICENSE } from "@/constants/select.constants";
-import { UpdateDreamRequestValues } from "@/schemas/update-dream.schema";
+import type { UpdateDreamRequestValues } from "@/schemas/update-dream.schema";
 import { parsePromptObject, serializeDreamPrompt } from "@/utils/dream.util";
 import { formatFileSize } from "@/utils/file.util";
 import { toFixedNumber } from "@/utils/number.util";

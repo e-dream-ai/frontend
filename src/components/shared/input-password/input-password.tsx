@@ -1,5 +1,6 @@
 import { useState } from "react";
-import Input, { InputProps } from "../input/input";
+import type { InputProps } from "../input/input";
+import Input from "../input/input";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 

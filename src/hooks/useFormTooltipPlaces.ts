@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { PlacesType } from "react-tooltip";
+import type { PlacesType } from "react-tooltip";
 import { useWindowSize } from "./useWindowSize";
 import { DEVICES } from "@/constants/devices.constants";
 

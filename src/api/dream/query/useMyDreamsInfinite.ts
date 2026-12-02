@@ -5,8 +5,8 @@ import {
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Dream } from "@infinidream/shared/types/dream.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { MY_DREAMS_QUERY_KEY } from "@infinidream/shared/api/dream/dream.keys";
 

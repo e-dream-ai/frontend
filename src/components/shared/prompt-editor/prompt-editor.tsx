@@ -2,14 +2,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faUpDown } from "@fortawesome/free-solid-svg-icons";
 import CodeMirror from "@uiw/react-codemirror";
 import { json } from "@codemirror/lang-json";
-import { linter, Diagnostic } from "@codemirror/lint";
+import type { Diagnostic } from "@codemirror/lint";
+import { linter } from "@codemirror/lint";
 import { materialDark } from "@uiw/codemirror-theme-material";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import {
+import type {
   ControllerRenderProps,
   FieldValues,
   Path,
@@ -23,7 +24,7 @@ import {
   TextAreaRow,
   TextAreaBefore,
 } from "@/components/shared/text-area/text-area.styled";
-import { PromptLinkTarget } from "@/utils/prompt-links.util";
+import type { PromptLinkTarget } from "@/utils/prompt-links.util";
 import { PROMPT_UUID_LINK_CLASS, promptUuidLinks } from "./prompt-uuid-links";
 
 const CodeMirrorWrapper = styled.div<{
@@ -339,7 +340,7 @@ export function PromptEditor<T extends FieldValues>({
             error instanceof Error ? error.message : "Invalid JSON";
 
           const match = errorMessage.match(/position (\d+)/);
-          const position = match ? parseInt(match[1], 10) : 0;
+          const position = match?.[1] ? parseInt(match[1], 10) : 0;
 
           const from = Math.max(0, position);
           let to = Math.min(content.length, position + 1);

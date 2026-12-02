@@ -1,5 +1,5 @@
-import { TFunction } from "i18next";
-import { FeedItemType, UserFeedType } from "@/types/feed.types";
+import type { TFunction } from "i18next";
+import type { FeedItemType, UserFeedType } from "@/types/feed.types";
 
 export const FEED_FILTERS: Record<Uppercase<FeedItemType>, FeedItemType> = {
   ALL: "all",

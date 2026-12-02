@@ -1,6 +1,8 @@
-import React from "react";
-import { PlacesType, Tooltip } from "react-tooltip";
-import Linkify from "react-linkify";
+import type React from "react";
+import type { PlacesType } from "react-tooltip";
+import { Tooltip } from "react-tooltip";
+import LinkifyImport from "react-linkify";
+import { cjsDefault } from "@/utils/cjs-default.util";
 import StyledInput, {
   DisabledInput,
   InputAfter,
@@ -11,6 +13,8 @@ import StyledInput, {
 } from "./input.styled";
 import { Anchor, AnchorLink } from "..";
 import { useFormContext } from "react-hook-form";
+
+const Linkify = cjsDefault(LinkifyImport);
 
 export type InputProps = React.ComponentProps<"input"> & {
   linkify?: boolean;

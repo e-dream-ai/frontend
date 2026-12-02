@@ -3,8 +3,8 @@ import {
   ContentType,
   getRequestHeaders,
 } from "@infinidream/shared/constants/auth.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { ApiKey } from "@infinidream/shared/types/auth.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiKey } from "@infinidream/shared/types/auth.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const REVOKE_APIKEY_MUTATION_KEY = "revokeApiKey";

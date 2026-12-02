@@ -14,10 +14,8 @@ import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import { useProviderKey } from "@infinidream/shared/api/provider-key/query/useProviderKey";
 import { useUpsertProviderKey } from "@/api/provider-key/mutation/useUpsertProviderKey";
 import { useDeleteProviderKey } from "@/api/provider-key/mutation/useDeleteProviderKey";
-import {
-  ProviderKeyFormRequest,
-  ProviderKeySchema,
-} from "@/schemas/provider-key.schema";
+import type { ProviderKeyFormRequest } from "@/schemas/provider-key.schema";
+import { ProviderKeySchema } from "@/schemas/provider-key.schema";
 import {
   CardWrapper,
   HeaderRow,

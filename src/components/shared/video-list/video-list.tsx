@@ -1,5 +1,5 @@
 import { Button, Column, Row } from "@/components/shared";
-import { FileState } from "@infinidream/shared/constants/file.constants";
+import type { FileState } from "@infinidream/shared/constants/file.constants";
 import { faFileVideo, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Text from "../text/text";

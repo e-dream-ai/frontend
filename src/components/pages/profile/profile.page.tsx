@@ -11,7 +11,7 @@ import { ProfilePageContainer } from "./profile.styled";
 
 import { useMemo } from "react";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { NotFound } from "@/components/shared/not-found/not-found";
 import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 

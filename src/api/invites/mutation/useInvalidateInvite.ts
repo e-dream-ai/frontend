@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
-import { Invite } from "@infinidream/shared/types/invite.types";
+import type { Invite } from "@infinidream/shared/types/invite.types";
 import { INVITES_QUERY_KEY } from "../query/useInvites";
 
 type MutateFunctionParams = {
@@ -31,7 +31,7 @@ export const useInvalidateInvite = (id: number) => {
     mutationKey: [INVALIDATE_INVITE_MUTATION_KEY],
     onSuccess: () => {
       // Invalidate and refetch the 'invites' query
-      queryClient.invalidateQueries({ queryKey: [INVITES_QUERY_KEY] });
+      void queryClient.invalidateQueries({ queryKey: [INVITES_QUERY_KEY] });
     },
   });
 };

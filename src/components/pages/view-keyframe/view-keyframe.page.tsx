@@ -9,9 +9,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm, Controller, FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useParams } from "react-router-dom";
-import UpdateKeyframeSchema, {
-  UpdateKeyframeFormValues,
-} from "@/schemas/update-keyframe.schema";
+import type { UpdateKeyframeFormValues } from "@/schemas/update-keyframe.schema";
+import UpdateKeyframeSchema from "@/schemas/update-keyframe.schema";
 import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import Restricted from "@/components/shared/restricted/restricted";
 import { Spinner } from "@infinidream/shared/components/spinner/spinner";
@@ -20,7 +19,7 @@ import { ThumbnailInput } from "@/components/shared/thumbnail-input/thumbnail-in
 import { KEYFRAMES_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCalendar,
@@ -37,7 +36,7 @@ import {
   KEYFRAME_QUERY_KEY,
   useKeyframe,
 } from "@/api/keyframe/query/useKeyframe";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { useUsers } from "@/api/user/query/useUsers";
 import usePermission from "@infinidream/shared/hooks/usePermission";
 import { useImage } from "@infinidream/shared/hooks/useImage";
@@ -197,7 +196,7 @@ export const ViewKeyframePage = () => {
             `${t("page.view_keyframe.keyframe_deleted_successfully")}`,
           );
           onHideConfirmDeleteModal();
-          router.navigate(ROUTES.FEED);
+          void router.navigate(ROUTES.FEED);
         } else {
           toast.error(
             `${t("page.view_keyframe.error_deleting_keyframe")} ${

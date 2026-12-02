@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { TFunction } from "i18next";
+import type { TFunction } from "i18next";
 import moment from "moment";
 import { z } from "zod";
 import { FORMAT } from "@infinidream/shared/constants/moment.constants";
@@ -10,8 +10,8 @@ import {
   numericInput,
   unvalidated,
 } from "@infinidream/shared/schemas/form-fields";
-import { UpdatePlaylistRequestValues } from "@infinidream/shared/schemas/update-playlist.schema";
-import { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { UpdatePlaylistRequestValues } from "@infinidream/shared/schemas/update-playlist.schema";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
 import { parsePromptObject, serializeDreamPrompt } from "@/utils/dream.util";
 import {
   ownershipFields,

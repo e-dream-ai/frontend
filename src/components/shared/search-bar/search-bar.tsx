@@ -1,9 +1,9 @@
-import {
+import type {
   ChangeEventHandler,
   KeyboardEventHandler,
   MouseEventHandler,
-  useState,
 } from "react";
+import { useState } from "react";
 import {
   SearchBarClearButton,
   SearchBarIcon,

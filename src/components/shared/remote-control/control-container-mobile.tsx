@@ -1,9 +1,9 @@
-import React from "react";
+import type React from "react";
 import { Button } from "@/components/shared";
 import { useTranslation } from "react-i18next";
 import { ControlContainer } from "./remote-control.styled";
 import { REMOTE_CONTROLS } from "@infinidream/shared/constants/remote-control.constants";
-import { RemoteControlEvent } from "@infinidream/shared/types/remote-control.types";
+import type { RemoteControlEvent } from "@infinidream/shared/types/remote-control.types";
 
 export interface ControlContainerMobileProps {
   onSend: (event: RemoteControlEvent) => () => void;

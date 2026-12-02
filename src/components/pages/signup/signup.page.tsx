@@ -17,7 +17,8 @@ import {
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { SignupFormValues, SignupSchema } from "@/schemas/signup.schema";
+import type { SignupFormValues } from "@/schemas/signup.schema";
+import { SignupSchema } from "@/schemas/signup.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEnvelope,
@@ -87,7 +88,7 @@ export const SignupPage: React.FC = () => {
           if (data.success) {
             toast.success(t("page.signup.user_signup_successfully"));
             reset();
-            router.navigate(ROUTES.MAGIC, {
+            void router.navigate(ROUTES.MAGIC, {
               state: {
                 email,
                 isEmailVerification: true,

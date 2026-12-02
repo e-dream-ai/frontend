@@ -15,16 +15,15 @@ import Text from "@/components/shared/text/text";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import CreateKeyframeSchema, {
-  CreateKeyframeFormValues,
-} from "@/schemas/create-keyframe.schema";
+import type { CreateKeyframeFormValues } from "@/schemas/create-keyframe.schema";
+import CreateKeyframeSchema from "@/schemas/create-keyframe.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAddPlaylistKeyframe } from "@/api/playlist/mutation/useAddPlaylistKeyframe";
 import Select from "@/components/shared/select/select";
 import { usePlaylists } from "@infinidream/shared/api/playlist/query/usePlaylists";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE_MB,
@@ -34,7 +33,7 @@ import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
 } from "@infinidream/shared/utils/file-uploader.util";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import router from "@/routes/router";
 import { useSearchParams } from "react-router-dom";
 import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
@@ -140,7 +139,7 @@ export const CreateKeyframe: React.FC = () => {
         });
       }
 
-      router.navigate(`${ROUTES.VIEW_KEYFRAME}/${newKeyframe!.uuid}`);
+      void router.navigate(`${ROUTES.VIEW_KEYFRAME}/${newKeyframe!.uuid}`);
       toast.success(t("page.create.keyframe_successfully_created"));
     } catch {
       toast.error(t("page.create.error_creating_keyframe"));

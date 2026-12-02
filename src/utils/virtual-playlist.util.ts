@@ -4,7 +4,7 @@
  * It helps to have a cleaner feed for the users
  */
 
-import { Dream } from "@infinidream/shared/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 
 /*
  * Filters displayed dreams for virtual playlists:

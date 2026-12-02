@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
-import { CreatePasswordResetFormValues } from "@/schemas/forgot-password.schema";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { CreatePasswordResetFormValues } from "@/schemas/forgot-password.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CREATE_PASSWORD_RESET_MUTATION_KEY = "createPasswordReset";

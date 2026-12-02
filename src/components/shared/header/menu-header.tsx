@@ -5,9 +5,9 @@ import {
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { StyledNavList, NavListItem, StyledNavLink } from "./header.styled";
-import { MouseEventHandler } from "react";
+import type { MouseEventHandler } from "react";
 import { joinPaths } from "@infinidream/shared/utils/router.util";
-import { DisplayProps } from "styled-system";
+import type { DisplayProps } from "styled-system";
 import usePermission from "@infinidream/shared/hooks/usePermission";
 import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 

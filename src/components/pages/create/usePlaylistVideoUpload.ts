@@ -6,13 +6,13 @@ import {
   useUploadDreamVideo,
 } from "@/api/dream/hooks/useUploadDreamVideo";
 import { useAddPlaylistItem } from "@infinidream/shared/api/playlist/mutation/useAddPlaylistItem";
-import { FileState } from "@infinidream/shared/constants/file.constants";
+import type { FileState } from "@infinidream/shared/constants/file.constants";
 import useAuth from "@infinidream/shared/hooks/useAuth";
-import { User } from "@infinidream/shared/types/auth.types";
-import { PlaylistItem } from "@infinidream/shared/types/playlist.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import type { PlaylistItem } from "@infinidream/shared/types/playlist.types";
 import { getFileNameWithoutExtension } from "@infinidream/shared/utils/file-uploader.util";
-import { CreateDreamFormOutput } from "@/schemas/dream.schema";
-import { HandleChangeFile } from "@/types/media.types";
+import type { CreateDreamFormOutput } from "@/schemas/dream.schema";
+import type { HandleChangeFile } from "@/types/media.types";
 import { createAddFileHandler } from "@/utils/file.util";
 import { isAdmin } from "@/utils/user.util";
 

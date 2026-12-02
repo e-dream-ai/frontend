@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CompletedPart } from "@infinidream/shared/schemas/multipart-upload";
+import type { CompletedPart } from "@infinidream/shared/schemas/multipart-upload";
 import {
   nameField,
   selectOption,

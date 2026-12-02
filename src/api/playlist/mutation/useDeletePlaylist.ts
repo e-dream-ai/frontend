@@ -3,8 +3,8 @@ import {
   ContentType,
   getRequestHeaders,
 } from "@infinidream/shared/constants/auth.constants";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import { editorProjectKeys } from "@infinidream/shared/api/editor-project/editor-project.keys";
 import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";

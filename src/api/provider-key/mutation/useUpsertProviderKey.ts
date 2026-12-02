@@ -3,8 +3,8 @@ import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
 import { axiosClient } from "@infinidream/shared/client/axios.client";
 import queryClient from "@infinidream/shared/api/query-client";
 import { providerKeyKeys } from "@infinidream/shared/api/provider-key/provider-key.keys";
-import { ApiResponse } from "@infinidream/shared/types/api.types";
-import {
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type {
   ProviderKeyStatus,
   ProviderName,
 } from "@infinidream/shared/types/provider-key.types";
@@ -29,7 +29,7 @@ export const useUpsertProviderKey = () => {
     mutationFn: upsertProviderKey,
     mutationKey: ["upsertProviderKey"],
     onSuccess: (_data, { provider }) => {
-      queryClient.invalidateQueries({
+      void queryClient.invalidateQueries({
         queryKey: providerKeyKeys.detail(provider),
       });
     },

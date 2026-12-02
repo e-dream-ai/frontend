@@ -1,7 +1,7 @@
 ## Requeriments
 
-- node 20.x.x
-- pnpm 10.x.x
+- node 26.x.x (see `.nvmrc`; pnpm also downloads it to run the scripts)
+- pnpm 12.x.x (see `packageManager` in `package.json`)
 
 ## Project structure
 

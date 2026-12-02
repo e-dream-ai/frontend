@@ -1,13 +1,13 @@
 import { useState, useMemo, useEffect, useRef } from "react";
-import { User } from "@infinidream/shared/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { isAdmin } from "@/utils/user.util";
 import useAuth from "@infinidream/shared/hooks/useAuth";
 import { usePlaylists } from "@infinidream/shared/api/playlist/query/usePlaylists";
-import { UseFormSetValue } from "react-hook-form";
-import { UpdateVideoPlaylistFormValues } from "@/schemas/update-video-playlist.schema";
+import type { UseFormSetValue } from "react-hook-form";
+import type { UpdateVideoPlaylistFormValues } from "@/schemas/update-video-playlist.schema";
 import { useSearchParams } from "react-router-dom";
 import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
-import { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
 
 type Props = {
   setValue: UseFormSetValue<UpdateVideoPlaylistFormValues>;
