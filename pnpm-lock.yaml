@@ -52,8 +52,8 @@ importers:
         specifier: ^7.0.9
         version: 7.0.9(@standard-schema/spec@1.1.0)(ajv@8.18.0)(react-hook-form@7.66.0(react@19.3.1))(yup@1.3.3)(zod@4.6.7)
       '@infinidream/shared':
-        specifier: 0.1.0
-        version: 0.1.0(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@15.7.4(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(css-to-react-native@3.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)
+        specifier: 0.2.0
+        version: 0.2.0(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@15.7.4(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(css-to-react-native@3.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)
       '@szhsin/react-menu':
         specifier: ^4.1.0
         version: 4.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1290,8 +1290,8 @@ packages:
     resolution: {integrity: sha512-93zYdMES/c1D69yZiKDBj0V24vqNzB/koF26KPaagAfd3P/4gUlh3Dys5ogAK+Exi9QyzlD8x/08Zt7wIKcDcA==}
     deprecated: Use @eslint/object-schema instead
 
-  '@infinidream/shared@0.1.0':
-    resolution: {integrity: sha512-1CuuSq/FMR/dbFAwvHOHN5SB3wi1tXCrQ67mg+88f/0YkpxASQwF63atSzCHEXNvXLs515/R/qX3gDFfSLKN0g==}
+  '@infinidream/shared@0.2.0':
+    resolution: {integrity: sha512-39wJqHyyb8V7+7uFbgvRLgJTiy+fHekvs4bs+x0XGIraUVzbm82hoDLi/N/rEi6Zwk94lIFDHJCxETwi6L0PVA==}
     peerDependencies:
       '@bugsnag/js': ^8.0.0
       '@tanstack/react-query': ^5.0.0
@@ -5113,7 +5113,7 @@ snapshots:
 
   '@humanwhocodes/object-schema@2.0.3': {}
 
-  '@infinidream/shared@0.1.0(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@15.7.4(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(css-to-react-native@3.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)':
+  '@infinidream/shared@0.2.0(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@15.7.4(i18next@23.7.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(css-to-react-native@3.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@bugsnag/browser-performance': 2.2.0
       '@bugsnag/plugin-react': 8.6.0(@bugsnag/core@8.6.0)
