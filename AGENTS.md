@@ -80,7 +80,7 @@ Husky + lint-staged runs on commit:
 - Import it by deep path to a module: `@infinidream/shared/api/auth/useLogout`. There are no barrel or `index.ts` files.
 - **Changing shared code:** change it in the `shared` repo. Every merge to its `main` publishes the next patch version to npm. Then take it here with `pnpm up @infinidream/shared --latest`.
 - **Trying a change before it is published:** run `pnpm build` in a local clone of `shared` and link it with `pnpm link ../shared`. Run `pnpm build` in `shared` after each change, and undo the link with `pnpm install` before committing.
-- Vite must not pre-bundle the package, so its image encoding worker resolves: `vite.config.ts` lists it in `optimizeDeps.exclude`.
+- Vite must not pre-bundle the package, so its image encoding worker resolves: `vite.config.ts` lists it in `optimizeDeps.exclude`. Its own dependencies then have to be pre-bundled by name, because some are CommonJS (for example `debug` under `socket.io-client`) and the dev server cannot serve those as-is: the page stays white with "does not provide an export named default". `vite.config.ts` reads the package's `package.json` and adds each dependency as `@infinidream/shared > name`, and each peer dependency by name, to `optimizeDeps.include`, so a new dependency in the package needs no change here.
 - The package reads no `VITE_` variables. `src/shared-config.ts` passes them: `configureSharedFromEnv()` (API and socket URLs, version, environment) and `TELEMETRY_KEYS` for `startTelemetry()`.
 - `props.theme` in the app's own styled components is typed by `src/styled-theme.d.ts`, which imports `@infinidream/shared/types/styled-theme`.
 - **Bootstrap:** the app starts the package in its entry file and mounts it with one component.
