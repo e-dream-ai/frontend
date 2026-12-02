@@ -1,5 +1,4 @@
 import { execFileSync } from "node:child_process";
-import { createRequire } from "node:module";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type ConfigEnv, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -12,28 +11,6 @@ const LEGACY_STUDIO_PATH = "/studio";
 const originSchema = z
   .url({ protocol: /^https?$/ })
   .transform((value) => new URL(value).origin);
-
-const SHARED_PACKAGE = "@infinidream/shared";
-const UNBUNDLED_DEPS = ["@jsquash/webp"];
-
-const sharedManifest = z
-  .object({
-    dependencies: z.record(z.string(), z.string()),
-    peerDependencies: z.record(z.string(), z.string()),
-  })
-  .parse(createRequire(import.meta.url)(`${SHARED_PACKAGE}/package.json`));
-
-const sharedOptimizeDeps = {
-  exclude: [SHARED_PACKAGE, ...UNBUNDLED_DEPS],
-  include: [
-    ...Object.keys(sharedManifest.dependencies)
-      .filter(
-        (name) => !name.startsWith("@types/") && !UNBUNDLED_DEPS.includes(name),
-      )
-      .map((name) => `${SHARED_PACKAGE} > ${name}`),
-    ...Object.keys(sharedManifest.peerDependencies),
-  ],
-};
 
 const git = (...args: string[]) => {
   try {
@@ -86,7 +63,7 @@ export default defineConfig((env) => {
     server: { host: true, port: 5173, strictPort: true },
     preview: { port: 4173, strictPort: true },
     worker: { format: "es", plugins: () => [tsconfigPaths()] },
-    optimizeDeps: sharedOptimizeDeps,
+    optimizeDeps: { exclude: ["@jsquash/webp"] },
     plugins: [
       react(),
       tsconfigPaths(),

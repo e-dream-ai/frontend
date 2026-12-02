@@ -1,5 +1,6 @@
 import { configureShared } from "@infinidream/shared/config/shared-config";
 import type { SharedEnvironment } from "@infinidream/shared/config/shared-config";
+import ImageEncodeWorker from "@infinidream/shared/utils/image-encode/image-encode.worker?worker";
 
 const ENVIRONMENTS: Partial<Record<string, SharedEnvironment>> = {
   prod: "production",
@@ -13,6 +14,7 @@ export const configureSharedFromEnv = () =>
     socketUrl: import.meta.env.VITE_SOCKET_URL || undefined,
     clientVersion: import.meta.env.VITE_COMMIT_REF,
     environment: ENVIRONMENTS[import.meta.env.MODE],
+    createImageEncodeWorker: () => new ImageEncodeWorker(),
   });
 
 export const TELEMETRY_KEYS = {
