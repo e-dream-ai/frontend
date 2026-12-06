@@ -28,21 +28,19 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { ChevronRight } from "lucide-react";
 // import InputPassword from "@/components/shared/input-password/input-password";
-import { useSearchParams } from "react-router-dom";
+import { useSecretSearchParams } from "@/hooks/useSecretSearchParams";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import router from "@/routes/router";
 
 const SECTION_ID = "signup";
+const SECRET_PARAMS = ["invite", "email"] as const;
 
 export const SignupPage: React.FC = () => {
   const { t } = useTranslation();
   // const { showModal } = useModal();
 
-  const [searchParams] = useSearchParams();
-
-  // Get specific search parameters
-  const code = searchParams.get("invite") ?? "";
-  const email = searchParams.get("email") ?? "";
+  const { invite: code = "", email = "" } =
+    useSecretSearchParams(SECRET_PARAMS);
 
   // const handleOpenForgotPasswordModal = () => {
   //   showModal(ModalsKeys.FORGOT_PASSWORD_MODAL);

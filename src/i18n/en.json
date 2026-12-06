@@ -155,14 +155,6 @@
         "unknown_message": "An unexpected error occurred. Please try again."
       }
     },
-    "confirm_forgot_password": {
-      "code": "Code",
-      "new_password": "New Password",
-      "confirm_new_password": "Confirm New Password",
-      "change_password": "Change Password",
-      "password_change_successfully": "Password changed successfully.",
-      "error_changing_password": "Error changing user password."
-    },
     "create": {
       "title": "Create",
       "dream_tab_title": "Create dream",

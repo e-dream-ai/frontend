@@ -25,12 +25,6 @@ import { useVideoJs } from "@/hooks/useVideoJS";
 import { RouteLoader } from "@infinidream/shared/components/route-loader/route-loader";
 
 const AboutPage = lazy(() => import("@/components/pages/about/about.page"));
-const ConfirmForgotPassword = lazy(
-  () =>
-    import(
-      "@/components/pages/confirm-forgot-password/confirm-forgot-password.page"
-    ),
-);
 const FeedPage = lazy(() => import("@/components/pages/feed/feed.page"));
 const HelpPage = lazy(() => import("@/components/pages/help/help.page"));
 const InstallPage = lazy(
@@ -121,7 +115,7 @@ export const RootElement = () => {
    */
   useEffect(() => {
     trackPageview();
-  }, [location]);
+  }, [location.pathname]);
 
   return (
     <PageContainer>
@@ -158,10 +152,6 @@ export const router = createBrowserRouter([
             <Navigate to={ROUTES.REMOTE_CONTROL} replace />;
           </ProtectedRoute>
         ),
-      },
-      {
-        path: ROUTES.CONFIRM_FORGOT_PASSWORD,
-        element: <ConfirmForgotPassword />,
       },
       {
         path: `${ROUTES.PLAYGROUND}/*`,

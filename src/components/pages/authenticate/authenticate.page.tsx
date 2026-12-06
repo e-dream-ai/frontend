@@ -11,20 +11,21 @@ import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import { AuthAlert, AuthAlertActionLink, AuthCard } from "@/components/shared";
 import { useCallback, useEffect, useState } from "react";
 import useAuthenticate from "@/api/auth/useAuthenticate";
-import { Navigate, useSearchParams } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+import { useSecretSearchParams } from "@/hooks/useSecretSearchParams";
 import { AnimatePresence } from "framer-motion";
 import type { AuthErrorInfo } from "@/utils/auth-error.util";
 import { classifyAuthError, extractAuthError } from "@/utils/auth-error.util";
 import { VerifyingBlock } from "./authenticate.styled";
 
 const SECTION_ID = "authenticate";
+const SECRET_PARAMS = ["code"] as const;
 
 export const AuthenticatePage: React.FC = () => {
   const { t } = useTranslation();
   const { login } = useAuth();
   const { mutate } = useAuthenticate();
-  const [searchParams] = useSearchParams();
-  const code = searchParams.get("code");
+  const { code } = useSecretSearchParams(SECRET_PARAMS);
 
   const [authError, setAuthError] = useState<AuthErrorInfo | null>(null);
 
