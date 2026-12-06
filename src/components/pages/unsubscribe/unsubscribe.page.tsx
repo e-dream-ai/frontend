@@ -10,9 +10,11 @@ import type { AxiosError } from "axios";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useSecretSearchParams } from "@/hooks/useSecretSearchParams";
 
 const SECTION_ID = "unsubscribe";
+const SECRET_PARAMS = ["token"] as const;
 
 type UnsubscribeState =
   | "missing_token"
@@ -37,8 +39,7 @@ const decodeTokenEmail = (token: string): string | null => {
 export const UnsubscribePage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const token = (searchParams.get("token") ?? "").trim();
+  const token = (useSecretSearchParams(SECRET_PARAMS).token ?? "").trim();
   const [state, setState] = useState<UnsubscribeState>(
     token ? "confirm" : "missing_token",
   );

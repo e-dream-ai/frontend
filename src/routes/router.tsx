@@ -121,7 +121,7 @@ export const RootElement = () => {
    */
   useEffect(() => {
     trackPageview();
-  }, [location]);
+  }, [location.pathname]);
 
   return (
     <PageContainer>
