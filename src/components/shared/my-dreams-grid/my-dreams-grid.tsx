@@ -25,7 +25,12 @@ const MyDreamsGrid: React.FC<MyDreamsGridProps> = ({
   const { t } = useTranslation();
   const theme = useTheme();
 
-  const { data, isLoading, fetchNextPage, hasNextPage } = useMyDreamsInfinite({
+  const {
+    data,
+    isPending: isLoading,
+    fetchNextPage,
+    hasNextPage,
+  } = useMyDreamsInfinite({
     search,
     mediaType,
     userUUID,

@@ -1,5 +1,5 @@
-import { ROLES } from "@/constants/role.constants";
-import { User } from "@/types/auth.types";
+import { ROLES } from "@infinidream/shared/constants/role.constants";
+import type { User } from "@infinidream/shared/types/auth.types";
 
 export const getUserName = (user?: Omit<User, "token">) => user?.name || "-";
 

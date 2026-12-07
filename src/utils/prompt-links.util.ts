@@ -1,4 +1,4 @@
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { isUuid } from "@/utils/string.util";
 
 export type PromptLinkTarget = "dream" | "playlist" | "keyframe";
@@ -42,7 +42,7 @@ export const findPromptUuidLinks = (doc: string): PromptUuidLink[] => {
   let match: RegExpExecArray | null;
 
   while ((match = stringLiterals.exec(doc)) !== null) {
-    const [, content, colon] = match;
+    const [, content = "", colon] = match;
     const uuid = content.trim();
 
     if (isUuid(uuid)) {

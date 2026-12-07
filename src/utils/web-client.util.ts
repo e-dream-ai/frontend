@@ -1,10 +1,6 @@
-import {
-  BRIGHTNESS,
-  INITIAL_DECODER_FPS,
-  SPEEDS,
-} from "@/constants/web-client.constants";
-import { Dream } from "@/types/dream.types";
-import { HistoryItem, PlaylistNavigation } from "@/types/web-client.types";
+import { INITIAL_DECODER_FPS } from "@/constants/web-client.constants";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { HistoryItem, PlaylistNavigation } from "@/types/web-client.types";
 
 // playlist navigation using keyframe concatenation based on -> https://github.com/e-dream-ai/client/issues/89
 export const getPlaylistNavigation = ({
@@ -42,7 +38,7 @@ export const getPlaylistNavigation = ({
 
   // if history position doesn't match last played dream, return proper next dream
   if (!isHistoryMatchingPlayback) {
-    const nextDream = history[nextHistoryPosition].dream;
+    const nextDream = history[nextHistoryPosition]?.dream;
 
     return {
       previous: previousDream ?? null,
@@ -77,7 +73,7 @@ export const getPlaylistNavigation = ({
 
     return {
       previous: previousDream ?? null,
-      next: randomDream,
+      next: randomDream ?? null,
       isNextConcatenated: true,
       allDreamsPlayed,
     };
@@ -90,29 +86,6 @@ export const getPlaylistNavigation = ({
     isNextConcatenated: false,
     allDreamsPlayed,
   };
-};
-
-// helper function to find current speed key
-export const findCurrentSpeedKey = (
-  currentSpeed: number,
-  speeds: typeof SPEEDS,
-) => {
-  return (
-    Object.entries(speeds).find(([, value]) => value === currentSpeed)?.[0] ||
-    "4"
-  );
-};
-
-// helper function to find current brightness key
-export const findCurrentBrightnessKey = (
-  currentBrightness: number,
-  brightnesses: typeof BRIGHTNESS,
-) => {
-  return (
-    Object.entries(brightnesses).find(
-      ([, value]) => value === currentBrightness,
-    )?.[0] || "4"
-  );
 };
 
 // from desktop client
@@ -135,13 +108,6 @@ export function calculatePlaybackRateFromSpeed(
     perceptualFPSToDecoderFPS(speedToPerceptualFPS(speed), activityLevel) /
     INITIAL_DECODER_FPS
   );
-}
-
-export function multiplyPerceptualFPS(
-  multiplier: number,
-  perceptualFPS: number,
-) {
-  return multiplier * perceptualFPS;
 }
 
 export function tapsToBrightness(taps: number) {

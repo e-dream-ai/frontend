@@ -1,4 +1,4 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import useSignup from "@/api/auth/useSignup";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
@@ -17,7 +17,8 @@ import {
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { SignupFormValues, getSignupSchema } from "@/schemas/signup.schema";
+import type { SignupFormValues } from "@/schemas/signup.schema";
+import { SignupSchema } from "@/schemas/signup.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEnvelope,
@@ -27,22 +28,19 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { ChevronRight } from "lucide-react";
 // import InputPassword from "@/components/shared/input-password/input-password";
-import { useSearchParams } from "react-router-dom";
-import { ROUTES } from "@/constants/routes.constants";
+import { useSecretSearchParams } from "@/hooks/useSecretSearchParams";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import router from "@/routes/router";
 
 const SECTION_ID = "signup";
+const SECRET_PARAMS = ["invite", "email"] as const;
 
 export const SignupPage: React.FC = () => {
   const { t } = useTranslation();
   // const { showModal } = useModal();
 
-  const [searchParams] = useSearchParams();
-  const signupSchema = getSignupSchema();
-
-  // Get specific search parameters
-  const code = searchParams.get("invite") ?? "";
-  const email = searchParams.get("email") ?? "";
+  const { invite: code = "", email = "" } =
+    useSecretSearchParams(SECRET_PARAMS);
 
   // const handleOpenForgotPasswordModal = () => {
   //   showModal(ModalsKeys.FORGOT_PASSWORD_MODAL);
@@ -55,7 +53,7 @@ export const SignupPage: React.FC = () => {
     formState: { errors, isValid, isDirty },
     reset,
   } = useForm<SignupFormValues>({
-    resolver: yupResolver(signupSchema),
+    resolver: zodResolver(SignupSchema),
     values: {
       code,
       email: email,
@@ -67,7 +65,7 @@ export const SignupPage: React.FC = () => {
     },
   });
 
-  const { mutate: mutateSignup, isLoading: isSignupLoading } = useSignup();
+  const { mutate: mutateSignup, isPending: isSignupLoading } = useSignup();
 
   const isLoading = isSignupLoading;
   const termsAccepted = !!watch("terms");
@@ -88,7 +86,7 @@ export const SignupPage: React.FC = () => {
           if (data.success) {
             toast.success(t("page.signup.user_signup_successfully"));
             reset();
-            router.navigate(ROUTES.MAGIC, {
+            void router.navigate(ROUTES.MAGIC, {
               state: {
                 email,
                 isEmailVerification: true,

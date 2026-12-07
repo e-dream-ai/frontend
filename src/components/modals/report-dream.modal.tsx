@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
   Input,
@@ -11,11 +11,9 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import {
-  CreateReportFormValues,
-  CreateReportSchema,
-} from "@/schemas/create-report.schema";
-import { ConfirmModalTypes, ModalComponent } from "@/types/modal.types";
+import type { CreateReportFormValues } from "@/schemas/create-report.schema";
+import { CreateReportSchema } from "@/schemas/create-report.schema";
+import type { ConfirmModalTypes } from "@infinidream/shared/types/modal.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faAngleRight,
@@ -26,15 +24,15 @@ import {
 import { useCreateReport } from "@/api/report/mutation/useCreateReport";
 import { UNLICENSED_TYPE_ID } from "@/constants/report.constants";
 import { useReportTypes } from "@/api/report/query/useReportTypes";
-import { Dream } from "@/types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { removeEmptyString } from "@/utils/string.util";
 
 export const ReportDreamModal: React.FC<
-  ModalComponent<ConfirmModalTypes> & { dream: Dream }
+  ConfirmModalTypes & { dream: Dream }
 > = ({ isOpen = false, onCancel, dream }) => {
   const { t } = useTranslation();
-  const { mutate, isLoading } = useCreateReport();
-  const { data, isLoading: loadingTypes } = useReportTypes();
+  const { mutate, isPending: isLoading } = useCreateReport();
+  const { data, isPending: loadingTypes } = useReportTypes();
 
   const typesOptions = useMemo(
     () =>
@@ -53,7 +51,7 @@ export const ReportDreamModal: React.FC<
     reset,
     watch,
   } = useForm<CreateReportFormValues>({
-    resolver: yupResolver(CreateReportSchema),
+    resolver: zodResolver(CreateReportSchema),
   });
 
   const watchedType = watch("type");
@@ -105,7 +103,7 @@ export const ReportDreamModal: React.FC<
               before={<FontAwesomeIcon icon={faWarning} />}
               options={typesOptions}
               // onChange={handleTypeSelectChange}
-              error={errors.type?.label?.message}
+              error={errors.type?.message}
               isDisabled={isLoading}
             />
           )}

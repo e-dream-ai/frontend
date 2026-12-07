@@ -14,8 +14,7 @@ const SECTION_ID = "remote-control";
 
 const RemoteControlPage: React.FC = () => {
   const { t } = useTranslation();
-  const { isWebClientActive, startWebPlayer, setWebClientActive } =
-    useWebClient();
+  const { isWebClientActive, startWebPlayer, stopWebPlayer } = useWebClient();
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
@@ -24,11 +23,7 @@ const RemoteControlPage: React.FC = () => {
     }
   }, [searchParams, isWebClientActive, startWebPlayer]);
 
-  useEffect(() => {
-    return () => {
-      setWebClientActive(false);
-    };
-  }, [setWebClientActive]);
+  useEffect(() => stopWebPlayer, [stopWebPlayer]);
 
   return (
     <Container>

@@ -1,7 +1,7 @@
 import React, { createContext, memo, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyledItemCardList } from "@/components/shared/item-card-list/item-card-list.styled";
-import { HighlightPosition } from "@/types/item-card.types";
+import type { HighlightPosition } from "@/types/item-card.types";
 
 type DragPreview = {
   itemId: number;

@@ -1,11 +1,7 @@
 import isEmail from "validator/lib/isEmail";
-import * as yup from "yup";
+import { requiredString } from "@infinidream/shared/schemas/form-fields";
 
-export const emailSchema = yup
-  .string()
-  .test(
-    "is-valid-email",
-    "Please enter a valid email address.",
-    (value) => !value || isEmail(value),
-  )
-  .required("Email is required.");
+export const emailSchema = requiredString("Email is required.").refine(
+  (value) => !value || isEmail(value),
+  "Please enter a valid email address.",
+);

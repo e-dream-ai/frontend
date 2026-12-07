@@ -1,4 +1,5 @@
-import React, {
+import type React from "react";
+import {
   createContext,
   useCallback,
   useEffect,
@@ -6,62 +7,57 @@ import React, {
   useRef,
   useState,
 } from "react";
-import useAuth from "@/hooks/useAuth";
-import { Dream } from "@/types/dream.types";
-import { Playlist } from "@/types/playlist.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 import { useVideoJs } from "@/hooks/useVideoJS";
-import {
+import type {
   RemoteControlEventData,
   RemoteEvent,
-} from "@/types/remote-control.types";
+} from "@infinidream/shared/types/remote-control.types";
 import {
   calculatePlaybackRateFromSpeed,
-  getPlaylistNavigation,
   tapsToBrightness,
 } from "@/utils/web-client.util";
-import useSocket from "@/hooks/useSocket";
+import type { PlaybackMode } from "@/utils/play-queue";
+import { PlayQueue } from "@/utils/play-queue";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 import {
   NEW_REMOTE_CONTROL_EVENT,
   REMOTE_CONTROLS,
-} from "@/constants/remote-control.constants";
-import { WEB_CLIENT_STATUS_EVENT } from "@/constants/remote-control.constants";
+} from "@infinidream/shared/constants/remote-control.constants";
+import { WEB_CLIENT_STATUS_EVENT } from "@infinidream/shared/constants/remote-control.constants";
 import { CREDIT_OVERLAY_ID } from "@/constants/web-client.constants";
-import { useVideoJSOverlay } from "@/hooks/useVideoJSOverlay";
-import {
-  HistoryItem,
-  PlaylistDirection,
+import type {
   PlaylistNavigation,
   SpeedControls,
   SpeedLevels,
 } from "@/types/web-client.types";
+import { PlaylistDirection } from "@/types/web-client.types";
 import {
   LONG_CROSSFADE_DURATION,
   VIDEOJS_EVENTS,
 } from "@/constants/video-js.constants";
-import { useLocation } from "react-router-dom";
-import { ROUTES } from "@/constants/routes.constants";
-import useSocketEventListener from "@/hooks/useSocketEventListener";
-import { fetchDream } from "@/api/dream/query/useDream";
-import { fetchAllPlaylistItems } from "@/api/playlist/query/usePlaylistItems";
-import { joinPaths } from "@/utils/router.util";
-import { setCurrentUserDreamOptimistically } from "@/api/dream/utils/dream-utils";
-import { useUserDislikes } from "@/api/user/query/useUserDislikes";
-import { useDefaultPlaylist } from "@/api/playlist/query/useDefaultPlaylist";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import useSocketEventListener from "@infinidream/shared/hooks/useSocketEventListener";
+import { fetchDream } from "@infinidream/shared/api/dream/query/useDream";
+import { fetchAllPlaylistItems } from "@infinidream/shared/api/playlist/query/usePlaylistItems";
+import { joinPaths } from "@infinidream/shared/utils/router.util";
+import { setCurrentUserDreamOptimistically } from "@infinidream/shared/api/dream/utils/dream-utils";
+import { useUserDislikes } from "@infinidream/shared/api/user/query/useUserDislikes";
+import { useDefaultPlaylist } from "@infinidream/shared/api/playlist/query/useDefaultPlaylist";
+import { useCurrentDream } from "@infinidream/shared/api/dream/query/useCurrentDream";
+import { useCurrentPlaylist } from "@infinidream/shared/api/playlist/query/useCurrentPlaylist";
 
 type WebClientContextType = {
   isWebClientActive: boolean;
-  isWebClientAvailable: boolean;
-  playingDream?: Dream;
-  handlers: Record<RemoteEvent, () => void>;
   speedLevel: number;
   isCreditOverlayVisible: boolean;
   isRepeatMode: boolean;
   isShuffleMode: boolean;
-  setWebClientActive: (isActive: boolean) => void;
-  setWebPlayerAvailable: (isActive: boolean) => void;
-  handleOnEnded: () => void;
   startWebPlayer: () => void;
+  stopWebPlayer: () => void;
 };
+
+const SEEK_STEP_SECONDS = 10;
 
 type NextHandlerProps = {
   longTransition?: boolean;
@@ -78,20 +74,13 @@ export const WebClientContext = createContext<WebClientContextType>(
 export const WebClientProvider: React.FC<{
   children?: React.ReactNode;
 }> = ({ children }) => {
-  // location
-  const location = useLocation();
   // socket
   const { emit, socket } = useSocket();
-  const {
-    currentDream,
-    currentPlaylist,
-    refreshCurrentDream,
-    refreshCurrentPlaylist,
-  } = useAuth();
+  const { currentDream, refreshCurrentDream } = useCurrentDream();
+  const { currentPlaylist, refreshCurrentPlaylist } = useCurrentPlaylist();
 
   // videojs
   const {
-    players,
     isReady,
     activePlayer,
     addEventListener,
@@ -99,31 +88,17 @@ export const WebClientProvider: React.FC<{
     setPlaybackRate: setPlayerPlaybackRate,
     playVideo,
     preloadVideo,
+    resume,
+    togglePaused,
+    seekBy,
+    getRemainingTime,
     toggleFullscreen,
+    showOverlay,
+    hideOverlay,
   } = useVideoJs();
 
-  // prev active player data to track changes
-  const prevActivePlayerRef = useRef<string | null>(null);
-  const playerInstance = useMemo(
-    () => players.find((p) => p.id === activePlayer),
-    [players, activePlayer],
-  );
-
-  // overlay
-  const { showOverlay, hideOverlay } = useVideoJSOverlay(
-    playerInstance?.player ? [playerInstance.player] : [],
-  );
-
-  // Dream and playlist values
-  const playingDreamRef = useRef<Dream>();
-  const playingPlaylistRef = useRef<Playlist>();
-  // Playlist navigation state
-  const playlistNavigationRef = useRef<PlaylistNavigation>();
-  const playlistHistoryPositionRef = useRef<number>(0);
   // Played dreams to control dreams concatenation -> https://github.com/e-dream-ai/client/issues/89
-  const historyRef = useRef<Array<HistoryItem>>([]);
-  // Disliked dreams ref
-  const dislikedDreamsRef = useRef<Array<string>>([]);
+  const [queue] = useState(() => new PlayQueue());
   // Show credits overlay ref
   const showCreditOverlayRef = useRef(false);
   const [isCreditOverlayVisible, setIsCreditOverlayVisible] =
@@ -131,27 +106,17 @@ export const WebClientProvider: React.FC<{
   // Used to prevent multiple calls to handlers.next() on automatic video change
   const transitioningRef = useRef(false);
   // Tracks a user-initiated request to start playback
-  const activationRequestedRef = useRef(false);
+  const startRequestedRef = useRef(false);
 
   /**
    * indicates if the web player is currently active
    */
   const [isWebClientActive, setIsWebClientActive] = useState<boolean>(false);
-  /**
-   * indicates if the web client play button can be shown to the user
-   */
-  const [isWebClientAvailable, setIsWebClientAvailable] =
-    useState<boolean>(false);
 
   // player states
-  const [, setPaused] = useState<boolean>(false);
-  const [, setPlaybackRate] = useState<number>(() =>
-    calculatePlaybackRateFromSpeed(8, 1),
-  );
   const [brightness, setBrightness] = useState<number>(40);
   const [speedLevel, setSpeedLevel] = useState<number>(9);
   const lastNonZeroSpeedRef = useRef<number>(8);
-  type PlaybackMode = "normal" | "repeat" | "shuffle";
   const [playbackMode, setPlaybackMode] = useState<PlaybackMode>("normal");
   const isRepeatMode = playbackMode === "repeat";
   const isShuffleMode = playbackMode === "shuffle";
@@ -175,33 +140,30 @@ export const WebClientProvider: React.FC<{
     [dislikesData],
   );
 
-  const setWebClientActive = useCallback((isActive: boolean) => {
-    setIsWebClientActive(isActive);
+  const startWebPlayer = useCallback(() => {
+    startRequestedRef.current = true;
+    setIsWebClientActive(true);
   }, []);
 
-  const setWebPlayerAvailable = useCallback((isActive: boolean) => {
-    setIsWebClientAvailable(isActive);
+  const stopWebPlayer = useCallback(() => {
+    startRequestedRef.current = false;
+    setIsWebClientActive(false);
   }, []);
 
   const updateCreditOverlay = useCallback(() => {
     // Hide overlay if is showing one already
-    hideOverlay(CREDIT_OVERLAY_ID);
+    void hideOverlay(CREDIT_OVERLAY_ID);
 
     // Early return if no current dream is playing
-    if (!playingDreamRef.current) {
+    if (!queue.playingDream) {
       return;
     }
 
     // Destructure playing dream and playlist values
-    const {
-      name = "",
-      uuid = "",
-      displayedOwner,
-      user,
-    } = playingDreamRef.current;
+    const { name = "", uuid = "", displayedOwner, user } = queue.playingDream;
 
     const { name: playlistName = "", uuid: playlistUuid = "" } =
-      playingPlaylistRef.current || {};
+      queue.playlist || {};
 
     // Display values
     const dreamName = name || uuid;
@@ -209,23 +171,19 @@ export const WebClientProvider: React.FC<{
     const playlist = playlistName || playlistUuid || "Default Playlist";
 
     // Update overlay with new content
-    const overlayContent = `
-        <div>
-          ${dreamName ? `<div>title: ${dreamName}</div>` : ""}
-          ${artist ? `<div>artist: ${artist}</div>` : ""}
-          ${playlist ? `<div>playlist: ${playlist}</div>` : ""}
-        </div>
-      `;
-
-    showOverlay({
+    void showOverlay({
       id: CREDIT_OVERLAY_ID,
-      content: overlayContent,
+      lines: [
+        ...(dreamName ? [`title: ${dreamName}`] : []),
+        `artist: ${artist}`,
+        `playlist: ${playlist}`,
+      ],
     });
-  }, [showOverlay, hideOverlay]);
+  }, [queue, showOverlay, hideOverlay]);
 
   const toggleCreditOverlay = useCallback(() => {
     if (showCreditOverlayRef.current) {
-      hideOverlay(CREDIT_OVERLAY_ID);
+      void hideOverlay(CREDIT_OVERLAY_ID);
       showCreditOverlayRef.current = false;
       setIsCreditOverlayVisible(false);
     } else {
@@ -235,98 +193,20 @@ export const WebClientProvider: React.FC<{
     }
   }, [updateCreditOverlay, hideOverlay]);
 
-  // Get next dream to play having direction
-  const getNextDream = useCallback((direction: PlaylistDirection) => {
-    return playlistNavigationRef?.current?.[direction];
-  }, []);
-
-  const addDreamToHistory = useCallback(
-    (dream: Dream, wasConcatenated: boolean) => {
-      // Add dream to history if is not already included
-      if (!historyRef.current.some((pd) => dream.uuid === pd.dream.uuid)) {
-        historyRef.current.push({ dream, wasConcatenated });
-        return true;
-      }
-      return false;
-    },
-    [],
-  );
-
-  const resetHistory = useCallback(() => {
-    historyRef.current = [];
-    playlistHistoryPositionRef.current = 0;
-  }, []);
-
   /**
    * Preloads navigation videos.
    */
   const preloadNavigationVideos = useCallback(
-    async (navigation: PlaylistNavigation) => {
+    (navigation: PlaylistNavigation) => {
       if (navigation.previous?.video) {
-        preloadVideo(navigation.previous.video);
+        void preloadVideo(navigation.previous.video);
       }
       if (navigation.next?.video) {
-        preloadVideo(navigation.next.video);
+        void preloadVideo(navigation.next.video);
       }
     },
     [preloadVideo],
   );
-
-  /**
-   * Updates playlist navigation into playlistNavigationRef.
-   * Obtains next and previous dream in the playlist. Calculates isNextConcatenated value too.
-   */
-  const updatePlaylistNavigation = useCallback(() => {
-    // Extract dreams based on available source
-    const extractedDreams = playingPlaylistRef.current
-      ? // Get dreams from the playing playlist
-        (playingPlaylistRef.current.items ?? [])
-          .filter((playlistItem) => Boolean(playlistItem.dreamItem))
-          .map((playlistItem) => playlistItem.dreamItem!)
-      : // Otherwise fallbacks into the default playlist
-        defaultPlaylistDreams;
-
-    // Filter out any disliked dreams
-    const playingPlaylistDreams: Dream[] = extractedDreams.filter(
-      (dream) => !dislikedDreamsRef.current.includes(dream.uuid),
-    );
-
-    const navigation = getPlaylistNavigation({
-      playingDream: playingDreamRef.current,
-      playingPlaylistDreams,
-      history: historyRef.current,
-      historyPosition: playlistHistoryPositionRef.current,
-    });
-
-    playlistNavigationRef.current = navigation;
-
-    if (navigation.allDreamsPlayed) {
-      resetHistory();
-    }
-
-    preloadNavigationVideos(navigation);
-  }, [defaultPlaylistDreams, preloadNavigationVideos, resetHistory]);
-
-  const getPlayableDreamPool = useCallback((): Dream[] => {
-    const playlistDreams = playingPlaylistRef.current
-      ? (playingPlaylistRef.current.items ?? [])
-          .map((playlistItem) => playlistItem.dreamItem)
-          .filter((dream): dream is Dream => Boolean(dream))
-      : defaultPlaylistDreams;
-
-    return playlistDreams.filter(
-      (dream) => !dislikedDreamsRef.current.includes(dream.uuid),
-    );
-  }, [defaultPlaylistDreams]);
-
-  const selectRandomDream = useCallback((): Dream | null => {
-    const playableDreams = getPlayableDreamPool();
-    if (!playableDreams.length) {
-      return null;
-    }
-    const randomIndex = Math.floor(Math.random() * playableDreams.length);
-    return playableDreams[randomIndex];
-  }, [getPlayableDreamPool]);
 
   // plays dream and updates state
   const playDream = useCallback(
@@ -340,7 +220,7 @@ export const WebClientProvider: React.FC<{
       if (!dreamToPlay?.video) return false;
       // playing log
 
-      playingDreamRef.current = dreamToPlay;
+      queue.playingDream = dreamToPlay;
       const played = await playVideo(dreamToPlay.video, options);
 
       // if video was not played return false
@@ -360,123 +240,61 @@ export const WebClientProvider: React.FC<{
 
       return true;
     },
-    [emit, playVideo],
+    [queue, emit, playVideo],
   );
-
-  const sleep = (ms: number) =>
-    new Promise((resolve) => setTimeout(resolve, ms));
 
   // used to play dreams that are not handled by navigation events (next/prev)
   const playDreamWithHistory = useCallback(
     async (dream?: Dream) => {
       if (!dream) return;
-      await sleep(10); // hack to avoid a race condition with instantiating the videojs component
       await playDream(dream);
-      // add dream to played dreams
-      const added = addDreamToHistory(dream, false);
-
-      if (added) {
-        // set position at last item
-        playlistHistoryPositionRef.current = Math.max(
-          historyRef.current.length - 1,
-          0,
-        );
-      } else {
-        // find position on played dreams
-        playlistHistoryPositionRef.current = Math.max(
-          historyRef.current.findIndex((h) => h.dream.uuid === dream.uuid),
-          0,
-        );
-      }
-      updatePlaylistNavigation();
+      preloadNavigationVideos(queue.enter(dream));
     },
-    [playDream, addDreamToHistory, updatePlaylistNavigation],
+    [queue, playDream, preloadNavigationVideos],
   );
 
   const handlePlaylistControl = useCallback(
     async (direction: PlaylistDirection, longTransition: boolean = false) => {
       if (transitioningRef.current) return false;
 
-      const shouldRepeatCurrent =
-        playbackMode === "repeat" && direction === PlaylistDirection.NEXT;
-      const shouldShuffleNext =
-        playbackMode === "shuffle" && direction === PlaylistDirection.NEXT;
-
-      let dream: Dream | null = null;
-      if (shouldRepeatCurrent) {
-        dream = playingDreamRef.current ?? null;
-      } else if (shouldShuffleNext) {
-        dream = selectRandomDream();
-      } else {
-        dream = getNextDream(direction) ?? null;
-      }
-
-      if (!dream) {
+      const step = queue.pick(direction, playbackMode);
+      if (!step) {
         return false;
       }
 
       transitioningRef.current = true;
 
-      const isNextConcatenated =
-        !shouldRepeatCurrent &&
-        !shouldShuffleNext &&
-        Boolean(playlistNavigationRef.current?.isNextConcatenated);
-
-      const played = await playDream(dream, {
-        skipCrossfade: isNextConcatenated,
+      const played = await playDream(step.dream, {
+        skipCrossfade: step.isConcatenated,
         longTransition: longTransition,
       });
 
-      if (played && !shouldRepeatCurrent) {
-        if (direction === PlaylistDirection.NEXT && historyRef.current.length) {
-          playlistHistoryPositionRef.current += 1;
-        } else if (direction === PlaylistDirection.PREVIOUS) {
-          playlistHistoryPositionRef.current = Math.max(
-            playlistHistoryPositionRef.current - 1,
-            0,
-          );
-        }
-
-        addDreamToHistory(
-          dream,
-          shouldShuffleNext ? false : isNextConcatenated,
-        );
-        updatePlaylistNavigation();
+      if (played && !step.isRepeat) {
+        preloadNavigationVideos(queue.advance(step));
       }
 
       transitioningRef.current = false;
 
       return played;
     },
-    [
-      playbackMode,
-      playDream,
-      getNextDream,
-      updatePlaylistNavigation,
-      addDreamToHistory,
-      selectRandomDream,
-    ],
+    [queue, playbackMode, playDream, preloadNavigationVideos],
   );
 
   const setSpeed = useCallback(
     (speed: number) => {
-      const playbackRate = calculatePlaybackRateFromSpeed(
-        speed,
-        playingDreamRef?.current?.activityLevel,
+      setPlayerPlaybackRate(
+        calculatePlaybackRateFromSpeed(
+          speed,
+          queue.playingDream?.activityLevel,
+        ),
       );
-      setPlayerPlaybackRate(playbackRate);
-      setPlaybackRate(playbackRate);
       setSpeedLevel(speed);
       if (speed > 0) {
         lastNonZeroSpeedRef.current = speed;
-        const isPaused = playerInstance?.player?.paused();
-        if (isPaused) {
-          playerInstance?.player?.play();
-          setPaused(false);
-        }
+        resume();
       }
     },
-    [setPlayerPlaybackRate, playerInstance],
+    [queue, setPlayerPlaybackRate, resume],
   );
 
   const speedControls = useMemo(
@@ -504,25 +322,16 @@ export const WebClientProvider: React.FC<{
       },
       brighter: () => {
         const newBrightness = brightness + 1;
-        setPlayerBrightness(tapsToBrightness(brightness));
+        setPlayerBrightness(tapsToBrightness(newBrightness));
         setBrightness(newBrightness);
       },
       darker: () => {
         const newBrightness = brightness - 1;
-        setPlayerBrightness(tapsToBrightness(brightness));
+        setPlayerBrightness(tapsToBrightness(newBrightness));
         setBrightness(newBrightness);
       },
       pause: () => {
-        // handle pause
-        const isPaused = playerInstance?.player?.paused();
-        if (isPaused) {
-          playerInstance?.player?.play();
-          setSpeedLevel(lastNonZeroSpeedRef.current);
-        } else {
-          playerInstance?.player?.pause();
-          setSpeedLevel(0);
-        }
-        setPaused(!isPaused);
+        setSpeedLevel(togglePaused() ? 0 : lastNonZeroSpeedRef.current);
       },
       playing: () => {},
       play_dream: () => {},
@@ -531,39 +340,21 @@ export const WebClientProvider: React.FC<{
       dislike: () => {},
       like_current_dream: () => {},
       dislike_current_dream: async () => {
-        if (!playingDreamRef.current) {
+        // Getting disliked dream uuid before playing next
+        const dislikedDreamUUID = queue.playingDream?.uuid;
+        if (!dislikedDreamUUID) {
           return;
         }
 
-        // Getting disliked dream uuid before playing next
-        const dislikedDreamUUID = playingDreamRef.current.uuid;
         // Play next dream
         const played = await handlePlaylistControl(PlaylistDirection.NEXT);
-        // await queryClient.refetchQueries([USER_DISLIKES_QUERY_KEY]);
-
         if (!played) {
           return;
         }
 
-        // Get disliked dream index
-        const dislikedDreamIndex = historyRef.current.findIndex(
-          (h) => h.dream.uuid === dislikedDreamUUID,
-        );
-
-        // Add it to disliked dreams locally
-        if (!dislikedDreamsRef.current.includes(dislikedDreamUUID)) {
-          dislikedDreamsRef.current.push(dislikedDreamUUID);
-        }
-
-        // If found an index (index !== -1) remove it from history and update navigation
-        if (dislikedDreamIndex !== -1) {
-          historyRef.current.splice(dislikedDreamIndex, 1);
-          playlistHistoryPositionRef.current = Math.max(
-            playlistHistoryPositionRef.current - 1,
-            0,
-          );
-          updatePlaylistNavigation();
-        }
+        // Add it to disliked dreams locally and remove it from history
+        const navigation = queue.dislike(dislikedDreamUUID);
+        if (navigation) preloadNavigationVideos(navigation);
       },
       previous: async () => handlePlaylistControl(PlaylistDirection.PREVIOUS),
       next: async (options?: NextHandlerProps) =>
@@ -572,18 +363,10 @@ export const WebClientProvider: React.FC<{
           options?.longTransition ?? false,
         ),
       forward: () => {
-        if (playerInstance?.player) {
-          const currentTime = playerInstance?.player.currentTime() ?? 0;
-          // 10 seconds
-          playerInstance?.player.currentTime(currentTime + 10);
-        }
+        seekBy(SEEK_STEP_SECONDS);
       },
       backward: () => {
-        if (playerInstance?.player) {
-          const currentTime = playerInstance?.player.currentTime() ?? 0;
-          // 10 seconds
-          playerInstance?.player.currentTime(Math.max(0, currentTime - 10));
-        }
+        seekBy(-SEEK_STEP_SECONDS);
       },
       credit: () => {
         toggleCreditOverlay();
@@ -593,7 +376,7 @@ export const WebClientProvider: React.FC<{
           joinPaths([
             import.meta.env.VITE_FRONTEND_URL,
             ROUTES.VIEW_DREAM,
-            playingDreamRef?.current?.uuid,
+            queue.playingDream?.uuid,
           ]),
           "_blank",
         );
@@ -615,51 +398,22 @@ export const WebClientProvider: React.FC<{
       ...speedControls,
     }),
     [
-      playerInstance,
+      queue,
       brightness,
       speedControls,
       speedLevel,
       setSpeed,
       setPlayerBrightness,
+      togglePaused,
+      seekBy,
       toggleCreditOverlay,
       toggleFullscreen,
       toggleRepeatMode,
       toggleShuffleMode,
       handlePlaylistControl,
-      updatePlaylistNavigation,
+      preloadNavigationVideos,
     ],
   );
-
-  // handles when a video ends playing
-  const handleOnEnded = useCallback(() => {
-    handlePlaylistControl(PlaylistDirection.NEXT);
-  }, [handlePlaylistControl]);
-
-  const startWebPlayer = useCallback(() => {
-    setIsWebClientActive(true);
-    activationRequestedRef.current = true;
-
-    // Try to start immediately; otherwise retry until ready
-    const MAX_TRIES = 8;
-    let tries = 0;
-
-    const attemptStart = async () => {
-      if (!activationRequestedRef.current) return;
-      // allow start if a playable dream exists, even if isReady is lagging
-      const canPlay = Boolean(playingDreamRef.current?.video);
-      if (canPlay) {
-        await playDreamWithHistory(playingDreamRef.current!);
-        activationRequestedRef.current = false;
-        return;
-      }
-      tries += 1;
-      if (tries < MAX_TRIES) {
-        window.setTimeout(attemptStart, 250);
-      }
-    };
-
-    void attemptStart();
-  }, [playDreamWithHistory]);
 
   useEffect(() => {
     emit(WEB_CLIENT_STATUS_EVENT, { active: isWebClientActive });
@@ -705,10 +459,10 @@ export const WebClientProvider: React.FC<{
         if (isWebClientActive) {
           await playDreamWithHistory(newDream);
         } else {
-          playingDreamRef.current = newDream;
-          preloadVideo(newDream.video);
-          resetHistory();
-          updatePlaylistNavigation();
+          queue.playingDream = newDream;
+          void preloadVideo(newDream.video);
+          queue.resetHistory();
+          preloadNavigationVideos(queue.refreshNavigation());
           // Update current dream in client cache so UI (e.g., CurrentDream) reflects the change immediately
           setCurrentUserDreamOptimistically(newDream);
         }
@@ -716,7 +470,7 @@ export const WebClientProvider: React.FC<{
       }
 
       if (event === REMOTE_CONTROLS.PLAYING.event) {
-        refreshCurrentDream();
+        void refreshCurrentDream();
       }
 
       // Only react to other events when the web player is active
@@ -725,7 +479,7 @@ export const WebClientProvider: React.FC<{
       }
 
       // execute handler synced with event
-      handlers?.[event]?.();
+      void handlers?.[event]?.();
 
       /**
        * Handle playlist events
@@ -735,18 +489,18 @@ export const WebClientProvider: React.FC<{
 
         if (playlist?.uuid) {
           const items = await fetchAllPlaylistItems(playlist.uuid);
-          playingPlaylistRef.current = { ...playlist, items };
+          queue.playlist = { ...playlist, items };
           const newDream = items.find((i) => Boolean(i.dreamItem))?.dreamItem;
 
           if (newDream) {
-            resetHistory();
-            playDreamWithHistory(newDream);
+            queue.resetHistory();
+            void playDreamWithHistory(newDream);
           }
         }
       }
 
       if (event === REMOTE_CONTROLS.RESET_PLAYLIST.event) {
-        refreshCurrentPlaylist();
+        void refreshCurrentPlaylist();
       }
     },
   );
@@ -754,7 +508,7 @@ export const WebClientProvider: React.FC<{
   // register events on videojs instance
   useEffect(() => {
     const handleTimeUpdate = async () => {
-      const remainingTime = Number(playerInstance?.player?.remainingTime());
+      const remainingTime = getRemainingTime();
 
       if (Number.isNaN(remainingTime)) return;
 
@@ -765,7 +519,7 @@ export const WebClientProvider: React.FC<{
         // should be triggered with half of time of the transition duration so that it takes 5 seconds in total between the two dreams?
         remainingTime <= LONG_CROSSFADE_DURATION / 2 &&
         // if is a concatenated transition, do not run a long transition
-        !playlistNavigationRef.current?.isNextConcatenated &&
+        !queue.navigation?.isNextConcatenated &&
         // verify transition lock state
         !transitioningRef.current
       ) {
@@ -790,81 +544,32 @@ export const WebClientProvider: React.FC<{
       cleanup1();
       cleanup2();
     };
-  }, [playerInstance, handlers, addEventListener]);
+  }, [queue, getRemainingTime, handlers, addEventListener]);
 
   // hook to update credit overlay after dream changed
   useEffect(() => {
-    if (activePlayer !== prevActivePlayerRef.current) {
-      // update prevActivePlayerRef value
-      prevActivePlayerRef.current = activePlayer;
-
-      // if showCreditOverlay update overlay
-      if (showCreditOverlayRef.current) {
-        updateCreditOverlay();
-      }
+    if (showCreditOverlayRef.current) {
+      updateCreditOverlay();
     }
   }, [activePlayer, updateCreditOverlay]);
 
-  // play current dream when user comes back to remote control page or isWebClientActive first time
   useEffect(() => {
-    // if pathname is RC and isWebClientActive, then play current dream
-    if (
-      // location should be remote control
-      location.pathname === ROUTES.REMOTE_CONTROL &&
-      // videojs instances should be ready
-      isReady &&
-      // web client should be active
-      isWebClientActive &&
-      // player is active
-      // should be a dream with the video source
-      playingDreamRef.current?.video
-    ) {
-      playDreamWithHistory(playingDreamRef.current);
-    }
-  }, [location.pathname, isReady, isWebClientActive, playDreamWithHistory]);
+    if (!isReady) return;
 
-  useEffect(() => {
-    if (
-      // location should be remote control
-      location.pathname === ROUTES.REMOTE_CONTROL &&
-      // videojs instances should be ready
-      isReady &&
-      // web client context loaded
-      true
-    ) {
-      // Prioritize the current dream if it exists
-      // Set it as playing dream and preload it
-      if (currentDream) {
-        playingDreamRef.current = currentDream;
-        preloadVideo(currentDream.video);
-        if (activationRequestedRef.current) {
-          void (async () => {
-            await playDreamWithHistory(currentDream);
-            activationRequestedRef.current = false;
-          })();
-        }
-        return;
-      }
+    const dream =
+      currentDream ??
+      defaultPlaylistDreams.find((d) => !queue.isDisliked(d.uuid));
+    if (!dream) return;
 
-      // If no current dream, attempt to use the first dream from the default playlist
-      const defaultPlaylistDream = defaultPlaylistDreams.find(
-        (d) => !dislikedDreamsRef.current.includes(d.uuid),
-      );
-
-      // Set it as playing dream and preload it
-      if (defaultPlaylistDream) {
-        playingDreamRef.current = defaultPlaylistDream;
-        preloadVideo(defaultPlaylistDream.video);
-        if (activationRequestedRef.current) {
-          void (async () => {
-            await playDreamWithHistory(defaultPlaylistDream);
-            activationRequestedRef.current = false;
-          })();
-        }
-      }
+    queue.playingDream = dream;
+    if (startRequestedRef.current) {
+      startRequestedRef.current = false;
+      void playDreamWithHistory(dream);
+    } else {
+      void preloadVideo(dream.video);
     }
   }, [
-    location.pathname,
+    queue,
     isReady,
     currentDream,
     defaultPlaylistDreams,
@@ -872,62 +577,50 @@ export const WebClientProvider: React.FC<{
     playDreamWithHistory,
   ]);
 
-  // Update playing playlist ref and lazily fetch its items for navigation
+  // Update playing playlist and lazily fetch its items for navigation
   useEffect(() => {
     // If same playlist, skip
-    if (playingPlaylistRef.current?.uuid === currentPlaylist?.uuid) {
+    if (queue.playlist?.uuid === currentPlaylist?.uuid) {
       return;
     }
-    playingPlaylistRef.current = currentPlaylist;
+    queue.playlist = currentPlaylist;
 
     if (currentPlaylist?.uuid) {
-      fetchAllPlaylistItems(currentPlaylist.uuid).then((items) => {
-        if (playingPlaylistRef.current?.uuid === currentPlaylist.uuid) {
-          playingPlaylistRef.current = { ...currentPlaylist, items };
+      void fetchAllPlaylistItems(currentPlaylist.uuid).then((items) => {
+        if (queue.playlist?.uuid === currentPlaylist.uuid) {
+          queue.playlist = { ...currentPlaylist, items };
         }
       });
     }
-  }, [currentPlaylist]);
+  }, [queue, currentPlaylist]);
 
-  // Update disliked dreams ref
   useEffect(() => {
-    dislikedDreamsRef.current = dislikedDreams;
-  }, [dislikedDreams]);
+    queue.setDefaultDreams(defaultPlaylistDreams);
+  }, [queue, defaultPlaylistDreams]);
 
-  // Cleans disliked dreams from history when dislikedDreams are updated
+  // Update disliked dreams and clean them from history
   useEffect(() => {
-    historyRef.current = historyRef.current.filter(
-      (h) => !dislikedDreams.includes(h.dream.uuid),
-    );
-  }, [dislikedDreams]);
+    queue.setDislikes(dislikedDreams);
+  }, [queue, dislikedDreams]);
 
   const memoedValue = useMemo(
     () => ({
       isWebClientActive,
-      isWebClientAvailable,
-      playingDream: playingDreamRef.current,
-      handlers,
       speedLevel,
       isCreditOverlayVisible,
       isRepeatMode,
       isShuffleMode,
-      setWebClientActive,
-      setWebPlayerAvailable,
-      handleOnEnded,
       startWebPlayer,
+      stopWebPlayer,
     }),
     [
       isWebClientActive,
-      isWebClientAvailable,
-      handlers,
       speedLevel,
       isCreditOverlayVisible,
       isRepeatMode,
       isShuffleMode,
-      setWebClientActive,
-      setWebPlayerAvailable,
-      handleOnEnded,
       startWebPlayer,
+      stopWebPlayer,
     ],
   );
 

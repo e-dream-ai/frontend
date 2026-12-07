@@ -1,5 +1,5 @@
 import { useTheme } from "styled-components";
-import Row, { Column } from "../row/row";
+import { Column, Row } from "@infinidream/shared/components/row/row";
 import Text from "../text/text";
 import { LogoIcon } from "./add-home-screen";
 import { useTranslation } from "react-i18next";

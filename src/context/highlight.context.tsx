@@ -1,17 +1,18 @@
-import React, {
+import type React from "react";
+import {
   createContext,
   useCallback,
   useEffect,
   useMemo,
   useReducer,
 } from "react";
-import {
+import type {
   HighlightAction,
   HighlightContextType,
-  HighlightKeys,
   HighlightState,
   HighlightValue,
 } from "@/constants/highlight.constants";
+import { HighlightKeys } from "@/constants/highlight.constants";
 
 const initialState: HighlightState = {
   newInvite: undefined,

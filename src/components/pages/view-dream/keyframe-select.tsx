@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useKeyframes } from "@/api/keyframe/query/useKeyframes";
-import { Control, Controller, useWatch } from "react-hook-form";
-import { UpdateDreamFormValues } from "@/schemas/update-dream.schema";
+import type { Control } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
+import type { UpdateDreamFormValues } from "@/forms/dream-edit-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faImage } from "@fortawesome/free-solid-svg-icons";
 import Select from "@/components/shared/select/select";
-import { PlacesType } from "react-tooltip";
-import { getKeyframeRoute } from "@/utils/router.util";
+import type { PlacesType } from "react-tooltip";
+import { getKeyframeRoute } from "@infinidream/shared/utils/router.util";
 
 type KeyframeSelectProps = {
   name: "startKeyframe" | "endKeyframe";
@@ -25,7 +26,7 @@ export const KeyframeSelect = ({
 }: KeyframeSelectProps) => {
   const [keyframeSearch, setKeyframeSearch] = useState<string>("");
 
-  const { data: keyframesData, isLoading: isKeyframesLoading } = useKeyframes({
+  const { data: keyframesData, isPending: isKeyframesLoading } = useKeyframes({
     search: keyframeSearch,
   });
 

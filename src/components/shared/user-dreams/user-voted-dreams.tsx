@@ -3,7 +3,7 @@ import { Column, ItemCard, ItemCardList, Row } from "@/components/shared";
 import Text from "@/components/shared/text/text";
 import { useTranslation } from "react-i18next";
 import { useInfiniteUserVotedDreams } from "@/api/user/query/useInfiniteUserVotedDreams";
-import { VoteType } from "@/types/vote.types";
+import type { VoteType } from "@/types/vote.types";
 import { Loader } from "../loader/loader";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { useTheme } from "styled-components";
@@ -26,12 +26,17 @@ const UserVotedDreams: React.FC<UserVotedDreamsProps> = ({
   const { t } = useTranslation();
   const theme = useTheme();
 
-  const { data, isLoading, isRefetching, fetchNextPage, hasNextPage } =
-    useInfiniteUserVotedDreams({
-      userUUID,
-      type,
-      search,
-    });
+  const {
+    data,
+    isPending: isLoading,
+    isRefetching,
+    fetchNextPage,
+    hasNextPage,
+  } = useInfiniteUserVotedDreams({
+    userUUID,
+    type,
+    search,
+  });
 
   const dreams = useMemo(
     () => data?.pages.flatMap((page) => page.data?.dreams ?? []) ?? [],

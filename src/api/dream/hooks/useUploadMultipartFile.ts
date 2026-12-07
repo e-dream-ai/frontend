@@ -1,5 +1,6 @@
 import { useState } from "react";
-import axios, { CancelTokenSource } from "axios";
+import type { CancelTokenSource } from "axios";
+import axios from "axios";
 import { MULTIPART_FILE_PART_SIZE } from "@/constants/modal.constants";
 import { useMutation } from "@tanstack/react-query";
 
@@ -47,15 +48,19 @@ export const useUploadMultipartFile = ({
       }
 
       let completedChunks = 0;
-      const uploadPromises = chunks.map((chunk, index) =>
-        uploadPart(urls[index], chunk, index + 1).then((result) => {
+      const uploadPromises = chunks.map((chunk, index) => {
+        const url = urls[index];
+        if (!url) {
+          throw new Error(`Missing upload url for part ${index + 1}`);
+        }
+        return uploadPart(url, chunk, index + 1).then((result) => {
           completedChunks++;
           setUploadProgress(
             Math.round((completedChunks / chunks.length) * 100),
           );
           return result;
-        }),
-      );
+        });
+      });
 
       return await Promise.all(uploadPromises);
     },

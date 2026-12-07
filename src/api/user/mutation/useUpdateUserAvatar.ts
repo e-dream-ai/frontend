@@ -1,10 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { FileFormValues } from "@/schemas/file.schema";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
-import { createImageFormData } from "@/utils/image-encode/image-encode";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { FileFormValues } from "@/schemas/file.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { createImageFormData } from "@infinidream/shared/utils/image-encode/image-encode";
 
 type MutateFunctionParams = {
   uuid?: string;
@@ -29,10 +32,8 @@ const updateUserAvatar = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useUpdateUserAvatar = ({ uuid }: { uuid?: string }) => {
-  return useMutation<ApiResponse<{ user: User }>, Error, FileFormValues>(
-    updateUserAvatar({ uuid }),
-    {
-      mutationKey: [UPDATE_USER_AVATAR_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ user: User }>, Error, FileFormValues>({
+    mutationFn: updateUserAvatar({ uuid }),
+    mutationKey: [UPDATE_USER_AVATAR_MUTATION_KEY],
+  });
 };

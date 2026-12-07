@@ -1,9 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ProfileFormRequest } from "@/schemas/profile.schema";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { ProfileFormRequest } from "@/schemas/profile.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const UPDATE_USER_MUTATION_KEY = "updateUser";
 
@@ -26,10 +29,8 @@ type HookProps = {
 };
 
 export const useUpdateUser = ({ uuid }: HookProps) => {
-  return useMutation<ApiResponse<{ user: User }>, Error, ProfileFormRequest>(
-    updateUser({ uuid }),
-    {
-      mutationKey: [UPDATE_USER_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ user: User }>, Error, ProfileFormRequest>({
+    mutationFn: updateUser({ uuid }),
+    mutationKey: [UPDATE_USER_MUTATION_KEY],
+  });
 };

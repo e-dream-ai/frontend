@@ -1,5 +1,5 @@
 import { Anchor, AnchorLink, Column, Row, Text } from "@/components/shared";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { useTranslation } from "react-i18next";
 import { FooterCol, FooterRow, StyledFooter } from "./footer.styled";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

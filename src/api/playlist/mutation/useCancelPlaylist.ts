@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CANCEL_PLAYLIST_MUTATION_KEY = "cancelPlaylist";
 
@@ -12,9 +12,7 @@ const cancelPlaylist = () => {
         `/v1/playlist/${uuid}/cancel`,
         {},
         {
-          headers: getRequestHeaders({
-            contentType: ContentType.json,
-          }),
+          headers: JSON_HEADERS,
         },
       )
       .then((res) => {
@@ -28,7 +26,8 @@ export const useCancelPlaylist = () => {
     ApiResponse<{ result: { cancelled: number } }>,
     Error,
     string
-  >(cancelPlaylist(), {
+  >({
+    mutationFn: cancelPlaylist(),
     mutationKey: [CANCEL_PLAYLIST_MUTATION_KEY],
   });
 };

@@ -1,18 +1,20 @@
-import useUnsubscribeMarketing, {
-  UnsubscribeMarketingResponse,
-} from "@/api/marketing/useUnsubscribeMarketing";
+import type { UnsubscribeMarketingResponse } from "@/api/marketing/useUnsubscribeMarketing";
+import useUnsubscribeMarketing from "@/api/marketing/useUnsubscribeMarketing";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
 import { Anchor, Button, Row, Text } from "@/components/shared";
-import { ROUTES } from "@/constants/routes.constants";
-import { ApiResponse } from "@/types/api.types";
-import useAuth from "@/hooks/useAuth";
-import axios, { AxiosError } from "axios";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { AxiosError } from "axios";
+import axios from "axios";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useSecretSearchParams } from "@/hooks/useSecretSearchParams";
 
 const SECTION_ID = "unsubscribe";
+const SECRET_PARAMS = ["token"] as const;
 
 type UnsubscribeState =
   | "missing_token"
@@ -24,7 +26,9 @@ type UnsubscribeState =
 
 const decodeTokenEmail = (token: string): string | null => {
   try {
-    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const segment = token.split(".")[1];
+    if (!segment) return null;
+    const base64 = segment.replace(/-/g, "+").replace(/_/g, "/");
     const payload = JSON.parse(atob(base64));
     return typeof payload.email === "string" ? payload.email : null;
   } catch {
@@ -35,15 +39,14 @@ const decodeTokenEmail = (token: string): string | null => {
 export const UnsubscribePage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const token = (searchParams.get("token") ?? "").trim();
+  const token = (useSecretSearchParams(SECRET_PARAMS).token ?? "").trim();
   const [state, setState] = useState<UnsubscribeState>(
     token ? "confirm" : "missing_token",
   );
   const [errorMessage, setErrorMessage] = useState("");
 
   const { user, isLoading: isAuthLoading } = useAuth();
-  const { mutateAsync, isLoading } = useUnsubscribeMarketing();
+  const { mutateAsync, isPending: isLoading } = useUnsubscribeMarketing();
 
   useEffect(() => {
     if (isAuthLoading) return;

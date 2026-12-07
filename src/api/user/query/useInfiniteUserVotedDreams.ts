@@ -1,11 +1,11 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { PAGINATION } from "@/constants/pagination.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { Dream } from "@/types/dream.types";
-import { VoteType } from "@/types/vote.types";
+import { usePagedInfiniteQuery } from "@infinidream/shared/api/shared/pagination";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { VoteType } from "@/types/vote.types";
 
 export const USER_INFINITE_VOTED_DREAMS_QUERY_KEY =
   "getInfiniteUserVotedDreams";
@@ -34,9 +34,7 @@ const getInfiniteUserVotedDreams = ({
           type,
           search: search || undefined,
         },
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };
@@ -55,13 +53,12 @@ export const useInfiniteUserVotedDreams = ({
   const { user } = useAuth();
   const take = PAGINATION.TAKE;
 
-  return useInfiniteQuery<
+  return usePagedInfiniteQuery<
     ApiResponse<{ dreams: Dream[]; count: number }>,
     Error
-  >(
-    [USER_INFINITE_VOTED_DREAMS_QUERY_KEY, type, userUUID, search],
-
-    ({ pageParam = 0 }) =>
+  >({
+    queryKey: [USER_INFINITE_VOTED_DREAMS_QUERY_KEY, type, userUUID, search],
+    queryFn: ({ pageParam }) =>
       getInfiniteUserVotedDreams({
         take,
         skip: pageParam * take,
@@ -69,8 +66,7 @@ export const useInfiniteUserVotedDreams = ({
         type,
         search,
       })(),
-    {
-      enabled: Boolean(user),
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: () => undefined,
+  });
 };

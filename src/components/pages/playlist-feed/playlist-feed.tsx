@@ -10,7 +10,7 @@ import { Loader } from "@/components/shared/loader/loader";
 import { FeedList } from "../feed/feed-list";
 import { useTheme } from "styled-components";
 import SearchBar from "@/components/shared/search-bar/search-bar";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
 
 const SECTION_ID = "ranked";
 
@@ -23,7 +23,7 @@ export const PlaylistsFeedPage: React.FC = () => {
 
   const {
     data: feedData,
-    isLoading: isFeedLoading,
+    isPending: isFeedLoading,
     isRefetching: isFeedRefetching,
     fetchNextPage: fetchNextFeedPage,
     hasNextPage: hasNextFeedPage,

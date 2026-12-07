@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import ProgressBar from "../progress-bar/progress-bar";
+import ProgressBar from "@infinidream/shared/components/progress-bar/progress-bar";
 import Text from "../text/text";
 
 type UploadVideosProgressProps = {

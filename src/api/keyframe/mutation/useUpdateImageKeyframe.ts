@@ -2,8 +2,8 @@ import axios from "axios";
 import { useCompleteKeyframeImageMultipartUpload } from "./useCompleteKeyframeImageMultipartUpload";
 import { useInitKeyframeImageMultipartUpload } from "./useInitKeyframeImageMultipartUpload";
 import { useUploadMultipartFile } from "@/api/dream/hooks/useUploadMultipartFile";
-import { getFileExtension } from "@/utils/file-uploader.util";
-import { encodeImageForUpload } from "@/utils/image-encode/image-encode";
+import { getFileExtension } from "@infinidream/shared/utils/file-uploader.util";
+import { encodeImageForUpload } from "@infinidream/shared/utils/image-encode/image-encode";
 
 export const useUpdateImageKeyframe = () => {
   const cancelTokenSource = axios.CancelToken.source();
@@ -15,7 +15,7 @@ export const useUpdateImageKeyframe = () => {
   const {
     mutateAsync: uploadFile,
     uploadProgress,
-    isLoading: isUploading,
+    isPending: isUploading,
   } = useUploadMultipartFile({
     cancelTokenSource,
   });
@@ -57,9 +57,9 @@ export const useUpdateImageKeyframe = () => {
     updateImageKeyframe,
     uploadProgress,
     isLoading:
-      initKeyframeImageMutation.isLoading ||
+      initKeyframeImageMutation.isPending ||
       isUploading ||
-      completeKeyframeImageMutation.isLoading,
+      completeKeyframeImageMutation.isPending,
     error:
       initKeyframeImageMutation.error || completeKeyframeImageMutation.error,
   };

@@ -12,25 +12,28 @@ import {
   ALLOWED_IMAGE_TYPES,
   MAX_FILE_SIZE_MB,
   MAX_IMAGE_FILE_SIZE_MB,
-} from "@/constants/file.constants";
+} from "@infinidream/shared/constants/file.constants";
 import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { UpdateDreamFormValues } from "@/schemas/update-dream.schema";
-import {
+import type { UpdateDreamFormValues } from "@/forms/dream-edit-form";
+import type {
   Dream,
-  DreamMediaType,
   DreamProcessingPhase,
+} from "@infinidream/shared/types/dream.types";
+import {
+  DreamMediaType,
   DreamStatusType,
-} from "@/types/dream.types";
-import { HandleChangeFile, type MultiMediaState } from "@/types/media.types";
+} from "@infinidream/shared/types/dream.types";
+import type { HandleChangeFile } from "@/types/media.types";
+import { type MultiMediaState } from "@/types/media.types";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { isUuid } from "@/utils/string.util";
 import { StudioBadge } from "@/components/shared/studio-badge";
-import type { EditorProjectSummary } from "@/types/editor-project.types";
-import { ROUTES } from "@/constants/routes.constants";
+import type { EditorProjectSummary } from "@infinidream/shared/types/editor-project.types";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Video, VideoPlaceholder } from "./view-dream.styled";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -56,33 +59,33 @@ import {
   faThumbsUp,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
 import Restricted from "@/components/shared/restricted/restricted";
 import Select from "@/components/shared/select/select";
-import usePermission from "@/hooks/usePermission";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 import { useMemo, useState } from "react";
 import { useUsers } from "@/api/user/query/useUsers";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import {
   getCcaLicenceOptions,
   getHiddenOptions,
   getNsfwOptions,
 } from "@/constants/select.constants";
-import { useImage } from "@/hooks/useImage";
-import { Avatar } from "@/components/shared/avatar/avatar";
+import { useImage } from "@infinidream/shared/hooks/useImage";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import { FormContainer, FormItem } from "@/components/shared/form/form";
 import {
   getUserProfileRoute,
   getDisplayedOwnerProfileRoute,
-} from "@/utils/router.util";
+} from "@infinidream/shared/utils/router.util";
 import { KeyframeSelect } from "./keyframe-select";
 import { useTooltipPlaces } from "@/hooks/useFormTooltipPlaces";
 import { FormInput } from "@/components/shared/input/input";
 import { FormTextArea } from "@/components/shared/text-area/text-area";
 import { PromptEditor } from "@/components/shared/prompt-editor";
-import { PrimaryTheme } from "@/constants/colors.constants";
+import { PrimaryTheme } from "@infinidream/shared/constants/colors.constants";
 
 export interface JobProgressData {
   jobId: string;
@@ -156,7 +159,7 @@ export const ViewDreamInputs: React.FC<ViewDreamInputsProps> = ({
     { width: 142, fit: "cover" },
   );
 
-  const { data: usersData, isLoading: isUsersLoading } = useUsers({
+  const { data: usersData, isPending: isUsersLoading } = useUsers({
     search: userSearch,
   });
 
@@ -430,7 +433,7 @@ export const ViewDreamInputs: React.FC<ViewDreamInputsProps> = ({
                 disabled={!editMode}
                 placeholder={t("page.view_dream.feature_rank")}
                 type="number"
-                step="0.01"
+                step="1"
                 before={<FontAwesomeIcon icon={faRankingStar} />}
                 tooltipPlace={tooltipPlaces.right}
                 {...register("featureRank")}

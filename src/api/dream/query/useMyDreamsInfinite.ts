@@ -1,11 +1,14 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { PAGINATION } from "@/constants/pagination.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
-import { axiosClient } from "@/client/axios.client";
-import { MY_DREAMS_QUERY_KEY } from "./useMyDreams";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "@infinidream/shared/api/shared/pagination";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { MY_DREAMS_QUERY_KEY } from "@infinidream/shared/api/dream/dream.keys";
 
 type QueryFunctionParams = {
   take: number;
@@ -32,9 +35,7 @@ const getMyDreams = ({
           mediaType,
           userUUID,
         },
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };
@@ -53,12 +54,12 @@ export const useMyDreamsInfinite = ({
   const { user } = useAuth();
   const take = PAGINATION.TAKE;
 
-  return useInfiniteQuery<
+  return usePagedInfiniteQuery<
     ApiResponse<{ dreams: Dream[]; count: number }>,
     Error
-  >(
-    [MY_DREAMS_QUERY_KEY, "infinite", search, mediaType, userUUID],
-    ({ pageParam = 0 }) =>
+  >({
+    queryKey: [MY_DREAMS_QUERY_KEY, "infinite", search, mediaType, userUUID],
+    queryFn: ({ pageParam }) =>
       getMyDreams({
         take,
         skip: pageParam * take,
@@ -66,16 +67,12 @@ export const useMyDreamsInfinite = ({
         mediaType,
         userUUID,
       })(),
-    {
-      enabled: Boolean(user),
-      getNextPageParam: (lastPage, allPages) => {
-        const totalItems = lastPage.data?.count ?? 0;
-        const currentItemCount = allPages.reduce(
-          (total, page) => total + (page?.data?.dreams?.length ?? 0),
-          0,
-        );
-        return currentItemCount < totalItems ? allPages.length : undefined;
-      },
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: nextPageByCount<
+      ApiResponse<{ dreams: Dream[]; count: number }>
+    >(
+      (page) => page.data?.dreams?.length ?? 0,
+      (page) => page.data?.count ?? 0,
+    ),
+  });
 };

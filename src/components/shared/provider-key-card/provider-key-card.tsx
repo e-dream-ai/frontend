@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -10,14 +10,12 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { Button, Column, Input, Row } from "@/components/shared";
-import { Spinner } from "../spinner/spinner";
-import { useProviderKey } from "@/api/provider-key/query/useProviderKey";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
+import { useProviderKey } from "@infinidream/shared/api/provider-key/query/useProviderKey";
 import { useUpsertProviderKey } from "@/api/provider-key/mutation/useUpsertProviderKey";
 import { useDeleteProviderKey } from "@/api/provider-key/mutation/useDeleteProviderKey";
-import {
-  ProviderKeyFormRequest,
-  ProviderKeySchema,
-} from "@/schemas/provider-key.schema";
+import type { ProviderKeyFormRequest } from "@/schemas/provider-key.schema";
+import { ProviderKeySchema } from "@/schemas/provider-key.schema";
 import {
   CardWrapper,
   HeaderRow,
@@ -31,7 +29,7 @@ const MASKED_KEY = "••••••••••••••••";
 
 export const ProviderKeyCard: React.FC = () => {
   const { t } = useTranslation();
-  const { data, isLoading } = useProviderKey(PROVIDER);
+  const { data, isPending: isLoading } = useProviderKey(PROVIDER);
   const upsertMutation = useUpsertProviderKey();
   const deleteMutation = useDeleteProviderKey();
 
@@ -41,7 +39,7 @@ export const ProviderKeyCard: React.FC = () => {
     reset,
     formState: { errors },
   } = useForm<ProviderKeyFormRequest>({
-    resolver: yupResolver(ProviderKeySchema),
+    resolver: zodResolver(ProviderKeySchema),
     defaultValues: { key: "" },
   });
 
@@ -125,7 +123,7 @@ export const ProviderKeyCard: React.FC = () => {
             <Button
               type="submit"
               size="sm"
-              isLoading={upsertMutation.isLoading}
+              isLoading={upsertMutation.isPending}
               before={<FontAwesomeIcon icon={faKey} />}
             >
               {providerKey
@@ -139,7 +137,7 @@ export const ProviderKeyCard: React.FC = () => {
                 transparent
                 size="sm"
                 ml="2"
-                isLoading={deleteMutation.isLoading}
+                isLoading={deleteMutation.isPending}
                 before={<FontAwesomeIcon icon={faTrash} />}
                 onClick={handleRemove}
               >

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { faImage, faList, faUpload } from "@fortawesome/free-solid-svg-icons";
 import { useCreateKeyframe } from "@/api/keyframe/mutation/useCreateKeyframe";
 import {
@@ -10,40 +10,33 @@ import {
   Input,
   Row,
 } from "@/components/shared";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import Text from "@/components/shared/text/text";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import CreateKeyframeSchema, {
-  CreateKeyframeFormValues,
-} from "@/schemas/create-keyframe.schema";
+import type { CreateKeyframeFormValues } from "@/schemas/create-keyframe.schema";
+import CreateKeyframeSchema from "@/schemas/create-keyframe.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAddPlaylistKeyframe } from "@/api/playlist/mutation/useAddPlaylistKeyframe";
 import Select from "@/components/shared/select/select";
-import { usePlaylists } from "@/api/playlist/query/usePlaylists";
-import useAuth from "@/hooks/useAuth";
+import { usePlaylists } from "@infinidream/shared/api/playlist/query/usePlaylists";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE_MB,
-} from "@/constants/file.constants";
+} from "@infinidream/shared/constants/file.constants";
 import { useUpdateImageKeyframe } from "@/api/keyframe/mutation/useUpdateImageKeyframe";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+} from "@infinidream/shared/utils/file-uploader.util";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import router from "@/routes/router";
 import { useSearchParams } from "react-router-dom";
-import {
-  PLAYLIST_QUERY_KEY,
-  usePlaylist,
-} from "@/api/playlist/query/usePlaylist";
-import { PLAYLIST_ITEMS_QUERY_KEY } from "@/api/playlist/query/usePlaylistItems";
-import { PLAYLIST_KEYFRAMES_QUERY_KEY } from "@/api/playlist/query/usePlaylistKeyframes";
-import queryClient from "@/api/query-client";
+import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
 import { ItemCardImage } from "@/components/shared/item-card/item-card-image";
 
 export const CreateKeyframe: React.FC = () => {
@@ -63,7 +56,7 @@ export const CreateKeyframe: React.FC = () => {
 
   const {
     mutateAsync: mutateCreateKeyframe,
-    isLoading: isLoadingCreateKeyframe,
+    isPending: isLoadingCreateKeyframe,
   } = useCreateKeyframe();
 
   const updateImageKeyframeMutation = useUpdateImageKeyframe();
@@ -74,7 +67,7 @@ export const CreateKeyframe: React.FC = () => {
    * playlists options data
    */
 
-  const { data: playlistsData, isLoading: isPlaylistsLoading } = usePlaylists({
+  const { data: playlistsData, isPending: isPlaylistsLoading } = usePlaylists({
     search: playlistSearch,
     scope: isUserAdmin ? "all-on-search" : "user-only",
   });
@@ -96,7 +89,7 @@ export const CreateKeyframe: React.FC = () => {
   const isLoading =
     updateImageKeyframeMutation.isLoading ||
     isLoadingCreateKeyframe ||
-    addKeyframeItemMutation.isLoading;
+    addKeyframeItemMutation.isPending;
 
   const {
     register,
@@ -105,7 +98,7 @@ export const CreateKeyframe: React.FC = () => {
     control,
     formState: { errors },
   } = useForm<CreateKeyframeFormValues>({
-    resolver: yupResolver(CreateKeyframeSchema),
+    resolver: zodResolver(CreateKeyframeSchema),
   });
 
   const handleFileUploaderChange: HandleChangeFile = (files) => {
@@ -144,18 +137,11 @@ export const CreateKeyframe: React.FC = () => {
             uuid: newKeyframe!.uuid,
           },
         });
-
-        queryClient.invalidateQueries([PLAYLIST_QUERY_KEY, playlistUUID]);
-        queryClient.invalidateQueries([PLAYLIST_ITEMS_QUERY_KEY, playlistUUID]);
-        queryClient.invalidateQueries([
-          PLAYLIST_KEYFRAMES_QUERY_KEY,
-          playlistUUID,
-        ]);
       }
 
-      router.navigate(`${ROUTES.VIEW_KEYFRAME}/${newKeyframe!.uuid}`);
-      toast.success("page.create.keyframe_successfully_created");
-    } catch (error) {
+      void router.navigate(`${ROUTES.VIEW_KEYFRAME}/${newKeyframe!.uuid}`);
+      toast.success(t("page.create.keyframe_successfully_created"));
+    } catch {
       toast.error(t("page.create.error_creating_keyframe"));
     }
   };
@@ -175,7 +161,7 @@ export const CreateKeyframe: React.FC = () => {
         value: dp.uuid,
       });
       hasSetDefaultPlaylistValue.current = true;
-    } else if (!defaultPlaylistQuery.isLoading) {
+    } else if (!defaultPlaylistQuery.isPending) {
       hasSetDefaultPlaylistValue.current = true;
     }
   }, [setValue, defaultPlaylistQuery]);
@@ -205,7 +191,7 @@ export const CreateKeyframe: React.FC = () => {
               options={playlistsOptions}
               onInputChange={(newValue) => setPlaylistSearch(newValue)}
               // onChange={handlePlaylistSelectChange}
-              error={errors.playlist?.label?.message}
+              error={errors.playlist?.message}
               isDisabled={isLoading}
             />
           )}

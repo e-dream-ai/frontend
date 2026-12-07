@@ -1,5 +1,5 @@
 import styled, { css, keyframes } from "styled-components";
-import { AuthAlertVariant } from "@/utils/auth-error.util";
+import type { AuthAlertVariant } from "@/utils/auth-error.util";
 
 const VARIANTS: Record<
   AuthAlertVariant,

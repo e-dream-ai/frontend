@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { UpdateReportRequestValues } from "@/schemas/update-report.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Report } from "@/types/report.types";
-import { axiosClient } from "@/client/axios.client";
-import queryClient from "@/api/query-client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { UpdateReportRequestValues } from "@/schemas/update-report.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Report } from "@infinidream/shared/types/report.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import queryClient from "@infinidream/shared/api/query-client";
 import { REPORTS_QUERY_KEY } from "../query/useReports";
 
 export const UPDATE_REPORT_MUTATION_KEY = "updateReport";
@@ -14,9 +14,7 @@ const updateReport = () => {
     const { uuid, values } = data;
     return axiosClient
       .put(`/v1/report/${uuid}`, values, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => {
         return res.data;
@@ -29,11 +27,12 @@ export const useUpdateReport = () => {
     ApiResponse<{ report: Report }>,
     Error,
     UpdateReportRequestValues
-  >(updateReport(), {
+  >({
+    mutationFn: updateReport(),
     mutationKey: [UPDATE_REPORT_MUTATION_KEY],
     onSuccess: () => {
       // Invalidate and refetch the 'reports' query
-      queryClient.invalidateQueries([REPORTS_QUERY_KEY]);
+      void queryClient.invalidateQueries({ queryKey: [REPORTS_QUERY_KEY] });
     },
   });
 };

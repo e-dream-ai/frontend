@@ -7,37 +7,37 @@ import {
   Button,
   Text,
 } from "@/components/shared";
-import { Spinner } from "@/components/shared/spinner/spinner";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import {
   NEW_REMOTE_CONTROL_EVENT,
   REMOTE_CONTROLS,
-} from "@/constants/remote-control.constants";
-import useSocket from "@/hooks/useSocket";
+} from "@infinidream/shared/constants/remote-control.constants";
+import useSocket from "@infinidream/shared/hooks/useSocket";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
 import { ItemCardSkeleton } from "../item-card/item-card";
 import { useTheme } from "styled-components";
-import useAuth from "@/hooks/useAuth";
+import { useCurrentPlaylist } from "@infinidream/shared/api/playlist/query/useCurrentPlaylist";
 
 export const CurrentPlaylist = () => {
   const { t } = useTranslation();
   const { emit } = useSocket();
   const theme = useTheme();
   const { currentPlaylist, isLoadingCurrentPlaylist, refreshCurrentPlaylist } =
-    useAuth();
+    useCurrentPlaylist();
 
   const onRemoveCurrentPlaylist = () => {
     emit(NEW_REMOTE_CONTROL_EVENT, {
       event: REMOTE_CONTROLS.RESET_PLAYLIST.event,
     });
 
-    refreshCurrentPlaylist();
+    void refreshCurrentPlaylist();
   };
 
   // update current playlist on component mount
   useEffect(() => {
-    refreshCurrentPlaylist();
+    void refreshCurrentPlaylist();
   }, [refreshCurrentPlaylist]);
 
   return (

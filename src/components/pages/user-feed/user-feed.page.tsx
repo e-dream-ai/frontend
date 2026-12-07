@@ -1,28 +1,27 @@
-import { useEffect, useMemo, useState } from "react";
-import { useUser } from "@/api/user/query/useUser";
+import { useEffect, useState } from "react";
+import { useUser } from "@infinidream/shared/api/user/query/useUser";
 import { Row } from "@/components/shared";
-import { Avatar } from "@/components/shared/avatar/avatar";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
 import Container from "@/components/shared/container/container";
 import { NotFound } from "@/components/shared/not-found/not-found";
 import RadioButtonGroup from "@/components/shared/radio-button-group/radio-button-group";
 import SearchBar from "@/components/shared/search-bar/search-bar";
 import { Section } from "@/components/shared/section/section";
-import { Spinner } from "@/components/shared/spinner/spinner";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import UserDreams from "@/components/shared/user-dreams/user-dreams";
 import MyDreamsGrid from "@/components/shared/my-dreams-grid/my-dreams-grid";
 import { USER_FEED_TYPES } from "@/constants/feed.constants";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useImage } from "@/hooks/useImage";
+import { useDebounce } from "@infinidream/shared/hooks/useDebounce";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 import { getUserNameOrEmail } from "@/utils/user.util";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import { FeedItemFilterType, UserFeedType } from "@/types/feed.types";
+import type { FeedItemFilterType, UserFeedType } from "@/types/feed.types";
 import UserVotedDreams from "@/components/shared/user-dreams/user-voted-dreams";
-import { VoteType } from "@/types/vote.types";
+import type { VoteType } from "@/types/vote.types";
 import { useUserFeedFilter } from "./useUserFeedFilter";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
 
 const SECTION_ID = "user-feed";
 
@@ -54,22 +53,28 @@ export const UserFeedPage: React.FC = () => {
     setSearch(debouncedSearch);
   }, [debouncedSearch]);
 
-  const radioGroupData = useUserFeedFilter();
   const { user: authUser } = useAuth();
 
   const {
     data,
     isError,
-    isLoading: isUserLoading,
+    isPending: isUserLoading,
   } = useUser({ uuid: userUUID });
   const user = data?.data?.user;
 
   const isOwnProfile = Boolean(
     authUser?.uuid && userUUID && authUser.uuid === userUUID,
   );
-  const isUserAdmin = useMemo(() => isAdmin(authUser as User), [authUser]);
+  const isUserAdmin = isAdmin(authUser);
 
   const canSeeAllStatuses = isOwnProfile || isUserAdmin;
+
+  const radioGroupData = useUserFeedFilter({ isUserAdmin, isOwnProfile });
+  const feedType = radioGroupData.some(
+    (option) => option.value === radioGroupState,
+  )
+    ? radioGroupState
+    : USER_FEED_TYPES.ALL;
 
   const avatarUrl = useImage(user?.avatar, {
     width: 142,
@@ -135,41 +140,40 @@ export const UserFeedPage: React.FC = () => {
         <Row m="0">
           <RadioButtonGroup
             name="feed-filter"
-            value={radioGroupState as string}
+            value={feedType}
             data={radioGroupData}
             onChange={handleRadioButtonGroupChange}
           />
         </Row>
-        {canSeeAllStatuses &&
-        ALL_STATUS_DREAM_TABS.includes(radioGroupState) ? (
+        {canSeeAllStatuses && ALL_STATUS_DREAM_TABS.includes(feedType) ? (
           <MyDreamsGrid
             grid
             columns={3}
             search={search}
             userUUID={isOwnProfile ? undefined : userUUID}
             mediaType={
-              radioGroupState === USER_FEED_TYPES.STILLS
+              feedType === USER_FEED_TYPES.STILLS
                 ? "image"
-                : radioGroupState === USER_FEED_TYPES.DREAM
+                : feedType === USER_FEED_TYPES.DREAM
                   ? "video"
                   : undefined
             }
           />
-        ) : USER_DREAMS_COMPONENT.includes(radioGroupState) ? (
+        ) : USER_DREAMS_COMPONENT.includes(feedType) ? (
           <UserDreams
             grid
             columns={3}
             userUUID={user?.uuid}
             search={search}
             type={
-              radioGroupState === USER_FEED_TYPES.STILLS
+              feedType === USER_FEED_TYPES.STILLS
                 ? "dream"
-                : (radioGroupState as FeedItemFilterType)
+                : (feedType as FeedItemFilterType)
             }
             mediaType={
-              radioGroupState === USER_FEED_TYPES.STILLS
+              feedType === USER_FEED_TYPES.STILLS
                 ? "image"
-                : radioGroupState === USER_FEED_TYPES.DREAM
+                : feedType === USER_FEED_TYPES.DREAM
                   ? "video"
                   : undefined
             }
@@ -180,7 +184,7 @@ export const UserFeedPage: React.FC = () => {
             columns={3}
             userUUID={user?.uuid}
             search={search}
-            type={radioGroupState as VoteType}
+            type={feedType as VoteType}
           />
         )}
       </Section>

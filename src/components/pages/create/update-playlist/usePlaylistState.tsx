@@ -1,22 +1,21 @@
 import { useState, useMemo, useEffect, useRef } from "react";
-import { FileState } from "@/constants/file.constants";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { isAdmin } from "@/utils/user.util";
-import useAuth from "@/hooks/useAuth";
-import { usePlaylists } from "@/api/playlist/query/usePlaylists";
-import { Control, UseFormSetValue } from "react-hook-form";
-import { UpdateVideoPlaylistFormValues } from "@/schemas/update-playlist.schema";
-import { useWatch } from "react-hook-form";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { usePlaylists } from "@infinidream/shared/api/playlist/query/usePlaylists";
+import type { UseFormSetValue } from "react-hook-form";
+import type { UpdateVideoPlaylistFormValues } from "@/schemas/update-video-playlist.schema";
 import { useSearchParams } from "react-router-dom";
-import { usePlaylist } from "@/api/playlist/query/usePlaylist";
-import { Playlist } from "@/types/playlist.types";
+import { usePlaylist } from "@infinidream/shared/api/playlist/query/usePlaylist";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
 
 type Props = {
-  control: Control<UpdateVideoPlaylistFormValues>;
   setValue: UseFormSetValue<UpdateVideoPlaylistFormValues>;
 };
 
-export const usePlaylistState = ({ control, setValue }: Props) => {
+type PlaylistOption = UpdateVideoPlaylistFormValues["playlist"];
+
+export const usePlaylistState = ({ setValue }: Props) => {
   const { user } = useAuth();
   const isUserAdmin = useMemo(() => isAdmin(user as User), [user]);
   const [params] = useSearchParams();
@@ -33,32 +32,12 @@ export const usePlaylistState = ({ control, setValue }: Props) => {
    */
   const [playlist, setPlaylist] = useState<Playlist>();
   const [playlistSearch, setPlaylistSearch] = useState<string>("");
-  const [videos, setVideos] = useState<FileState[]>([]);
-  const [isUploadingFiles, setIsUploadingFiles] = useState(false);
-  const [currentUploadFile, setCurrentUploadFile] = useState(0);
-  const formValues = useWatch({ control });
-  const selectedPlaylistUUID = useMemo(
-    () => formValues?.playlist?.value,
-    [formValues],
-  );
-
-  /**
-   * videos data
-   */
-  const totalVideos: number = videos.length;
-  const totalUploadedVideos: number = videos.reduce(
-    (prev, video) => prev + (video.uploaded ? 1 : 0),
-    0,
-  );
-  const totalUploadedVideosPercentage = Math.round(
-    (totalUploadedVideos / (totalVideos === 0 ? 1 : totalVideos)) * 100,
-  );
 
   /**
    * playlists options data
    */
 
-  const { data: playlistsData, isLoading: isPlaylistsLoading } = usePlaylists({
+  const { data: playlistsData, isPending: isPlaylistsLoading } = usePlaylists({
     search: playlistSearch,
     scope: isUserAdmin ? "all-on-search" : "user-only",
   });
@@ -101,29 +80,29 @@ export const usePlaylistState = ({ control, setValue }: Props) => {
       });
       setPlaylist(dp);
       hasSetDefaultValue.current = true;
-    } else if (!defaultPlaylistQuery.isLoading) {
+    } else if (!defaultPlaylistQuery.isPending) {
       hasSetDefaultValue.current = true;
     }
   }, [setValue, defaultPlaylistQuery]);
 
+  const selectPlaylist = (option: unknown) => {
+    const selected = option as PlaylistOption;
+    setValue("playlist", selected);
+
+    const foundPlaylist = playlists.find((p) => p.uuid === selected?.value);
+
+    if (foundPlaylist) {
+      setPlaylist(foundPlaylist);
+    }
+  };
+
   return {
-    playlistUUID: selectedPlaylistUUID,
-    playlists,
     playlist,
-    isPlaylistsLoading: isPlaylistsLoading || defaultPlaylistQuery.isLoading,
+    isPlaylistsLoading: isPlaylistsLoading || defaultPlaylistQuery.isPending,
     playlistsOptions,
     isUserAdmin,
     playlistSearch,
-    videos,
-    isUploadingFiles,
-    currentUploadFile,
-    totalVideos,
-    totalUploadedVideos,
-    totalUploadedVideosPercentage,
-    setPlaylist,
-    setCurrentUploadFile,
-    setIsUploadingFiles,
-    setVideos,
+    selectPlaylist,
     setPlaylistSearch,
   };
 };

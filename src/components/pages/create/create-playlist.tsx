@@ -1,13 +1,12 @@
-import { useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   faComment,
   faLink,
   faList,
   faUpload,
 } from "@fortawesome/free-solid-svg-icons";
-import { useCreatePlaylist } from "@/api/playlist/mutation/useCreatePlaylist";
+import { useCreatePlaylist } from "@infinidream/shared/api/playlist/mutation/useCreatePlaylist";
 import {
   AnchorLink,
   Button,
@@ -17,158 +16,78 @@ import {
   Row,
   TextArea,
 } from "@/components/shared";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import Text from "@/components/shared/text/text";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import router from "@/routes/router";
-import CreatePlaylistSchema, {
-  CreatePlaylistFormValues,
-} from "@/schemas/create-playlist.schema";
+import type { CreatePlaylistFormValues } from "@infinidream/shared/schemas/create-playlist.schema";
+import CreatePlaylistSchema from "@infinidream/shared/schemas/create-playlist.schema";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   ALLOWED_VIDEO_TYPES,
-  FileState,
   MAX_FILE_SIZE_MB,
-} from "@/constants/file.constants";
-import { HandleChangeFile } from "@/types/media.types";
-import {
-  generateDreamVideoFormRequest,
-  useUploadDreamVideo,
-} from "@/api/dream/hooks/useUploadDreamVideo";
-import { Playlist } from "@/types/playlist.types";
-import { useAddPlaylistItem } from "@/api/playlist/mutation/useAddPlaylistItem";
+} from "@infinidream/shared/constants/file.constants";
+import { usePlaylistVideoUpload } from "./usePlaylistVideoUpload";
 import Restricted from "@/components/shared/restricted/restricted";
 import {
   DREAM_PERMISSIONS,
   PLAYLIST_PERMISSIONS,
-} from "@/constants/permissions.constants";
+} from "@infinidream/shared/constants/permissions.constants";
 import { VideoList } from "@/components/shared/video-list/video-list";
 import { UploadVideosProgress } from "@/components/shared/upload-videos-progress/upload-videos-progress";
 import { Tooltip } from "react-tooltip";
-import { createAddFileHandler } from "@/utils/file.util";
 import { CCBY_ID } from "@/constants/terms-of-service";
-import { CreateDreamFormValues } from "@/schemas/dream.schema";
-import useAuth from "@/hooks/useAuth";
-import { hasOptedIntoNsfw, isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import { hasOptedIntoNsfw } from "@/utils/user.util";
 export const CreatePlaylist: React.FC = () => {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const isUserAdmin = useMemo(() => isAdmin(user as User), [user]);
   const canMarkNsfw = hasOptedIntoNsfw(user);
-  const [videos, setVideos] = useState<FileState[]>([]);
-  const [currentUploadFile, setCurrentUploadFile] = useState(0);
-  const [isUploadingFiles, setIsUploadingFiles] = useState(false);
   const {
     mutateAsync: mutateCreatePlaylist,
-    isLoading: isLoadingCreatePlaylist,
+    isPending: isLoadingCreatePlaylist,
   } = useCreatePlaylist();
-
-  const {
-    isLoading: isUploadingSingleFile,
-    uploadProgress,
-    mutateAsync,
-  } = useUploadDreamVideo({ navigateToDream: false });
-  const addPlaylistItemMutation = useAddPlaylistItem();
+  const upload = usePlaylistVideoUpload();
 
   const isLoading =
-    isUploadingFiles || isLoadingCreatePlaylist || isUploadingSingleFile;
+    upload.isUploading || isLoadingCreatePlaylist || upload.isUploadingFile;
 
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<CreatePlaylistFormValues>({
-    resolver: yupResolver(CreatePlaylistSchema),
+    resolver: zodResolver(CreatePlaylistSchema),
   });
-
-  const totalVideos: number = videos.length;
-  const totalUploadedVideos: number = videos.reduce(
-    (prev, video) => prev + (video.uploaded ? 1 : 0),
-    0,
-  );
-  const totalUploadedVideosPercentage = Math.round(
-    (totalUploadedVideos / (totalVideos === 0 ? 1 : totalVideos)) * 100,
-  );
-
-  const handleChange: HandleChangeFile = createAddFileHandler({
-    setFiles: setVideos,
-  });
-
-  const setVideoUploaded = (index: number) => {
-    setVideos((videos) =>
-      videos.map((v, i) => ({
-        ...v,
-        uploaded: i === index ? true : v.uploaded,
-      })),
-    );
-  };
-
-  const onDeleteVideo = (index: number) => () =>
-    setVideos((videos) => videos.filter((_, i) => i !== index));
-
-  const handleUploadVideos = async (
-    playlist: Playlist,
-    data: CreateDreamFormValues,
-  ) => {
-    for (let i = 0; i < videos.length; i++) {
-      setCurrentUploadFile(i);
-
-      const createdDream = await mutateAsync(
-        generateDreamVideoFormRequest(data, videos[i]?.fileBlob, isUserAdmin),
-      );
-
-      setVideoUploaded(i);
-      if (createdDream) {
-        await addPlaylistItemMutation.mutateAsync({
-          playlistUUID: playlist!.uuid,
-          values: {
-            type: "dream",
-            uuid: createdDream.uuid,
-          },
-        });
-      }
-    }
-    setIsUploadingFiles(false);
-    router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlist.uuid}`);
-  };
 
   const onSubmit = async (data: CreatePlaylistFormValues) => {
-    try {
-      setIsUploadingFiles(true);
-      const playlistResponse = await mutateCreatePlaylist(data);
-      const playlist = playlistResponse?.data?.playlist;
+    const response = await mutateCreatePlaylist(data).catch(() => undefined);
+    const playlist = response?.success ? response.data?.playlist : undefined;
+    if (!playlist) {
+      toast.error(t("page.create.error_creating_playlist"));
+      return;
+    }
+    toast.success(t("page.create.playlist_successfully_created"));
 
-      if (playlistResponse.success && playlist) {
-        toast.success(t("page.create.playlist_successfully_created"));
-      } else {
-        setIsUploadingFiles(false);
-        toast.error(t("page.create.error_creating_playlist"));
-        return;
-      }
-
-      if (totalVideos === 0) {
-        setIsUploadingFiles(false);
-        router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlist?.uuid}`);
-      } else {
-        handleUploadVideos(playlist, {
+    if (upload.videos.length > 0) {
+      await upload.uploadTo({
+        playlistUUID: playlist.uuid,
+        dreamValues: {
           nsfw: data.nsfw ?? false,
           hidden: data.hidden ?? false,
           ccbyLicense: data.ccbyLicense ?? false,
           description: data.description,
           sourceUrl: data.sourceUrl,
-        });
-      }
-    } catch {
-      setIsUploadingFiles(false);
-      toast.error(t("page.create.error_creating_playlist"));
+        },
+      });
     }
+    void router.navigate(`${ROUTES.VIEW_PLAYLIST}/${playlist.uuid}`);
   };
 
   return (
@@ -193,14 +112,14 @@ export const CreatePlaylist: React.FC = () => {
 
         <Restricted to={DREAM_PERMISSIONS.CAN_CREATE_DREAM}>
           <>
-            {Boolean(videos.length) && (
+            {Boolean(upload.videos.length) && (
               <h3>{t("page.create.playlist_dreams")}</h3>
             )}
 
             <VideoList
-              videos={videos}
+              videos={upload.videos}
               isUploadingVideos={isLoading}
-              handleDeleteVideo={onDeleteVideo}
+              handleDeleteVideo={upload.removeVideo}
             />
           </>
 
@@ -210,23 +129,17 @@ export const CreatePlaylist: React.FC = () => {
           <FileUploader
             multiple
             maxSize={MAX_FILE_SIZE_MB}
-            handleChange={handleChange}
+            handleChange={upload.addVideos}
             onSizeError={handleFileUploaderSizeError(t)}
             onTypeError={handleFileUploaderTypeError(t)}
             name="file"
             types={ALLOWED_VIDEO_TYPES}
           />
 
-          {Boolean(totalVideos) && isUploadingFiles && (
-            <UploadVideosProgress
-              isUploading={isUploadingFiles}
-              totalVideos={totalVideos}
-              totalUploadedVideos={totalUploadedVideos}
-              totalUploadedVideosPercentage={totalUploadedVideosPercentage}
-              currentUploadFile={currentUploadFile}
-              uploadProgress={uploadProgress}
-            />
-          )}
+          <UploadVideosProgress
+            isUploading={upload.isUploading}
+            {...upload.progress}
+          />
         </Restricted>
 
         <Row my={4} justifyContent="space-between">

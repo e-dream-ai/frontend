@@ -1,16 +1,13 @@
-import * as yup from "yup";
+import { z } from "zod";
 import { emailSchema } from "./email.schema";
 
-export type MagicFormValues = {
-  email: string;
-  code: string;
-};
+export const MagicSchema = z.object({
+  email: emailSchema,
+  code: z
+    .string("Code is required.")
+    .length(6, "code must be exactly 6 characters"),
+});
 
-export const MagicSchema = yup
-  .object({
-    email: emailSchema,
-    code: yup.string().length(6).required("Code is required."),
-  })
-  .required();
+export type MagicFormValues = z.infer<typeof MagicSchema>;
 
 export default MagicSchema;

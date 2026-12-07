@@ -1,27 +1,13 @@
-import type { JobStage } from "@/types/job-progress.types";
-import { ApiResponse } from "@/types/api.types";
-import {
+import type { JobStage } from "@infinidream/shared/types/job-progress.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type {
   Dream,
-  DreamMediaType,
   DreamProcessingPhase,
+} from "@infinidream/shared/types/dream.types";
+import {
+  DreamMediaType,
   DreamStatusType,
-} from "@/types/dream.types";
-import { formatFileSize } from "./file.util";
-import { formatEta, framesToSeconds, secondsToTimeFormat } from "./video.utils";
-import { getUserName } from "./user.util";
-import { FORMAT } from "@/constants/moment.constants";
-import moment from "moment";
-import { TFunction } from "i18next";
-import { CCA_LICENSE, HIDDEN, NSFW } from "@/constants/select.constants";
-import {
-  UpdateDreamFormValues,
-  UpdateDreamRequestValues,
-} from "@/schemas/update-dream.schema";
-import {
-  filterCcaLicenceOption,
-  filterHiddenOption,
-  filterNsfwOption,
-} from "./select.util";
+} from "@infinidream/shared/types/dream.types";
 
 export const getDreamNameOrUUID = (dream?: Dream) => dream?.name || dream?.uuid;
 
@@ -179,103 +165,4 @@ export const calculateTimeFromFrames = ({
   return `${hours.toString().padStart(2, "0")}:${minutes
     .toString()
     .padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
-};
-
-// format dream obj to fill form
-export const formatDreamForm = ({
-  dream,
-  isAdmin,
-  t,
-}: {
-  dream?: Dream;
-  isAdmin: boolean;
-  t: TFunction;
-}) => {
-  return {
-    name: dream?.name ?? "",
-    description: dream?.description ?? "",
-    prompt: parsePromptObject(dream?.prompt),
-    sourceUrl: dream?.sourceUrl ?? "",
-    activityLevel: dream?.activityLevel,
-    featureRank: dream?.featureRank,
-    processedVideoSize: dream?.processedVideoSize
-      ? formatFileSize(dream?.processedVideoSize)
-      : "-",
-    processedVideoFrames: dream?.processedVideoFrames
-      ? secondsToTimeFormat(
-          framesToSeconds(dream?.processedVideoFrames, dream?.activityLevel),
-        )
-      : "-",
-    render_duration: dream?.render_duration
-      ? formatEta(Math.floor(dream.render_duration / 1000))
-      : "-",
-    processedVideoFPS: dream?.processedVideoFPS
-      ? `${dream?.processedVideoFPS} Original FPS`
-      : "-",
-    processedMediaResolution:
-      dream?.processedMediaWidth && dream?.processedMediaHeight
-        ? `${dream.processedMediaWidth}x${dream.processedMediaHeight}`
-        : "-",
-    user: getUserName(dream?.user),
-    /**
-     * set displayedOwner
-     * for admins always show displayedOwner
-     * for normal users show displayedOwner, if doesn't exists, show user
-     */
-    displayedOwner: isAdmin
-      ? {
-          value: dream?.displayedOwner?.id,
-          label: getUserName(dream?.displayedOwner),
-        }
-      : {
-          value: dream?.displayedOwner?.id ?? dream?.user?.id,
-          label: getUserName(dream?.displayedOwner ?? dream?.user),
-        },
-    nsfw: filterNsfwOption(dream?.nsfw, t),
-    hidden: filterHiddenOption(dream?.hidden, t),
-    ccbyLicense: filterCcaLicenceOption(dream?.ccbyLicense, t),
-    upvotes: dream?.upvotes,
-    downvotes: dream?.downvotes,
-    /**
-     * keyframes
-     */
-    startKeyframe: {
-      label: dream?.startKeyframe?.name ?? "-",
-      value: dream?.startKeyframe?.uuid,
-    },
-    endKeyframe: {
-      label: dream?.endKeyframe?.name ?? "-",
-      value: dream?.endKeyframe?.uuid,
-    },
-    created_at: moment(dream?.created_at).format(FORMAT),
-    processed_at: dream?.processed_at
-      ? moment(dream?.processed_at).format(FORMAT)
-      : "-",
-  };
-};
-
-export const formatDreamRequest = (
-  data: UpdateDreamFormValues,
-  isAdmin: boolean = false,
-): UpdateDreamRequestValues => {
-  return {
-    name: data.name,
-    description: data.description,
-    prompt: serializeDreamPrompt(data.prompt),
-    sourceUrl: data.sourceUrl,
-    activityLevel: data.activityLevel,
-    featureRank: data.featureRank,
-    displayedOwner: data?.displayedOwner?.value,
-    nsfw: data?.nsfw.value === NSFW.TRUE,
-    ccbyLicense: data?.ccbyLicense.value === CCA_LICENSE.TRUE,
-    startKeyframe: data?.startKeyframe?.value ?? null,
-    endKeyframe: data?.endKeyframe?.value ?? null,
-
-    // If user is admin, add allowed extra fields
-    ...(isAdmin
-      ? {
-          hidden: data?.hidden.value === HIDDEN.TRUE,
-        }
-      : {}),
-  };
 };

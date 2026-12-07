@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { CancelTokenSource } from "axios";
-import {
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { CancelTokenSource } from "axios";
+import type {
   InitKeyframeImageMultipartUploadFormValues,
   InitKeyframeImageMultipartUploadResponse,
 } from "@/schemas/update-keyframe.schema";
@@ -22,9 +22,7 @@ const initKeyframeImageMultipartUpload = ({
     const { uuid, values } = data;
     return axiosClient
       .post(`/v1/keyframe/${uuid}/image/init`, values, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
         cancelToken: cancelTokenSource?.token,
       })
       .then((res) => {
@@ -46,7 +44,8 @@ export const useInitKeyframeImageMultipartUpload = ({
     ApiResponse<InitKeyframeImageMultipartUploadResponse>,
     Error,
     InitKeyframeImageMultipartUploadFormValues
-  >(initKeyframeImageMultipartUpload({ cancelTokenSource }), {
+  >({
+    mutationFn: initKeyframeImageMultipartUpload({ cancelTokenSource }),
     mutationKey: [INIT_KEYFRAME_IMAGE_MULTIPART_UPLOAD_MUTATION_KEY],
   });
 };

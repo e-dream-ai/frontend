@@ -11,11 +11,11 @@ import {
 } from "./header.styled";
 import { HeaderProfile } from "./header-profile";
 import { KebabMenu } from "./kebab-menu";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { NavList } from "./menu-header";
-import useAuth from "@/hooks/useAuth";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { useWindowSize } from "@/hooks/useWindowSize";
-import Row from "../row/row";
+import { Row } from "@infinidream/shared/components/row/row";
 import { DEVICES_ON_PX } from "@/constants/devices.constants";
 import StyledHeaderBase, {
   LogoIcon as LogoIconBase,

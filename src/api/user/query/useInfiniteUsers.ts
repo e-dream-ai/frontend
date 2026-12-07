@@ -1,11 +1,14 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { PAGINATION } from "@/constants/pagination.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
-import { RoleType } from "@/types/role.types";
+import {
+  nextPageByCount,
+  usePagedInfiniteQuery,
+} from "@infinidream/shared/api/shared/pagination";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { RoleType } from "@infinidream/shared/types/role.types";
 
 export const USERS_INFINITE_QUERY_KEY = "getInfiniteUsers";
 
@@ -31,9 +34,7 @@ const getInfiniteUsers = ({
           search,
           role,
         },
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };
@@ -52,22 +53,19 @@ export const useInfiniteUsers = ({
 }: HookParams) => {
   take = PAGINATION.TAKE;
   const { user } = useAuth();
-  return useInfiniteQuery<ApiResponse<{ users: User[]; count: number }>, Error>(
-    [USERS_INFINITE_QUERY_KEY, search, role],
-    ({ pageParam = 0 }) =>
+  return usePagedInfiniteQuery<
+    ApiResponse<{ users: User[]; count: number }>,
+    Error
+  >({
+    queryKey: [USERS_INFINITE_QUERY_KEY, search, role],
+    queryFn: ({ pageParam }) =>
       getInfiniteUsers({ take, skip: pageParam * take, search, role })(),
-    {
-      enabled: Boolean(user),
-      getNextPageParam: (lastPage, allPages) => {
-        const totalItems = lastPage.data?.count ?? 0;
-        const currentItemCount = allPages.reduce(
-          (total, page) => total + (page?.data?.users?.length ?? 0),
-          0,
-        );
-
-        // Check if there are more items to load
-        return currentItemCount < totalItems ? allPages.length : undefined;
-      },
-    },
-  );
+    enabled: Boolean(user),
+    getNextPageParam: nextPageByCount<
+      ApiResponse<{ users: User[]; count: number }>
+    >(
+      (page) => page.data?.users?.length ?? 0,
+      (page) => page.data?.count ?? 0,
+    ),
+  });
 };

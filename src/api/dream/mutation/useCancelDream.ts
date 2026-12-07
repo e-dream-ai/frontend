@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { Dream } from "@/types/dream.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { Dream } from "@infinidream/shared/types/dream.types";
 
 type MutateFunctionParams = {
   uuid?: string;
@@ -25,9 +25,7 @@ const cancelDream = ({ uuid }: MutateFunctionParams) => {
         `/v1/dream/${uuid ?? ""}/cancel-job`,
         {},
         {
-          headers: getRequestHeaders({
-            contentType: ContentType.json,
-          }),
+          headers: JSON_HEADERS,
         },
       )
       .then((res) => {
@@ -37,7 +35,8 @@ const cancelDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useCancelDream = (uuid?: string) => {
-  return useMutation<CancelDreamResponse, Error>(cancelDream({ uuid }), {
+  return useMutation<CancelDreamResponse, Error>({
+    mutationFn: cancelDream({ uuid }),
     mutationKey: [CANCEL_DREAM_MUTATION_KEY],
   });
 };

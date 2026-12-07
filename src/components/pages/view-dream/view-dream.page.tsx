@@ -1,27 +1,25 @@
 import {
   useDreamProgress,
-  DREAM_PROGRESS_QUERY_KEY,
-} from "@/hooks/useDreamProgress";
-import { DreamProgress } from "@/components/shared/dream-progress/dream-progress";
-import { isActiveProgress } from "@/utils/job-progress.util";
-import { yupResolver } from "@hookform/resolvers/yup";
+  getDreamProgressQueryKey,
+} from "@infinidream/shared/hooks/useDreamProgress";
+import { DreamProgress } from "@infinidream/shared/components/dream-progress/dream-progress";
+import { isActiveProgress } from "@infinidream/shared/utils/job-progress.util";
 import { useDeleteDream } from "@/api/dream/mutation/useDeleteDream";
 import { useUpdateDream } from "@/api/dream/mutation/useUpdateDream";
 import { useUpdateThumbnailDream } from "@/api/dream/mutation/useUpdateThumbnailDream";
-import { DREAM_QUERY_KEY, useDream } from "@/api/dream/query/useDream";
-import { USER_QUERY_KEY } from "@/api/user/query/useUser";
-import queryClient from "@/api/query-client";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { useDream } from "@infinidream/shared/api/dream/query/useDream";
+import queryClient from "@infinidream/shared/api/query-client";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { Button, ItemCard, ItemCardList, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
 import Restricted from "@/components/shared/restricted/restricted";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import { Section } from "@/components/shared/section/section";
-import { Spinner } from "@/components/shared/spinner/spinner";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
-import { ROUTES } from "@/constants/routes.constants";
-import { ROLES } from "@/constants/role.constants";
-import useAuth from "@/hooks/useAuth";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { ROLES } from "@infinidream/shared/constants/role.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import React, {
   useCallback,
   useContext,
@@ -34,11 +32,11 @@ import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import type { Id } from "react-toastify";
 import router from "@/routes/router";
-import UpdateDreamSchema, {
-  UpdateDreamFormValues,
-} from "@/schemas/update-dream.schema";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import type { UpdateDreamFormOutput } from "@/forms/dream-edit-form";
+import { dreamEditForm } from "@/forms/dream-edit-form";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import {
   DreamVideoInput,
   DreamImageInput,
@@ -61,7 +59,10 @@ import {
   faTimes,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
-import { DreamStatusType, DreamMediaType } from "@/types/dream.types";
+import {
+  DreamStatusType,
+  DreamMediaType,
+} from "@infinidream/shared/types/dream.types";
 import {
   Video,
   VideoPlaceholder,
@@ -71,17 +72,17 @@ import {
   ErrorTextArea,
 } from "./view-dream.styled";
 import { isAdmin } from "@/utils/user.util";
-import usePermission from "@/hooks/usePermission";
+import usePermission from "@infinidream/shared/hooks/usePermission";
 import { useUploadDreamVideo } from "@/api/dream/hooks/useUploadDreamVideo";
-import useSocket from "@/hooks/useSocket";
-import { emitPlayDream } from "@/utils/socket.util";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import { emitPlayDream } from "@infinidream/shared/utils/socket.util";
 import { truncateString } from "@/utils/string.util";
 import { AnchorLink } from "@/components/shared";
 import { useProcessDream } from "@/api/dream/mutation/useProcessDream";
-import { useCreateDreamFromPrompt } from "@/api/dream/mutation/useCreateDreamFromPrompt";
+import { useCreateDreamFromPrompt } from "@infinidream/shared/api/dream/mutation/useCreateDreamFromPrompt";
 import { useCancelDream } from "@/api/dream/mutation/useCancelDream";
 import { useGetDreamPreview } from "@/api/dream/mutation/useGetDreamPreview";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { useUpvoteDream } from "@/api/dream/mutation/useUpvoteDream";
 import { useDownvoteDream } from "@/api/dream/mutation/useDownvoteDream";
 import { useUnvoteDream } from "@/api/dream/mutation/useUnvoteDream";
@@ -90,11 +91,9 @@ import { VoteType } from "@/types/vote.types";
 import { FilmstripGallery } from "@/components/shared/filmstrip-gallery/filmstrip-gallery";
 import { PlaylistCheckboxMenu } from "@/components/shared/playlist-checkbox-menu/playlist-checkbox-menu";
 import { OpenInStudio } from "@/components/shared/open-in-studio";
-import { useEditorProjectByDream } from "@/api/editor-project/query/useEditorProjects";
+import { useEditorProjectByDream } from "@infinidream/shared/api/editor-project/query/useEditorProjects";
 import { NotFound } from "@/components/shared/not-found/not-found";
 import {
-  formatDreamForm,
-  formatDreamRequest,
   getDreamProcessingPhase,
   serializeDreamPrompt,
 } from "@/utils/dream.util";
@@ -105,16 +104,18 @@ import {
   TOAST_DEFAULT_CONFIG,
   TOOLTIP_DELAY_MS,
 } from "@/constants/toast.constants";
-import { useDeletePlaylistItem } from "@/api/playlist/mutation/useDeletePlaylistItem";
-import { PLAYLIST_PERMISSIONS } from "@/constants/permissions.constants";
-import PermissionContext from "@/context/permission.context";
-import { Dream } from "@/types/dream.types";
-import { ApiResponse } from "@/types/api.types";
+import { useDeletePlaylistItem } from "@infinidream/shared/api/playlist/mutation/useDeletePlaylistItem";
+import { PLAYLIST_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import PermissionContext from "@infinidream/shared/context/permission.context";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 import Text from "@/components/shared/text/text";
-import { useModels } from "@/api/model/query/useModels";
-import { estimateUnitCostUsd } from "@/utils/model-cost.util";
-import { useCreditGuard } from "@/hooks/useCreditGuard";
-import { CostEstimate } from "@/components/shared/cost-estimate/cost-estimate";
+import { useModels } from "@infinidream/shared/api/model/query/useModels";
+import { estimateUnitCostUsd } from "@infinidream/shared/utils/model-cost.util";
+import { useCreditGuard } from "@infinidream/shared/hooks/useCreditGuard";
+import { CostEstimate } from "@infinidream/shared/components/cost-estimate/cost-estimate";
+import { dreamKeys } from "@infinidream/shared/api/dream/dream.keys";
+import { userKeys } from "@infinidream/shared/api/user/user.keys";
 
 type Params = { uuid: string };
 
@@ -199,7 +200,7 @@ const formatDreamError = (error?: string | null): string => {
 };
 
 const updateToast = (
-  toastId: React.ReactText,
+  toastId: Id,
   type: "success" | "error",
   message: string,
 ) => {
@@ -238,18 +239,9 @@ const ViewDreamPage: React.FC = () => {
   const unvoteMutation = useUnvoteDream(uuid);
   const remixDreamMutation = useCreateDreamFromPrompt();
 
-  const {
-    data,
-    isLoading: isDreamLoading,
-    refetch,
-    isError,
-  } = useDream(uuid, {
-    activeRefetchInterval: false,
-  });
+  const { data, isPending: isDreamLoading, refetch, isError } = useDream(uuid);
 
-  const { data: voteData, refetch: refetchVote } = useDreamVote(uuid, {
-    activeRefetchInterval: false,
-  });
+  const { data: voteData, refetch: refetchVote } = useDreamVote(uuid);
 
   const { socket } = useSocket();
 
@@ -294,7 +286,7 @@ const ViewDreamPage: React.FC = () => {
   }, [dream?.status, editMode]);
 
   useEffect(() => {
-    let intervalId: NodeJS.Timeout | null = null;
+    let intervalId: ReturnType<typeof setInterval> | null = null;
 
     if (
       dream &&
@@ -302,7 +294,7 @@ const ViewDreamPage: React.FC = () => {
       dream.status !== DreamStatusType.FAILED
     ) {
       intervalId = setInterval(() => {
-        refetch();
+        void refetch();
       }, 5000);
     }
 
@@ -313,7 +305,7 @@ const ViewDreamPage: React.FC = () => {
     };
   }, [dream, refetch]);
 
-  const { mutate: mutateDream, isLoading: isLoadingDreamMutation } =
+  const { mutate: mutateDream, isPending: isLoadingDreamMutation } =
     useUpdateDream(uuid);
   const processDreamMutation = useProcessDream(uuid);
   const cancelDreamMutation = useCancelDream(uuid);
@@ -324,9 +316,9 @@ const ViewDreamPage: React.FC = () => {
   const { mutate: mutateDeletePlaylistItem } = useDeletePlaylistItem();
   const {
     mutate: mutateThumbnailDream,
-    isLoading: isLoadingThumbnailDreamMutation,
+    isPending: isLoadingThumbnailDreamMutation,
   } = useUpdateThumbnailDream(uuid);
-  const { mutate: mutateDeleteDream, isLoading: isLoadingDeleteDreamMutation } =
+  const { mutate: mutateDeleteDream, isPending: isLoadingDeleteDreamMutation } =
     useDeleteDream(uuid);
 
   const { isAllowedTo } = useContext(PermissionContext);
@@ -338,11 +330,11 @@ const ViewDreamPage: React.FC = () => {
 
   const {
     mutateAsync: processReportMutateAsync,
-    isLoading: isProcessingReport,
+    isPending: isProcessingReport,
   } = useUpdateReport();
 
-  const formMethods = useForm<UpdateDreamFormValues>({
-    resolver: yupResolver(UpdateDreamSchema),
+  const formMethods = useForm({
+    resolver: dreamEditForm.resolver,
     defaultValues: { name: "" },
     mode: "onChange",
   });
@@ -449,7 +441,7 @@ const ViewDreamPage: React.FC = () => {
   // Admins can create dreams as well (the backend allows both roles).
   const showRemixButton = (isCreator || isUserAdmin) && hasPrompt;
   // Handlers
-  const handleMutateVideoDream = async (data: UpdateDreamFormValues) => {
+  const handleMutateVideoDream = async (data: UpdateDreamFormOutput) => {
     if (isImageDream) {
       if (isOriginalImageRemoved || originalImage?.file) {
         try {
@@ -482,7 +474,7 @@ const ViewDreamPage: React.FC = () => {
     }
   };
 
-  const handleMutateThumbnailDream = (data: UpdateDreamFormValues) => {
+  const handleMutateThumbnailDream = (data: UpdateDreamFormOutput) => {
     if (isThumbnailRemoved || thumbnail?.file) {
       mutateThumbnailDream(
         { file: thumbnail?.file as Blob },
@@ -508,12 +500,12 @@ const ViewDreamPage: React.FC = () => {
     }
   };
 
-  const handleMutateDream = (data: UpdateDreamFormValues) => {
-    mutateDream(formatDreamRequest(data, isUserAdmin), {
+  const handleMutateDream = (data: UpdateDreamFormOutput) => {
+    mutateDream(dreamEditForm.toRequest(data, isUserAdmin), {
       onSuccess: (data) => {
         const dream = data?.data?.dream;
         if (data.success) {
-          queryClient.setQueryData([DREAM_QUERY_KEY, dream?.uuid], data);
+          queryClient.setQueryData(dreamKeys.detail(dream?.uuid), data);
           toast.success(t("page.view_dream.dream_updated_successfully"));
           setEditingDreamUuid(null);
         } else {
@@ -551,7 +543,7 @@ const ViewDreamPage: React.FC = () => {
                 return;
               }
               queryClient.setQueryData<ApiResponse<{ dream: Dream }>>(
-                [DREAM_QUERY_KEY, uuid],
+                dreamKeys.detail(uuid),
                 (oldData) => {
                   if (!oldData?.data?.dream) return oldData;
                   const newPlaylistItems =
@@ -592,14 +584,14 @@ const ViewDreamPage: React.FC = () => {
     [mutateDeletePlaylistItem, removingPlaylistItemId, t, uuid],
   );
 
-  const onSubmit = (data: UpdateDreamFormValues) => {
+  const onSubmit = (data: UpdateDreamFormOutput) => {
     if (validatePromptRef.current) {
       const isValid = validatePromptRef.current();
       if (!isValid) {
         return;
       }
     }
-    handleMutateVideoDream(data);
+    void handleMutateVideoDream(data);
   };
 
   const onError = (errors: unknown) => {
@@ -617,7 +609,7 @@ const ViewDreamPage: React.FC = () => {
       !dream ||
       dream.uuid !== uuid ||
       !showRemixButton ||
-      remixDreamMutation.isLoading
+      remixDreamMutation.isPending
     ) {
       return;
     }
@@ -642,10 +634,10 @@ const ViewDreamPage: React.FC = () => {
         return;
       }
 
-      queryClient.setQueryData([DREAM_QUERY_KEY, newDream.uuid], response);
+      queryClient.setQueryData(dreamKeys.detail(newDream.uuid), response);
       closeModal();
       setEditingDreamUuid(newDream.uuid);
-      navigate(`${ROUTES.VIEW_DREAM}/${newDream.uuid}`);
+      void navigate(`${ROUTES.VIEW_DREAM}/${newDream.uuid}`);
     } catch {
       toast.error(t("page.view_dream.error_remixing_dream"));
     }
@@ -704,7 +696,9 @@ const ViewDreamPage: React.FC = () => {
   }, [isDreamReported, isUserAdmin, openModal]);
 
   const resetRemoteDreamForm = useCallback(() => {
-    formMethods.reset(formatDreamForm({ dream, isAdmin: isUserAdmin, t }));
+    formMethods.reset(
+      dreamEditForm.toValues({ dream, isAdmin: isUserAdmin, t }),
+    );
   }, [formMethods, dream, isUserAdmin, t]);
 
   const handleRemoveVideo = () => {
@@ -752,9 +746,13 @@ const ViewDreamPage: React.FC = () => {
       if (response?.success) {
         toast.success(`${t("page.view_dream.dream_processing_successfully")}`);
         setTumbnail(undefined);
-        void queryClient.invalidateQueries([DREAM_PROGRESS_QUERY_KEY, uuid]);
-        refetch();
-        queryClient.invalidateQueries([USER_QUERY_KEY, user?.uuid]);
+        void queryClient.invalidateQueries({
+          queryKey: getDreamProgressQueryKey(uuid),
+        });
+        void refetch();
+        void queryClient.invalidateQueries({
+          queryKey: userKeys.detail(user?.uuid),
+        });
         closeModal();
       } else {
         toast.error(`${t("page.view_dream.error_processing_dream")}`);
@@ -776,7 +774,9 @@ const ViewDreamPage: React.FC = () => {
       }
 
       setTumbnail(undefined);
-      void queryClient.invalidateQueries([DREAM_PROGRESS_QUERY_KEY, uuid]);
+      void queryClient.invalidateQueries({
+        queryKey: getDreamProgressQueryKey(uuid),
+      });
       closeModal();
 
       if (!response.data?.jobFound) {
@@ -785,7 +785,7 @@ const ViewDreamPage: React.FC = () => {
             ? `${t("page.view_dream.dream_stale_state_cleared")}`
             : `${t("page.view_dream.dream_job_already_finished")}`,
         );
-        refetch();
+        void refetch();
         return;
       }
 
@@ -794,7 +794,7 @@ const ViewDreamPage: React.FC = () => {
       const cancelledStatus = response.data.dream?.status;
       if (cancelledStatus) {
         queryClient.setQueryData<ApiResponse<{ dream: Dream }>>(
-          [DREAM_QUERY_KEY, uuid],
+          dreamKeys.detail(uuid),
           (oldData) =>
             oldData?.data?.dream
               ? {
@@ -807,7 +807,7 @@ const ViewDreamPage: React.FC = () => {
               : oldData,
         );
       } else {
-        refetch();
+        void refetch();
       }
     } catch {
       toast.error(`${t("page.view_dream.error_cancelling_dream")}`);
@@ -820,7 +820,7 @@ const ViewDreamPage: React.FC = () => {
         if (response.success) {
           toast.success(`${t("page.view_dream.dream_deleted_successfully")}`);
           closeModal();
-          router.navigate(ROUTES.MY_DREAMS);
+          void router.navigate(ROUTES.MY_DREAMS);
         } else {
           toast.error(
             `${t("page.view_dream.error_deleting_dream")} ${response.message}`,
@@ -955,7 +955,7 @@ const ViewDreamPage: React.FC = () => {
         isOpen={activeModal === "remix"}
         onCancel={closeModal}
         onConfirm={handleRemixDream}
-        isConfirming={remixDreamMutation.isLoading}
+        isConfirming={remixDreamMutation.isPending}
         title={t("page.view_dream.remix")}
         confirmText={t("page.view_dream.remix")}
         text={<Text>{t("page.view_dream.remix_confirm")}</Text>}
@@ -968,7 +968,7 @@ const ViewDreamPage: React.FC = () => {
         isOpen={activeModal === "process"}
         onCancel={closeModal}
         onConfirm={onConfirmProcessDream}
-        isConfirming={processDreamMutation.isLoading}
+        isConfirming={processDreamMutation.isPending}
         title={t("page.view_dream.confirm_process_modal_title")}
         text={
           <Text>
@@ -987,7 +987,7 @@ const ViewDreamPage: React.FC = () => {
         isOpen={activeModal === "cancel"}
         onCancel={closeModal}
         onConfirm={onConfirmCancelDream}
-        isConfirming={cancelDreamMutation.isLoading}
+        isConfirming={cancelDreamMutation.isPending}
         title={t("page.view_dream.confirm_cancel_modal_title")}
         text={
           <Text>
@@ -1205,7 +1205,10 @@ const ViewDreamPage: React.FC = () => {
           </Row>
 
           <FormProvider {...formMethods}>
-            <form onSubmit={formMethods.handleSubmit(onSubmit, onError)}>
+            <form
+              noValidate
+              onSubmit={formMethods.handleSubmit(onSubmit, onError)}
+            >
               <Row justifyContent="space-between" alignItems="center">
                 {isDreamProcessing && (
                   <Column mr={[0, 2, 2]} width="50%">
@@ -1224,7 +1227,7 @@ const ViewDreamPage: React.FC = () => {
                                   type="button"
                                   mx="2"
                                   after={<FontAwesomeIcon icon={faEye} />}
-                                  isLoading={getDreamPreviewMutation.isLoading}
+                                  isLoading={getDreamPreviewMutation.isPending}
                                   onClick={handleGetPreview}
                                 >
                                   {t("page.view_dream.preview")}{" "}
@@ -1235,7 +1238,7 @@ const ViewDreamPage: React.FC = () => {
                                 mx="2"
                                 buttonType="danger"
                                 after={<FontAwesomeIcon icon={faTimes} />}
-                                isLoading={cancelDreamMutation.isLoading}
+                                isLoading={cancelDreamMutation.isPending}
                                 onClick={() => openModal("cancel")}
                               >
                                 {t("page.view_dream.cancel")}{" "}
@@ -1249,7 +1252,7 @@ const ViewDreamPage: React.FC = () => {
                               type="button"
                               mx="2"
                               after={<FontAwesomeIcon icon={faGears} />}
-                              isLoading={processDreamMutation.isLoading}
+                              isLoading={processDreamMutation.isPending}
                               onClick={() => {
                                 if (guardOverBudget()) return;
                                 openModal("process");
@@ -1279,7 +1282,7 @@ const ViewDreamPage: React.FC = () => {
                           type="button"
                           ml="2"
                           after={<FontAwesomeIcon icon={faCopy} />}
-                          isLoading={remixDreamMutation.isLoading}
+                          isLoading={remixDreamMutation.isPending}
                           onClick={() => openModal("remix")}
                         >
                           {t("page.view_dream.remix")}

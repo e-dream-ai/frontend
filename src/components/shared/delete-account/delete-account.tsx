@@ -4,10 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { useDeleteAccount } from "@/api/user/mutation/useDeleteAccount";
-import { Avatar } from "@/components/shared/avatar/avatar";
-import { Button } from "@/components/shared/button/button";
-import { ROUTES } from "@/constants/routes.constants";
-import useAuth from "@/hooks/useAuth";
+import { Avatar } from "@infinidream/shared/components/avatar/avatar";
+import { Button } from "@infinidream/shared/components/button/button";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import {
   AccountIdentity,
   ConfirmationDialog,
@@ -27,7 +27,7 @@ export const DeleteAccount = () => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
 
-  const isDeleting = deletion.isLoading;
+  const isDeleting = deletion.isPending;
 
   const openConfirmation = () => {
     deletion.reset();
@@ -49,7 +49,7 @@ export const DeleteAccount = () => {
     await queryClient.cancelQueries();
     await logout({ callFetchLogout: false });
     queryClient.clear();
-    navigate(ROUTES.ROOT, { replace: true });
+    void navigate(ROUTES.ROOT, { replace: true });
     toast.success(t("page.profile.delete_account.success"));
   };
 

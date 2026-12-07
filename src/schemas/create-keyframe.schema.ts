@@ -1,27 +1,18 @@
-import * as yup from "yup";
+import { z } from "zod";
+import {
+  nameField,
+  playlistOptionField,
+} from "@infinidream/shared/schemas/form-fields";
 
 export type CreateKeyframeFormRequest = {
   name: string;
 };
 
-export type CreateKeyframeFormValues = {
-  name: string;
-  playlist: {
-    label: string;
-    value: string;
-  };
-};
+export const CreateKeyframeSchema = z.object({
+  name: nameField,
+  playlist: playlistOptionField,
+});
 
-export const CreateKeyframeSchema = yup
-  .object({
-    name: yup.string().required(),
-    playlist: yup
-      .object({
-        label: yup.string().required("Playlist is required."),
-        value: yup.string().uuid().required(),
-      })
-      .required("Playlist is required."),
-  })
-  .required();
+export type CreateKeyframeFormValues = z.infer<typeof CreateKeyframeSchema>;
 
 export default CreateKeyframeSchema;

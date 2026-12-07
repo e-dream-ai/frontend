@@ -6,7 +6,7 @@ import {
   getHiddenOptions,
   getNsfwOptions,
 } from "@/constants/select.constants";
-import { TFunction } from "i18next";
+import type { TFunction } from "i18next";
 
 // get nsfw options for filter
 export const filterNsfwOption = (value: boolean = false, t: TFunction) =>

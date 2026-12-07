@@ -1,16 +1,15 @@
-import {
-  Decoration,
+import type {
   DecorationSet,
   EditorView,
   Extension,
-  ViewPlugin,
   ViewUpdate,
 } from "@uiw/react-codemirror";
-import {
-  findPromptUuidLinks,
+import { Decoration, ViewPlugin } from "@uiw/react-codemirror";
+import type {
   PromptLinkTarget,
   PromptUuidLink,
 } from "@/utils/prompt-links.util";
+import { findPromptUuidLinks } from "@/utils/prompt-links.util";
 
 export const PROMPT_UUID_LINK_CLASS = "cm-prompt-uuid-link";
 

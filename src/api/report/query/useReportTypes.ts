@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { ReportType } from "@/types/report.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { ReportType } from "@infinidream/shared/types/report.types";
 
 export const REPORTS_TYPES_QUERY_KEY = "getReportsTypes";
 
@@ -11,20 +11,16 @@ const getReportsTypes = () => {
   return async () =>
     axiosClient
       .get(`/v1/report/type`, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };
 
 export const useReportTypes = () => {
   const { user } = useAuth();
-  return useQuery<ApiResponse<{ reportTypes: ReportType[] }>, Error>(
-    [REPORTS_TYPES_QUERY_KEY],
-    getReportsTypes(),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<ApiResponse<{ reportTypes: ReportType[] }>, Error>({
+    queryKey: [REPORTS_TYPES_QUERY_KEY],
+    queryFn: getReportsTypes(),
+    enabled: Boolean(user),
+  });
 };

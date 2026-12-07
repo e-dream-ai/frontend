@@ -1,26 +1,25 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, ItemCard, ItemCardList, Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
-import { Column } from "@/components/shared/row/row";
+import { Column } from "@infinidream/shared/components/row/row";
 import { Section } from "@/components/shared/section/section";
-import { FORMAT } from "@/constants/moment.constants";
+import { FORMAT } from "@infinidream/shared/constants/moment.constants";
 import moment from "moment";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm, Controller, FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Navigate, useParams } from "react-router-dom";
-import UpdateKeyframeSchema, {
-  UpdateKeyframeFormValues,
-} from "@/schemas/update-keyframe.schema";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import type { UpdateKeyframeFormValues } from "@/schemas/update-keyframe.schema";
+import UpdateKeyframeSchema from "@/schemas/update-keyframe.schema";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import Restricted from "@/components/shared/restricted/restricted";
-import { Spinner } from "@/components/shared/spinner/spinner";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import Text from "@/components/shared/text/text";
 import { ThumbnailInput } from "@/components/shared/thumbnail-input/thumbnail-input";
-import { KEYFRAMES_PERMISSIONS } from "@/constants/permissions.constants";
-import { ROUTES } from "@/constants/routes.constants";
-import useAuth from "@/hooks/useAuth";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import { KEYFRAMES_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCalendar,
@@ -37,17 +36,17 @@ import {
   KEYFRAME_QUERY_KEY,
   useKeyframe,
 } from "@/api/keyframe/query/useKeyframe";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { useUsers } from "@/api/user/query/useUsers";
-import usePermission from "@/hooks/usePermission";
-import { useImage } from "@/hooks/useImage";
+import usePermission from "@infinidream/shared/hooks/usePermission";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 import router from "@/routes/router";
 import { useDeleteKeyframe } from "@/api/keyframe/mutation/useDeleteKeyframe";
-import queryClient from "@/api/query-client";
+import queryClient from "@infinidream/shared/api/query-client";
 import { useUpdateKeyframe } from "@/api/keyframe/mutation/useUpdateKeyframe";
 import { useUpdateImageKeyframe } from "@/api/keyframe/mutation/useUpdateImageKeyframe";
 import { useDeleteImageKeyframe } from "@/api/keyframe/mutation/useDeleteImageKeyframe";
-import { getDisplayedOwnerProfileRoute } from "@/utils/router.util";
+import { getDisplayedOwnerProfileRoute } from "@infinidream/shared/utils/router.util";
 import { FormInput } from "@/components/shared/input/input";
 
 type Params = { uuid: string };
@@ -69,27 +68,27 @@ export const ViewKeyframePage = () => {
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] =
     useState<boolean>(false);
 
-  const { data, isLoading: isKeyframeLoading, isError } = useKeyframe(uuid);
+  const { data, isPending: isKeyframeLoading, isError } = useKeyframe(uuid);
   const keyframe = data?.data?.keyframe;
   const imageUrl = useImage(keyframe?.image, {
     width: 500,
     fit: "cover",
   });
 
-  const { data: usersData, isLoading: isUsersLoading } = useUsers({
+  const { data: usersData, isPending: isUsersLoading } = useUsers({
     search: userSearch,
   });
 
   const updateKeyframeMutation = useUpdateKeyframe();
   const updateImageKeyframeMutation = useUpdateImageKeyframe();
-  const { mutate: mutateDeleteKeyframe, isLoading: isLoadingDeleteKeyframe } =
+  const { mutate: mutateDeleteKeyframe, isPending: isLoadingDeleteKeyframe } =
     useDeleteKeyframe();
   const deleteImageKeyframeMutation = useDeleteImageKeyframe();
 
   const isLoading =
-    updateKeyframeMutation.isLoading ||
+    updateKeyframeMutation.isPending ||
     updateImageKeyframeMutation.isLoading ||
-    deleteImageKeyframeMutation.isLoading;
+    deleteImageKeyframeMutation.isPending;
 
   const usersOptions = (usersData?.data?.users ?? [])
     .filter((user) => user.name)
@@ -110,7 +109,7 @@ export const ViewKeyframePage = () => {
   });
 
   const formMethods = useForm<UpdateKeyframeFormValues>({
-    resolver: yupResolver(UpdateKeyframeSchema),
+    resolver: zodResolver(UpdateKeyframeSchema),
     defaultValues: { name: "" },
   });
 
@@ -197,7 +196,7 @@ export const ViewKeyframePage = () => {
             `${t("page.view_keyframe.keyframe_deleted_successfully")}`,
           );
           onHideConfirmDeleteModal();
-          router.navigate(ROUTES.FEED);
+          void router.navigate(ROUTES.FEED);
         } else {
           toast.error(
             `${t("page.view_keyframe.error_deleting_keyframe")} ${

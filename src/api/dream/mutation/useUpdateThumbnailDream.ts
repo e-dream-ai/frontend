@@ -1,10 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { FileFormValues } from "@/schemas/file.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
-import { axiosClient } from "@/client/axios.client";
-import { createImageFormData } from "@/utils/image-encode/image-encode";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { FileFormValues } from "@/schemas/file.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { createImageFormData } from "@infinidream/shared/utils/image-encode/image-encode";
 
 type MutateFunctionParams = {
   uuid?: string;
@@ -29,10 +32,8 @@ const updateThumbnailDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useUpdateThumbnailDream = (uuid?: string) => {
-  return useMutation<ApiResponse<{ dream: Dream }>, Error, FileFormValues>(
-    updateThumbnailDream({ uuid }),
-    {
-      mutationKey: [UPDATE_THUMBNAIL_DREAM_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ dream: Dream }>, Error, FileFormValues>({
+    mutationFn: updateThumbnailDream({ uuid }),
+    mutationKey: [UPDATE_THUMBNAIL_DREAM_MUTATION_KEY],
+  });
 };

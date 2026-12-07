@@ -1,11 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { Playlist } from "@/types/playlist.types";
-import { axiosClient } from "@/client/axios.client";
-import { PLAYLIST_QUERY_KEY } from "@/api/playlist/query/usePlaylist";
-import { PLAYLISTS_QUERY_KEY } from "@/api/playlist/query/usePlaylists";
-import { editorProjectKeys } from "@/api/editor-project/editor-project.keys";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { editorProjectKeys } from "@infinidream/shared/api/editor-project/editor-project.keys";
+import { playlistKeys } from "@infinidream/shared/api/playlist/playlist.keys";
 
 export const DELETE_PLAYLIST_MUTATION_KEY = "deletePlaylist";
 
@@ -26,17 +28,15 @@ const deletePlaylist = () => {
 export const useDeletePlaylist = () => {
   const queryClient = useQueryClient();
 
-  return useMutation<ApiResponse<{ playlist: Playlist }>, Error, string>(
-    deletePlaylist(),
-    {
-      mutationKey: [DELETE_PLAYLIST_MUTATION_KEY],
-      onSuccess: (_data, uuid) => {
-        queryClient.removeQueries({ queryKey: [PLAYLIST_QUERY_KEY, uuid] });
-        void queryClient.invalidateQueries({ queryKey: [PLAYLISTS_QUERY_KEY] });
-        void queryClient.invalidateQueries({
-          queryKey: editorProjectKeys.all,
-        });
-      },
+  return useMutation<ApiResponse<{ playlist: Playlist }>, Error, string>({
+    mutationFn: deletePlaylist(),
+    mutationKey: [DELETE_PLAYLIST_MUTATION_KEY],
+    onSuccess: (_data, uuid) => {
+      queryClient.removeQueries({ queryKey: playlistKeys.detail(uuid) });
+      void queryClient.invalidateQueries({ queryKey: playlistKeys.lists() });
+      void queryClient.invalidateQueries({
+        queryKey: editorProjectKeys.all,
+      });
     },
-  );
+  });
 };

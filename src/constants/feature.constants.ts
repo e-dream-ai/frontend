@@ -1,4 +1,4 @@
-import { FeatureType } from "@/types/feature.types";
+import type { FeatureType } from "@/types/feature.types";
 
 export const FEATURES: {
   SIGNUP_WITH_CODE: FeatureType;

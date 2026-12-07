@@ -1,12 +1,13 @@
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useInvites } from "@/api/invites/query/useInvites";
 import { Button, Column, Row } from "@/components/shared";
 import { Paginate } from "@/components/shared/paginate/paginate";
-import { Spinner } from "@/components/shared/spinner/spinner";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import Text from "@/components/shared/text/text";
-import { PAGINATION } from "@/constants/pagination.constants";
-import { Invite } from "@/types/invite.types";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import type { Invite } from "@infinidream/shared/types/invite.types";
 import { useInvalidateInvite } from "@/api/invites/mutation/useInvalidateInvite";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -50,7 +51,7 @@ const InviteItem: React.FC<{
           `${t("components.invites_list.error_invalidating_invite")}`,
         );
       }
-    } catch (_) {
+    } catch {
       toast.error(`${t("components.invites_list.error_invalidating_invite")}`);
     }
   };
@@ -124,7 +125,11 @@ export const InvitesList: React.FC = () => {
   } = usePaginateProps();
 
   const [page, setPage] = useState<number>(0);
-  const { data, isLoading, isRefetching } = useInvites({
+  const {
+    data,
+    isPending: isLoading,
+    isRefetching,
+  } = useInvites({
     page,
   });
   const invites = data?.data?.invites;

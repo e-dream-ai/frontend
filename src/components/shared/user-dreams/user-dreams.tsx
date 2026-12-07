@@ -3,10 +3,10 @@ import { useFeed } from "@/api/feed/query/useFeed";
 import { Column, ItemCard, ItemCardList, Row } from "@/components/shared";
 import Text from "@/components/shared/text/text";
 import { useTranslation } from "react-i18next";
-import { Dream } from "@/types/dream.types";
-import { Playlist } from "@/types/playlist.types";
-import { FeedItemFilterType } from "@/types/feed.types";
-import { ItemType } from "../item-card/item-card";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { FeedItemFilterType } from "@/types/feed.types";
+import type { ItemType } from "../item-card/item-card";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { Loader } from "../loader/loader";
 import { useTheme } from "styled-components";
@@ -33,7 +33,7 @@ const UserDreams: React.FC<UserDreamsProps> = ({
 
   const {
     data: feedData,
-    isLoading: isFeedLoading,
+    isPending: isFeedLoading,
     isRefetching: isFeedRefetching,
     fetchNextPage: fetchNextFeedPage,
     hasNextPage: hasNextFeedPage,

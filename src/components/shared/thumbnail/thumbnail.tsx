@@ -1,5 +1,6 @@
 import styled from "styled-components";
-import { TypographyProps, typography } from "styled-system";
+import type { TypographyProps } from "styled-system";
+import { typography } from "styled-system";
 
 export const ThumbnailPlaceholder = styled.div<TypographyProps>`
   min-width: 320px;

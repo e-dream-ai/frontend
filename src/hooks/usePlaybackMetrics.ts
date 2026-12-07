@@ -1,7 +1,5 @@
 import { useMemo } from "react";
-import { useWebClient } from "@/hooks/useWebClient";
-import { useVideoJs } from "@/hooks/useVideoJS";
-import { useVideoFPS } from "@/hooks/useVideoFPS";
+import { useVideoJsMetrics } from "@/hooks/useVideoJS";
 import { useDesktopClient } from "@/hooks/useDesktopClient";
 
 export type PlaybackMetrics = {
@@ -12,10 +10,11 @@ export type PlaybackMetrics = {
 };
 
 export const usePlaybackMetrics = (): PlaybackMetrics => {
-  useWebClient();
-  const { currentTime: webCurrentTime = 0, duration: webDuration = 0 } =
-    useVideoJs();
-  const { fps: webFps = 0 } = useVideoFPS();
+  const {
+    currentTime: webCurrentTime,
+    duration: webDuration,
+    fps: webFps,
+  } = useVideoJsMetrics();
   const {
     isActive: isDesktopActive,
     currentTime,

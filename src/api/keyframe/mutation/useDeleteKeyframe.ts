@@ -1,8 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { Keyframe } from "@/types/keyframe.types";
-import { axiosClient } from "@/client/axios.client";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const DELETE_KEYFRAME_MUTATION_KEY = "deleteKeyframe";
 
@@ -21,10 +24,8 @@ const deleteKeyframe = () => {
 };
 
 export const useDeleteKeyframe = () => {
-  return useMutation<ApiResponse<{ keyframe: Keyframe }>, Error, string>(
-    deleteKeyframe(),
-    {
-      mutationKey: [DELETE_KEYFRAME_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ keyframe: Keyframe }>, Error, string>({
+    mutationFn: deleteKeyframe(),
+    mutationKey: [DELETE_KEYFRAME_MUTATION_KEY],
+  });
 };

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import Modal from "../modal/modal";
+import { Modal } from "@infinidream/shared/components/modal/modal";
 import { AddToIosSafari } from "./add-to-ios-safari";
 import { AddToMobileChrome } from "./add-to-mobile-chrome";
 import { AddToMobileChromeIos } from "./add-to-mobile-chrome-ios";

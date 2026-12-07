@@ -3,7 +3,7 @@ import { Card } from "@/components/shared/card/card";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
 import Text from "@/components/shared/text/text";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import router from "@/routes/router";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -32,15 +32,15 @@ export const AboutPage: React.FC = () => {
   const { t } = useTranslation();
 
   const handleCreateAccount = () => {
-    router.navigate(ROUTES.SIGNUP);
+    void router.navigate(ROUTES.SIGNUP);
   };
 
   const handleInstallApp = () => {
-    router.navigate(ROUTES.INSTALL);
+    void router.navigate(ROUTES.INSTALL);
   };
 
   const handleSignIn = () => {
-    router.navigate(ROUTES.SIGNIN);
+    void router.navigate(ROUTES.SIGNIN);
   };
 
   return (

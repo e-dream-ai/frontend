@@ -1,8 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { ApiKey } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { ApiKey } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const REVOKE_APIKEY_MUTATION_KEY = "revokeApiKey";
 
@@ -25,10 +28,8 @@ type HookProps = {
 };
 
 export const useRevokeApiKey = ({ uuid }: HookProps) => {
-  return useMutation<ApiResponse<{ apikey: ApiKey }>, Error>(
-    revokeApiKey({ uuid }),
-    {
-      mutationKey: [REVOKE_APIKEY_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ apikey: ApiKey }>, Error>({
+    mutationFn: revokeApiKey({ uuid }),
+    mutationKey: [REVOKE_APIKEY_MUTATION_KEY],
+  });
 };

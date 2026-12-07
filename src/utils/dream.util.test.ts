@@ -1,6 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { isDreamPlayable } from "./dream.util";
-import { Dream, DreamMediaType, DreamStatusType } from "../types/dream.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import {
+  DreamMediaType,
+  DreamStatusType,
+} from "@infinidream/shared/types/dream.types";
 
 const dream = (overrides: Partial<Dream>): Dream =>
   ({

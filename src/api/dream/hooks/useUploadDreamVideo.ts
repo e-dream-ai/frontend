@@ -1,38 +1,39 @@
 import { useEffect, useCallback, useReducer } from "react";
 import axios from "axios";
 import { useGlobalMutationLoading } from "@/hooks/useGlobalMutationLoading";
-import { toast, Id as ToastId } from "react-toastify";
+import type { Id as ToastId } from "react-toastify";
+import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import {
+import type {
   Dream,
-  DreamFileType,
   MultipartUpload,
   MultipartUploadRequest,
   RefreshMultipartUpload,
-} from "@/types/dream.types";
+} from "@infinidream/shared/types/dream.types";
+import { DreamFileType } from "@infinidream/shared/types/dream.types";
 import {
   getFileExtension,
   getFileNameWithoutExtension,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { useCreateMultipartUpload } from "../mutation/useCreateMultipartUpload";
 import { useCompleteMultipartUpload } from "../mutation/useCompleteMultipartUpload";
 import { useUploadFilePart } from "../mutation/useUploadFilePart";
 import { MULTIPART_FILE_PART_SIZE } from "@/constants/modal.constants";
 import router from "@/routes/router";
-import { ROUTES } from "@/constants/routes.constants";
-import {
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import type {
   CompleteMultipartUploadFormValues,
   CompletedPart,
   CreateMultipartUploadFormValues,
   RefreshMultipartUploadUrlFormValues,
-} from "@/schemas/multipart-upload";
+} from "@infinidream/shared/schemas/multipart-upload";
 import { useAbortMultipartUpload } from "../mutation/useAbortMultipartUpload";
 import { useRefreshMultipartUploadUrl } from "../mutation/useRefreshMultipartUploadUrl";
-import { UseMutationResult } from "@tanstack/react-query";
-import { ApiResponse } from "@/types/api.types";
-import { TFunction } from "i18next";
-import { CreateDreamFormValues } from "@/schemas/dream.schema";
-import { encodeImageForUpload } from "@/utils/image-encode/image-encode";
+import type { UseMutationResult } from "@tanstack/react-query";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { TFunction } from "i18next";
+import type { CreateDreamFormOutput } from "@/schemas/dream.schema";
+import { encodeImageForUpload } from "@infinidream/shared/utils/image-encode/image-encode";
 
 export type AsyncMutationProps = {
   file?: File;
@@ -173,12 +174,12 @@ const calculateTotalParts = (fileSize: number) => {
 
 /**
  * Generate video creation payload
- * @param data {CreateDreamFormValues}
+ * @param data {CreateDreamFormOutput}
  * @param video {File}
  * @returns
  */
 export const generateDreamVideoFormRequest = (
-  data: CreateDreamFormValues,
+  data: CreateDreamFormOutput,
   video?: File,
   isAdmin: boolean = false,
 ): AsyncMutationProps => ({
@@ -455,7 +456,7 @@ const completeMultipartUpload = async ({
     resetStates(toastId);
     if (navigateToDream && dream?.uuid) {
       // Navigate to the dream view page
-      router.navigate(`${ROUTES.VIEW_DREAM}/${dream.uuid}`);
+      void router.navigate(`${ROUTES.VIEW_DREAM}/${dream.uuid}`);
     }
   } catch {
     // Handle potential errors from the mutation or other operations
@@ -887,7 +888,7 @@ export const useUploadDreamVideo = ({
    */
   useEffect(() => {
     if (state.toastId) {
-      const progress = (state.totalUploadProgress / 100).toFixed(2);
+      const progress = Number((state.totalUploadProgress / 100).toFixed(2));
       toast.update(state.toastId, {
         progress,
         isLoading: true,
@@ -902,7 +903,7 @@ export const useUploadDreamVideo = ({
   return {
     isLoading: isAnyCreateDreamMutationLoading || state.isLoading,
     isFailed: state.isFailed,
-    isAborting: abortMultipartUploadMutation.isLoading,
+    isAborting: abortMultipartUploadMutation.isPending,
     uploadProgress: state.totalUploadProgress,
     mutateAsync,
     reset,

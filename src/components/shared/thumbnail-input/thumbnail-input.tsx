@@ -14,20 +14,20 @@ import {
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_FILE_SIZE_MB,
-} from "@/constants/file.constants";
+} from "@infinidream/shared/constants/file.constants";
 import { useTranslation } from "react-i18next";
-import { HandleChangeFile, MultiMediaState } from "@/types/media.types";
-import { DreamProcessingPhase } from "@/types/dream.types";
+import type { HandleChangeFile, MultiMediaState } from "@/types/media.types";
+import type { DreamProcessingPhase } from "@infinidream/shared/types/dream.types";
 import {
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhotoFilm, faTrash } from "@fortawesome/free-solid-svg-icons";
-import { Spinner } from "../spinner/spinner";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import { useTheme } from "styled-components";
 import Text from "../text/text";
-import { useImage } from "@/hooks/useImage";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 
 type ThumbnailInputProps = {
   isLoading?: boolean;

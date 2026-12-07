@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { MagicFormValues } from "@/schemas/magic.schema";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
-import { MagicLoginFormValues } from "@/schemas/login.schema";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { MagicFormValues } from "@/schemas/magic.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { MagicLoginFormValues } from "@/schemas/login.schema";
 
 export const MAGIC_MUTATION_KEY = "magic";
 
@@ -13,9 +13,7 @@ const magic = async (
 ) => {
   return axiosClient
     .post(`/v2/auth/magic`, values, {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
+      headers: JSON_HEADERS,
     })
     .then((res) => {
       return res.data;
@@ -27,9 +25,7 @@ export const useMagic = () => {
     ApiResponse<{ user: User }>,
     Error,
     Partial<MagicFormValues | MagicLoginFormValues>
-  >(magic, {
-    mutationKey: [MAGIC_MUTATION_KEY],
-  });
+  >({ mutationFn: magic, mutationKey: [MAGIC_MUTATION_KEY] });
 };
 
 export default useMagic;

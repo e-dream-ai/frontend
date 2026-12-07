@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { PAGINATION } from "@/constants/pagination.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { Keyframe } from "@/types/keyframe.types";
-import { axiosClient } from "@/client/axios.client";
-import { RoleType } from "@/types/role.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Keyframe } from "@infinidream/shared/types/keyframe.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { RoleType } from "@infinidream/shared/types/role.types";
 
 export const KEYFRAMES_QUERY_KEY = "getKeyframes";
 
@@ -24,9 +24,7 @@ const getKeyframes = ({ take, skip, search }: QueryFunctionParams) => {
           skip,
           search,
         },
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };
@@ -47,9 +45,9 @@ export const useKeyframes = ({
   const skip = page * take;
   const { user } = useAuth();
   return useQuery<ApiResponse<{ keyframes: Keyframe[]; count: number }>, Error>(
-    [KEYFRAMES_QUERY_KEY, page, search, take],
-    getKeyframes({ take, skip, search }),
     {
+      queryKey: [KEYFRAMES_QUERY_KEY, page, search, take],
+      queryFn: getKeyframes({ take, skip, search }),
       enabled: Boolean(user),
     },
   );

@@ -1,19 +1,19 @@
-import { useUser } from "@/api/user/query/useUser";
+import { useUser } from "@infinidream/shared/api/user/query/useUser";
 import { Row } from "@/components/shared";
 import Container from "@/components/shared/container/container";
 import { ProfileCard } from "@/components/shared/profile-card/profile-card";
 import { Section } from "@/components/shared/section/section";
-import { ROUTES } from "@/constants/routes.constants";
-import useAuth from "@/hooks/useAuth";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { useLocation, useParams } from "react-router-dom";
 import { ProfilePageContainer } from "./profile.styled";
 
 import { useMemo } from "react";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { NotFound } from "@/components/shared/not-found/not-found";
-import { Spinner } from "@/components/shared/spinner/spinner";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 
 const SECTION_ID = "my-profile";
 
@@ -37,7 +37,7 @@ const Profile: React.FC<ProfileProps> = ({ isMyProfile }) => {
   const {
     data,
     isError,
-    isLoading: isUserLoading,
+    isPending: isUserLoading,
   } = useUser({ uuid: userUUID });
   const user = data?.data?.user;
   const showApiKeyCard = isMyProfilePage || isLoggedUserAdmin;

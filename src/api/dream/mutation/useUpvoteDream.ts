@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 type MutateFunctionParams = {
   uuid?: string;
@@ -17,9 +17,7 @@ const upvoteDream = ({ uuid }: MutateFunctionParams) => {
         `/v1/dream/${uuid ?? ""}/upvote`,
         {},
         {
-          headers: getRequestHeaders({
-            contentType: ContentType.json,
-          }),
+          headers: JSON_HEADERS,
         },
       )
       .then((res) => {
@@ -29,10 +27,8 @@ const upvoteDream = ({ uuid }: MutateFunctionParams) => {
 };
 
 export const useUpvoteDream = (uuid?: string) => {
-  return useMutation<ApiResponse<{ dream: Dream }>, Error>(
-    upvoteDream({ uuid }),
-    {
-      mutationKey: [UPVOTE_DREAM_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ dream: Dream }>, Error>({
+    mutationFn: upvoteDream({ uuid }),
+    mutationKey: [UPVOTE_DREAM_MUTATION_KEY],
+  });
 };

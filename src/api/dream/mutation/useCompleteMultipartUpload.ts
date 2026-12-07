@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { CancelTokenSource } from "axios";
-import { axiosClient } from "@/client/axios.client";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
-import { CompleteMultipartUploadFormValues } from "@/schemas/multipart-upload";
+import type { CancelTokenSource } from "axios";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { CompleteMultipartUploadFormValues } from "@infinidream/shared/schemas/multipart-upload";
 
 export const COMPLETE_MULTIPART_UPLOAD_MUTATION_KEY = "completeMultipartUpload";
 
@@ -18,9 +18,7 @@ const completeMultipartUpload = ({
   return async ({ uuid, ...params }: CompleteMultipartUploadFormValues) => {
     return axiosClient
       .post(`/v1/dream/${uuid}/complete-multipart-upload`, params, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
         cancelToken: cancelTokenSource?.token,
       })
       .then((res) => {
@@ -42,7 +40,8 @@ export const useCompleteMultipartUpload = ({
     ApiResponse<{ dream: Dream }>,
     Error,
     CompleteMultipartUploadFormValues
-  >(completeMultipartUpload({ cancelTokenSource }), {
+  >({
+    mutationFn: completeMultipartUpload({ cancelTokenSource }),
     mutationKey: [COMPLETE_MULTIPART_UPLOAD_MUTATION_KEY],
   });
 };

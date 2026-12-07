@@ -1,18 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { ApiResponse } from "@/types/api.types";
-import { User } from "@/types/auth.types";
-import { axiosClient } from "@/client/axios.client";
-import { AuthenticateValues } from "@/schemas/authenticate.schema";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { User } from "@infinidream/shared/types/auth.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { AuthenticateValues } from "@/schemas/authenticate.schema";
 
 export const AUTHENTICATE_MUTATION_KEY = "authenticate";
 
 const authenticate = async (values: AuthenticateValues) => {
   return axiosClient
     .get(`/v2/auth/callback`, {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
+      headers: JSON_HEADERS,
       params: {
         code: values.code,
       },
@@ -23,12 +21,10 @@ const authenticate = async (values: AuthenticateValues) => {
 };
 
 export const useAuthenticate = () => {
-  return useMutation<ApiResponse<{ user: User }>, Error, AuthenticateValues>(
-    authenticate,
-    {
-      mutationKey: [AUTHENTICATE_MUTATION_KEY],
-    },
-  );
+  return useMutation<ApiResponse<{ user: User }>, Error, AuthenticateValues>({
+    mutationFn: authenticate,
+    mutationKey: [AUTHENTICATE_MUTATION_KEY],
+  });
 };
 
 export default useAuthenticate;

@@ -1,4 +1,5 @@
-export const AUTO_CLOSE_MS = 5000;
+import { AUTO_CLOSE_MS } from "@infinidream/shared/constants/toast.constants";
+
 export const TOOLTIP_DELAY_MS = 750;
 
 export const TOAST_DEFAULT_CONFIG = {

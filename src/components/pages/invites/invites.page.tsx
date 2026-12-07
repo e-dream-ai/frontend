@@ -47,7 +47,7 @@ export const InvitesPage: React.FC = () => {
       } else {
         toast.error("Error switching feature.");
       }
-    } catch (error) {
+    } catch {
       toast.error("Error switching feature.");
     }
   };

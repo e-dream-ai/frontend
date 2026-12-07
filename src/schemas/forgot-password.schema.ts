@@ -1,12 +1,10 @@
-import * as yup from "yup";
+import { z } from "zod";
 import { emailSchema } from "./email.schema";
 
-export type CreatePasswordResetFormValues = {
-  email: string;
-};
+export const CreatePasswordResetSchema = z.object({
+  email: emailSchema,
+});
 
-export const CreatePasswordResetSchema = yup
-  .object({
-    email: emailSchema,
-  })
-  .required();
+export type CreatePasswordResetFormValues = z.infer<
+  typeof CreatePasswordResetSchema
+>;

@@ -17,21 +17,22 @@ import {
   Row,
   TextArea,
 } from "@/components/shared";
-import ProgressBar from "@/components/shared/progress-bar/progress-bar";
-import { HandleChangeFile } from "@/types/media.types";
-import { Column } from "@/components/shared/row/row";
+import ProgressBar from "@infinidream/shared/components/progress-bar/progress-bar";
+import type { HandleChangeFile } from "@/types/media.types";
+import { Column } from "@infinidream/shared/components/row/row";
 import Text from "@/components/shared/text/text";
 import {
   generateFileState,
   handleFileUploaderSizeError,
   handleFileUploaderTypeError,
-} from "@/utils/file-uploader.util";
+} from "@infinidream/shared/utils/file-uploader.util";
+import type { FileState } from "@infinidream/shared/constants/file.constants";
 import {
   ALLOWED_VIDEO_TYPES,
-  FileState,
   MAX_FILE_SIZE_MB,
-} from "@/constants/file.constants";
-import { ROUTES } from "@/constants/routes.constants";
+} from "@infinidream/shared/constants/file.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { studioUrl } from "@/constants/studio.constants";
 import { Video } from "./create.styled";
 import {
   generateDreamVideoFormRequest,
@@ -40,18 +41,16 @@ import {
 import { toast } from "react-toastify";
 import { useTheme } from "styled-components";
 import { useForm } from "react-hook-form";
-import {
-  CreateDreamFormValues,
-  CreateDreamSchema,
-} from "@/schemas/dream.schema";
-import { yupResolver } from "@hookform/resolvers/yup";
+import type { CreateDreamFormOutput } from "@/schemas/dream.schema";
+import { CreateDreamSchema } from "@/schemas/dream.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Tooltip } from "react-tooltip";
 import { CCBY_ID } from "@/constants/terms-of-service";
 import Restricted from "@/components/shared/restricted/restricted";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
-import useAuth from "@/hooks/useAuth";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
 import { hasOptedIntoNsfw, isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 
 export const CreateDream: React.FC = () => {
   const { t } = useTranslation();
@@ -69,8 +68,8 @@ export const CreateDream: React.FC = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<CreateDreamFormValues>({
-    resolver: yupResolver(CreateDreamSchema),
+  } = useForm({
+    resolver: zodResolver(CreateDreamSchema),
     defaultValues: {
       ccbyLicense: !canCreateProprietaryDreams,
     },
@@ -94,9 +93,9 @@ export const CreateDream: React.FC = () => {
     }
   };
 
-  const onSubmit = async (data: CreateDreamFormValues) => {
+  const onSubmit = async (data: CreateDreamFormOutput) => {
     try {
-      const formData: CreateDreamFormValues = {
+      const formData: CreateDreamFormOutput = {
         ...data,
         ccbyLicense: canCreateProprietaryDreams ? data.ccbyLicense : true,
       };
@@ -130,7 +129,7 @@ export const CreateDream: React.FC = () => {
           <>
             <Text my={3}>
               {t("page.create.dream_instructions")} See the{" "}
-              <AnchorLink to={ROUTES.STUDIO}>Studio</AnchorLink>,{" "}
+              <AnchorLink to={studioUrl()}>Studio</AnchorLink>,{" "}
               <Anchor href="https://docs.google.com/document/u/1/d/e/2PACX-1vTQnJMCLOqenrCADZyrXxgBTahQ4sPyRRj7GrhMEu_DkmScRRGOjRJQmd2rkH1-_K0WRjfGYd04rhJB/pub">
                 Creators' Guide
               </Anchor>

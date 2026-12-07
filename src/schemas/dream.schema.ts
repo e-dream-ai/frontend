@@ -1,25 +1,10 @@
-import * as yup from "yup";
+import { z } from "zod";
+import { videoUploadFields } from "@infinidream/shared/schemas/form-fields";
 
 export type DreamRequestValues = {
   uuid: string;
 };
 
-export type CreateDreamFormValues = {
-  description?: string;
-  sourceUrl?: string;
-  nsfw: boolean;
-  hidden?: boolean;
-  ccbyLicense: boolean;
-};
+export const CreateDreamSchema = z.object(videoUploadFields);
 
-export const CreateDreamSchema = yup
-  .object({
-    description: yup
-      .string()
-      .max(4000, "Description must be at most 4000 characters"),
-    sourceUrl: yup.string(),
-    nsfw: yup.boolean().default(false).required(),
-    hidden: yup.boolean(),
-    ccbyLicense: yup.boolean().required(),
-  })
-  .required();
+export type CreateDreamFormOutput = z.output<typeof CreateDreamSchema>;

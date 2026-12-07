@@ -1,9 +1,9 @@
 import {
   NEW_REMOTE_CONTROL_EVENT,
   REMOTE_CONTROLS,
-} from "@/constants/remote-control.constants";
-import useSocket from "@/hooks/useSocket";
-import { Dream, Frame } from "@/types/dream.types";
+} from "@infinidream/shared/constants/remote-control.constants";
+import useSocket from "@infinidream/shared/hooks/useSocket";
+import type { Dream, Frame } from "@infinidream/shared/types/dream.types";
 import { useTranslation } from "react-i18next";
 import {
   ImageContainer,
@@ -14,7 +14,7 @@ import {
 import { calculateTimeFromFrames } from "@/utils/dream.util";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
-import { useImage } from "@/hooks/useImage";
+import { useImage } from "@infinidream/shared/hooks/useImage";
 
 const FrameImage: React.FC<{
   frame: Frame;

@@ -1,18 +1,22 @@
 import { Fragment, useMemo, useState } from "react";
 import { AnchorLink, Button, Text } from "@/components/shared";
-import { FULL_CREATE_ROUTES, ROUTES } from "@/constants/routes.constants";
-import { useAuth } from "@/hooks/useAuth";
+import {
+  FULL_CREATE_ROUTES,
+  ROUTES,
+} from "@infinidream/shared/constants/routes.constants";
+import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEllipsisV } from "@fortawesome/free-solid-svg-icons";
 import { Menu, MenuItem } from "@/components/shared/menu/menu";
 import { useTranslation } from "react-i18next";
-import { ConfirmModal } from "@/components/modals/confirm.modal";
+import { ConfirmModal } from "@infinidream/shared/components/confirm-modal/confirm-modal";
 import { isAdmin } from "@/utils/user.util";
-import { User } from "@/types/auth.types";
-import { joinPaths } from "@/utils/router.util";
-import { VoidFunction } from "@/utils/function.util";
-import usePermission from "@/hooks/usePermission";
-import { DREAM_PERMISSIONS } from "@/constants/permissions.constants";
+import type { User } from "@infinidream/shared/types/auth.types";
+import { joinPaths } from "@infinidream/shared/utils/router.util";
+import { VoidFunction } from "@infinidream/shared/utils/function.util";
+import usePermission from "@infinidream/shared/hooks/usePermission";
+import { DREAM_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import { studioUrl } from "@/constants/studio.constants";
 
 const createMenuRoutes = (user?: User | null, isCreator?: boolean) => {
   const createRoute = isCreator
@@ -44,8 +48,8 @@ const createMenuRoutes = (user?: User | null, isCreator?: boolean) => {
     ...(isCreator
       ? [
           {
-            title: "Studio",
-            route: ROUTES.STUDIO,
+            title: "header.studio",
+            route: studioUrl(),
             display: "block",
           },
         ]

@@ -1,7 +1,10 @@
-import React, { useCallback, useRef } from "react";
-import { PlacesType, Tooltip, TooltipRefProps } from "react-tooltip";
-import ReactSelect, { Props } from "react-select";
-import { GroupBase } from "react-select";
+import type React from "react";
+import { useCallback, useRef } from "react";
+import type { PlacesType, TooltipRefProps } from "react-tooltip";
+import { Tooltip } from "react-tooltip";
+import type { Props } from "react-select";
+import ReactSelect from "react-select";
+import type { GroupBase } from "react-select";
 import styled from "styled-components";
 import {
   DisabledInput,
@@ -13,7 +16,7 @@ import {
 } from "../input/input.styled";
 import { Anchor, AnchorLink } from "..";
 import { truncateString } from "@/utils/string.util";
-import { Option } from "@/types/select.types";
+import type { Option } from "@/types/select.types";
 
 const StyledSelect = styled(ReactSelect)`
   display: flex;
@@ -92,84 +95,75 @@ type SelectProps = Props<unknown, boolean, GroupBase<unknown>> & {
   tooltipPlace?: PlacesType;
 };
 
-export const Select = React.forwardRef<
-  Props<unknown, boolean, GroupBase<unknown>>,
-  SelectProps
->(
-  (
-    {
-      href,
-      to,
-      before,
-      after,
-      error,
-      isDisabled,
-      value,
-      name,
-      placeholder,
-      tooltipPlace = "right",
-      ...props
-    },
-    // unused ref
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    __,
-  ) => {
-    const tooltipRef = useRef<TooltipRefProps>(null);
+export const Select = ({
+  href,
+  to,
+  before,
+  after,
+  error,
+  isDisabled,
+  value,
+  name,
+  placeholder,
+  tooltipPlace = "right",
+  ...props
+}: SelectProps & { ref?: React.Ref<unknown> }) => {
+  const tooltipRef = useRef<TooltipRefProps>(null);
 
-    const v = value as Option;
-    const label = v?.label;
+  const v = value as Option;
+  const label = v?.label;
 
-    const handleMenuClose = useCallback(() => tooltipRef.current?.close(), []);
+  const handleMenuClose = useCallback(() => tooltipRef.current?.close(), []);
 
-    return (
-      <InputGroup data-tooltip-id={name}>
-        <Tooltip
-          id={name}
-          ref={tooltipRef}
-          place={tooltipPlace}
-          content={placeholder as string}
-          style={{
-            maxWidth: "14rem",
-            wordBreak: "break-word",
-          }}
-        />
-        <InputRow>
-          {before && <InputBefore>{before}</InputBefore>}
-          {isDisabled ? (
-            <DisabledInput>
-              {to ? (
-                <AnchorLink type="secondary" to={to}>
-                  {label}
-                </AnchorLink>
-              ) : href ? (
-                <Anchor type="secondary" href={href}>
-                  {label}
-                </Anchor>
-              ) : typeof label === "string" ? (
-                truncateString(label, 30)
-              ) : (
-                label ?? "-"
-              )}
-            </DisabledInput>
-          ) : (
-            <StyledSelect
-              className="select"
-              classNamePrefix="select"
-              isDisabled={isDisabled}
-              value={value}
-              name={name}
-              placeholder={placeholder}
-              {...props}
-              theme={undefined}
-              onMenuClose={handleMenuClose}
-            />
-          )}
-          {after && <InputAfter>{after}</InputAfter>}
-        </InputRow>
-        {error && <InputError>{error}</InputError>}
-      </InputGroup>
-    );
-  },
-);
+  return (
+    <InputGroup data-tooltip-id={name}>
+      <Tooltip
+        id={name}
+        ref={tooltipRef}
+        place={tooltipPlace}
+        content={placeholder as string}
+        style={{
+          maxWidth: "14rem",
+          wordBreak: "break-word",
+        }}
+      />
+      <InputRow>
+        {before && <InputBefore>{before}</InputBefore>}
+        {isDisabled ? (
+          <DisabledInput>
+            {to ? (
+              <AnchorLink type="secondary" to={to}>
+                {label}
+              </AnchorLink>
+            ) : href ? (
+              <Anchor type="secondary" href={href}>
+                {label}
+              </Anchor>
+            ) : typeof label === "string" ? (
+              truncateString(label, 30)
+            ) : (
+              label ?? "-"
+            )}
+          </DisabledInput>
+        ) : (
+          <StyledSelect
+            className="select"
+            classNamePrefix="select"
+            isDisabled={isDisabled}
+            value={value}
+            name={name}
+            placeholder={placeholder}
+            {...props}
+            theme={undefined}
+            ref={undefined}
+            onMenuClose={handleMenuClose}
+          />
+        )}
+        {after && <InputAfter>{after}</InputAfter>}
+      </InputRow>
+      {error && <InputError>{error}</InputError>}
+    </InputGroup>
+  );
+};
 
 export default Select;

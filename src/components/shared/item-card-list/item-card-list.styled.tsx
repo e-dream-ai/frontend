@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { DEVICES } from "@/constants/devices.constants";
-import { DefaultTheme } from "styled-components";
+import type { DefaultTheme } from "styled-components";
 
 const DEFAULT_GRID_COLUMNS = 3;
 // gap on px

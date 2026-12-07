@@ -1,17 +1,15 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { SignupRequestValues } from "@/schemas/signup.schema";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { SignupRequestValues } from "@/schemas/signup.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const SIGNUP_MUTATION_KEY = "signup";
 
 const signup = async (values: SignupRequestValues) => {
   return axiosClient
     .post(`/v2/auth/signup`, values, {
-      headers: getRequestHeaders({
-        contentType: ContentType.json,
-      }),
+      headers: JSON_HEADERS,
     })
     .then((res) => {
       return res.data;
@@ -19,7 +17,8 @@ const signup = async (values: SignupRequestValues) => {
 };
 
 export const useSignup = () => {
-  return useMutation<ApiResponse<object>, Error, SignupRequestValues>(signup, {
+  return useMutation<ApiResponse<object>, Error, SignupRequestValues>({
+    mutationFn: signup,
     mutationKey: [SIGNUP_MUTATION_KEY],
   });
 };

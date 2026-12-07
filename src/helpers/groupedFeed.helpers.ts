@@ -1,7 +1,7 @@
-import { InfiniteData } from "@tanstack/react-query";
-import { ApiResponse } from "@/types/api.types";
-import { Dream } from "@/types/dream.types";
-import { FeedItem, VirtualPlaylist } from "@/types/feed.types";
+import type { InfiniteData } from "@tanstack/react-query";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { FeedItem, VirtualPlaylist } from "@/types/feed.types";
 
 export type GroupedFeedResponse = {
   feedItems: FeedItem[];
@@ -10,7 +10,7 @@ export type GroupedFeedResponse = {
 };
 
 type GroupedFeedPage = ApiResponse<GroupedFeedResponse>;
-type GroupedFeedData = InfiniteData<GroupedFeedPage>;
+export type GroupedFeedData = InfiniteData<GroupedFeedPage>;
 
 export const getGroupedFeedNextPageParam = (
   lastPage: GroupedFeedPage,
@@ -96,12 +96,13 @@ export const shouldAutoFetchGroupedFeed = (
   minCards: number,
 ): boolean => {
   const pages = data?.pages ?? [];
-  if (!pages.length) {
+  const lastPage = pages.at(-1);
+  if (!lastPage) {
     return false;
   }
   const cardsOn = (page: GroupedFeedPage) =>
     (page.data?.feedItems?.length ?? 0) +
     (includeVirtualPlaylists ? page.data?.virtualPlaylists?.length ?? 0 : 0);
   const total = pages.reduce((sum, page) => sum + cardsOn(page), 0);
-  return cardsOn(pages[pages.length - 1]) === 0 || total < minCards;
+  return cardsOn(lastPage) === 0 || total < minCards;
 };

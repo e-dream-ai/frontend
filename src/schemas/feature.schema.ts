@@ -1,4 +1,4 @@
-import { FeatureType } from "@/types/feature.types";
+import type { FeatureType } from "@/types/feature.types";
 
 export type UpdateFeatureRequestValues = {
   name: FeatureType;

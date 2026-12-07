@@ -1,10 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { FileFormValues } from "@/schemas/file.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Playlist } from "@/types/playlist.types";
-import { axiosClient } from "@/client/axios.client";
-import { createImageFormData } from "@/utils/image-encode/image-encode";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { FileFormValues } from "@/schemas/file.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { createImageFormData } from "@infinidream/shared/utils/image-encode/image-encode";
 
 type MutateFunctionParams = {
   uuid?: string;
@@ -33,7 +36,8 @@ export const useUpdateThumbnailPlaylist = (uuid?: string) => {
     ApiResponse<{ playlist: Playlist }>,
     Error,
     FileFormValues
-  >(updateThumbnailPlaylist({ uuid }), {
+  >({
+    mutationFn: updateThumbnailPlaylist({ uuid }),
     mutationKey: [UPDATE_THUMBNAIL_PLAYLIST_MUTATION_KEY],
   });
 };

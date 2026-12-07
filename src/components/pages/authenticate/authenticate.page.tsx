@@ -1,32 +1,31 @@
 import router from "@/routes/router";
+import { readReturnTo } from "@/utils/return-to.util";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import { User } from "@/types/auth.types";
-import { ROUTES } from "@/constants/routes.constants";
-import { Spinner } from "@/components/shared/spinner/spinner";
+import type { User } from "@infinidream/shared/types/auth.types";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 import { AuthAlert, AuthAlertActionLink, AuthCard } from "@/components/shared";
 import { useCallback, useEffect, useState } from "react";
 import useAuthenticate from "@/api/auth/useAuthenticate";
-import { Navigate, useSearchParams } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+import { useSecretSearchParams } from "@/hooks/useSecretSearchParams";
 import { AnimatePresence } from "framer-motion";
-import {
-  AuthErrorInfo,
-  classifyAuthError,
-  extractAuthError,
-} from "@/utils/auth-error.util";
+import type { AuthErrorInfo } from "@/utils/auth-error.util";
+import { classifyAuthError, extractAuthError } from "@/utils/auth-error.util";
 import { VerifyingBlock } from "./authenticate.styled";
 
 const SECTION_ID = "authenticate";
+const SECRET_PARAMS = ["code"] as const;
 
 export const AuthenticatePage: React.FC = () => {
   const { t } = useTranslation();
   const { login } = useAuth();
   const { mutate } = useAuthenticate();
-  const [searchParams] = useSearchParams();
-  const code = searchParams.get("code");
+  const { code } = useSecretSearchParams(SECRET_PARAMS);
 
   const [authError, setAuthError] = useState<AuthErrorInfo | null>(null);
 
@@ -44,7 +43,7 @@ export const AuthenticatePage: React.FC = () => {
                 username: user.name ?? user.email,
               })}.`,
             );
-            router.navigate(ROUTES.PLAYLISTS);
+            if (!readReturnTo()) void router.navigate(ROUTES.PLAYLISTS);
           } else {
             setAuthError(
               classifyAuthError(data.errorCode, data.retryAfterSeconds),

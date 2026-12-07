@@ -78,15 +78,15 @@ export const IconButton = styled.button`
   min-width: fit-content !important;
   min-height: fit-content !important;
 
-  :hover {
+  &:hover {
     color: rgb(0, 208, 219);
   }
 
-  :disabled {
+  &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
 
-    :hover {
+    &:hover {
       color: rgb(252, 217, 183);
     }
   }

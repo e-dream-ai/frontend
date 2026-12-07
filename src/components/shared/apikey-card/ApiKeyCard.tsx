@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useTheme } from "styled-components";
-import { User } from "@/types/auth.types";
+import type { User } from "@infinidream/shared/types/auth.types";
 import { Button, Column, Row, Text } from "@/components/shared";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -12,12 +12,12 @@ import { APIKEY_QUERY_KEY, useApiKey } from "@/api/user/query/useApiKey";
 import { useGenerateApiKey } from "@/api/user/mutation/useGenerateApiKey";
 import { useRevokeApiKey } from "@/api/user/mutation/useRevokeApiKey";
 import { toast } from "react-toastify";
-import queryClient from "@/api/query-client";
+import queryClient from "@infinidream/shared/api/query-client";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { Tooltip } from "react-tooltip";
 import Restricted from "../restricted/restricted";
-import { PROFILE_PERMISSIONS } from "@/constants/permissions.constants";
-import { Spinner } from "../spinner/spinner";
+import { PROFILE_PERMISSIONS } from "@infinidream/shared/constants/permissions.constants";
+import { Spinner } from "@infinidream/shared/components/spinner/spinner";
 
 type ApiKeyCardProps = {
   user?: User;
@@ -26,7 +26,7 @@ type ApiKeyCardProps = {
 const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ user }) => {
   const theme = useTheme();
   const { t } = useTranslation();
-  const { data, isLoading: isLoadingApiKey } = useApiKey({ uuid: user?.uuid });
+  const { data, isPending: isLoadingApiKey } = useApiKey({ uuid: user?.uuid });
   const generateApiKeyMutation = useGenerateApiKey({ uuid: user?.uuid });
   const revokeApiKeyMutation = useRevokeApiKey({ uuid: user?.uuid });
 
@@ -37,11 +37,11 @@ const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ user }) => {
         toast.success(
           `${t("components.apikey_card.apikey_successfully_generated")}`,
         );
-        await queryClient.refetchQueries([APIKEY_QUERY_KEY]);
+        await queryClient.refetchQueries({ queryKey: [APIKEY_QUERY_KEY] });
       } else {
         toast.error(`${t("components.apikey_card.error_generating_apikey")}`);
       }
-    } catch (_) {
+    } catch {
       toast.error(`${t("components.apikey_card.error_generating_apikey")}`);
     }
   };
@@ -49,7 +49,7 @@ const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ user }) => {
   const handleRevokeApiKey = async () => {
     try {
       const response = await revokeApiKeyMutation.mutateAsync();
-      await queryClient.refetchQueries([APIKEY_QUERY_KEY]);
+      await queryClient.refetchQueries({ queryKey: [APIKEY_QUERY_KEY] });
       if (response?.success) {
         toast.success(
           `${t("components.apikey_card.apikey_successfully_revoked")}`,
@@ -57,7 +57,7 @@ const ApiKeyCard: React.FC<ApiKeyCardProps> = ({ user }) => {
       } else {
         toast.error(`${t("components.apikey_card.error_revoking_apikey")}`);
       }
-    } catch (_) {
+    } catch {
       toast.error(`${t("components.apikey_card.error_revoking_apikey")}`);
     }
   };

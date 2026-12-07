@@ -1,12 +1,9 @@
 import "@szhsin/react-menu/dist/index.css";
 import "@szhsin/react-menu/dist/transitions/slide.css";
-import { AUTO_CLOSE_MS } from "@/constants/toast.constants";
 import { useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
+import { ToastRoot } from "@infinidream/shared/components/toast-root/toast-root";
 import { router } from "@/routes/router";
-import TagManager from "react-gtm-module";
-import "react-toastify/dist/ReactToastify.css";
 
 const App = () => {
   /**
@@ -19,21 +16,12 @@ const App = () => {
   };
 
   useEffect(() => {
-    /**
-     * Initialize TagManager
-     */
-    TagManager.initialize({ gtmId: import.meta.env.VITE_GTM_ID });
-
     unregisterDocumentEvents();
   }, []);
 
   return (
     <>
-      <ToastContainer
-        theme="dark"
-        position="bottom-right"
-        autoClose={AUTO_CLOSE_MS}
-      />
+      <ToastRoot />
       <RouterProvider router={router} />
     </>
   );

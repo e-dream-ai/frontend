@@ -1,0 +1,18 @@
+minimumReleaseAgeExclude:
+  - "@infinidream/shared"
+
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - "@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1"
+  - "semver@6.3.1"
+
+overrides:
+  "glob@>=9.0.0 <14.0.6": "^14.0.6"
+  "linkify-it@<=5.0.1": "^5.0.2"
+  "minimatch@>=7.0.0 <=11.0.7": "^11.0.8"
+  "ws@>=8.0.0 <8.23.0": "^8.23.0"
+
+peerDependencyRules:
+  allowedVersions:
+    "styled-react-modal>react": "19"
+    "styled-react-modal>react-dom": "19"

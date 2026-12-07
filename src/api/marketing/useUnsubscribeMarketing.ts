@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { axiosClient } from "@/client/axios.client";
-import { ApiResponse } from "@/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
 
 export type UnsubscribeMarketingRequest = {
   token: string;
@@ -23,7 +23,8 @@ export const useUnsubscribeMarketing = () => {
     ApiResponse<UnsubscribeMarketingResponse>,
     Error,
     UnsubscribeMarketingRequest
-  >(unsubscribeMarketing, {
+  >({
+    mutationFn: unsubscribeMarketing,
     mutationKey: [UNSUBSCRIBE_MARKETING_MUTATION_KEY],
   });
 };

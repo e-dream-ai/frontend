@@ -1,9 +1,9 @@
-import { FeedItem, VirtualPlaylist } from "@/types/feed.types";
+import type { FeedItem, VirtualPlaylist } from "@/types/feed.types";
 import { ItemCard, ItemCardList, Row, Text } from "@/components/shared";
 import { useTranslation } from "react-i18next";
-import { Dream } from "@/types/dream.types";
-import { Playlist } from "@/types/playlist.types";
-import { ItemType } from "@/components/shared/item-card/item-card";
+import type { Dream } from "@infinidream/shared/types/dream.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import type { ItemType } from "@/components/shared/item-card/item-card";
 import { getVirtualPlaylistDisplayedDreams } from "@/utils/virtual-playlist.util";
 import { useMemo } from "react";
 

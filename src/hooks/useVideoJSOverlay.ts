@@ -3,15 +3,14 @@ import {
   SHOW_OVERLAY_TRANSITION_MS,
 } from "@/constants/web-client.constants";
 import { useCallback, useRef, useEffect, useState } from "react";
-import Player from "video.js/dist/types/player";
 
 export type OverlayOptions = {
   id?: string;
-  content: string;
+  lines: string[];
   duration?: number; // in ms if want to autohide
 };
 
-export const useVideoJSOverlay = (players: Array<Player | null>) => {
+export const useVideoJSOverlay = (getHost: () => HTMLElement | null) => {
   const overlaysRef = useRef<Map<string, HTMLElement[]>>(new Map());
   const overlayTransitionsRef = useRef<Map<string, Promise<void>>>(new Map());
   const styleElementRef = useRef<HTMLStyleElement | null>(null);
@@ -91,7 +90,7 @@ export const useVideoJSOverlay = (players: Array<Player | null>) => {
   // show overlay fn
   const showOverlay = useCallback(
     async (options: OverlayOptions) => {
-      const { id = "default", content, duration } = options;
+      const { id = "default", lines, duration } = options;
 
       // wait for pending operations
       await waitForOverlayTransition(id);
@@ -106,17 +105,19 @@ export const useVideoJSOverlay = (players: Array<Player | null>) => {
         const newOverlays: HTMLElement[] = [];
         activeOverlays.add(id);
 
-        players.forEach((p) => {
-          const player = p;
-          if (!player) return;
-
+        const host = getHost();
+        if (host) {
           // add new overlay
           const overlay = document.createElement("div");
           overlay.className = "video-js-overlay";
           overlay.id = `video-overlay-${id}`;
-          overlay.innerHTML = content;
+          lines.forEach((line) => {
+            const row = document.createElement("div");
+            row.textContent = line;
+            overlay.appendChild(row);
+          });
 
-          player.el().appendChild(overlay);
+          host.appendChild(overlay);
           newOverlays.push(overlay);
 
           // force a reflow before adding the visible class
@@ -125,13 +126,13 @@ export const useVideoJSOverlay = (players: Array<Player | null>) => {
           requestAnimationFrame(() => {
             overlay.classList.add("visible");
           });
-        });
+        }
 
         overlaysRef.current.set(id, newOverlays);
 
         if (duration) {
           setTimeout(() => {
-            hideOverlay(id);
+            void hideOverlay(id);
           }, duration);
         }
 
@@ -142,7 +143,7 @@ export const useVideoJSOverlay = (players: Array<Player | null>) => {
       await showPromise;
       overlayTransitionsRef.current.delete(id);
     },
-    [activeOverlays, players, hideOverlay, waitForOverlayTransition],
+    [activeOverlays, getHost, hideOverlay, waitForOverlayTransition],
   );
 
   const hideAllOverlays = useCallback(() => {

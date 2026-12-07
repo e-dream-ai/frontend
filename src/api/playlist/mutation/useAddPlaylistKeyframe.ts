@@ -1,9 +1,10 @@
-import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { AddPlaylistKeyframeFormValues } from "@/schemas/add-playlist-keyframe.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Playlist } from "@/types/playlist.types";
-import { axiosClient } from "@/client/axios.client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import type { AddPlaylistKeyframeFormValues } from "@/schemas/add-playlist-keyframe.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Playlist } from "@infinidream/shared/types/playlist.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import { invalidatePlaylistContents } from "@infinidream/shared/api/playlist/playlist.cache";
 
 export const ADD_PLAYLIST_KEYFRAME_MUTATION_KEY = "addPlaylistKeyframe";
 
@@ -12,9 +13,7 @@ const addPlaylistKeyframe = () => {
     const { uuid, values } = data;
     return axiosClient
       .post(`/v1/playlist/${uuid}/keyframe`, values, {
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => {
         return res.data;
@@ -23,11 +22,17 @@ const addPlaylistKeyframe = () => {
 };
 
 export const useAddPlaylistKeyframe = () => {
+  const queryClient = useQueryClient();
+
   return useMutation<
     ApiResponse<{ playlist: Playlist }>,
     Error,
     AddPlaylistKeyframeFormValues
-  >(addPlaylistKeyframe(), {
+  >({
+    mutationFn: addPlaylistKeyframe(),
     mutationKey: [ADD_PLAYLIST_KEYFRAME_MUTATION_KEY],
+    onSuccess: (response, { uuid }) => {
+      if (response.success) void invalidatePlaylistContents(queryClient, uuid);
+    },
   });
 };

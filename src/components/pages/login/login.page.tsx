@@ -1,4 +1,5 @@
 import router from "@/routes/router";
+import { readReturnTo } from "@/utils/return-to.util";
 import useLogin from "@/api/auth/useLogin";
 import Container from "@/components/shared/container/container";
 import { Section } from "@/components/shared/section/section";
@@ -12,31 +13,26 @@ import {
   Row,
 } from "@/components/shared";
 // import InputPassword from "@/components/shared/input-password/input-password";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@infinidream/shared/hooks/useAuth";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import * as yup from "yup";
-import {
+import type {
   LoginFormValues,
-  LoginSchema,
   MagicLoginFormValues,
-  MagicLoginSchema,
 } from "@/schemas/login.schema";
+import { LoginSchema, MagicLoginSchema } from "@/schemas/login.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope /* , faLock */ } from "@fortawesome/free-solid-svg-icons";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 // import useModal from "@/hooks/useModal";
 // import { ModalsKeys } from "@/constants/modal.constants";
 import useMagic from "@/api/auth/useMagic";
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import {
-  AuthErrorInfo,
-  classifyAuthError,
-  extractAuthError,
-} from "@/utils/auth-error.util";
+import type { AuthErrorInfo } from "@/utils/auth-error.util";
+import { classifyAuthError, extractAuthError } from "@/utils/auth-error.util";
 
 type SubmitType = "login" | "magic";
 
@@ -57,11 +53,11 @@ export const LoginPage: React.FC = () => {
     clearErrors,
     setError,
   } = useForm<MagicLoginFormValues>({
-    resolver: yupResolver(MagicLoginSchema),
+    resolver: zodResolver(MagicLoginSchema),
   });
 
-  const { mutate, isLoading } = useLogin();
-  const { mutate: mutateMagic, isLoading: isMagicLoading } = useMagic();
+  const { mutate, isPending: isLoading } = useLogin();
+  const { mutate: mutateMagic, isPending: isMagicLoading } = useMagic();
 
   // const handleOpenForgotPasswordModal = () => {
   //   showModal(ModalsKeys.FORGOT_PASSWORD_MODAL);
@@ -74,27 +70,22 @@ export const LoginPage: React.FC = () => {
       setAuthError(null);
       const schema = submitType === "login" ? LoginSchema : MagicLoginSchema;
 
-      try {
-        await schema.validate(data, { abortEarly: false });
+      const result = schema.safeParse(data);
 
-        if (submitType === "login" && "password" in data) {
-          handleLogin(data.email, data.password);
-        } else {
-          handleMagicLogin(data.email);
-        }
-      } catch (error) {
-        if (error instanceof yup.ValidationError) {
-          error.inner.forEach((err) => {
-            if (err.path) {
-              setError(err.path as keyof MagicLoginFormValues, {
-                type: "manual",
-                message: err.message,
-              });
-            }
+      if (!result.success) {
+        result.error.issues.forEach((issue) => {
+          setError(issue.path.join(".") as keyof MagicLoginFormValues, {
+            type: "manual",
+            message: issue.message,
           });
-        } else {
-          // Handle unexpected errors
-        }
+        });
+        return;
+      }
+
+      if (submitType === "login" && "password" in data) {
+        handleLogin(data.email, data.password);
+      } else {
+        void handleMagicLogin(data.email);
       }
     };
 
@@ -112,7 +103,7 @@ export const LoginPage: React.FC = () => {
               })}.`,
             );
             reset();
-            router.navigate(ROUTES.PLAYLISTS);
+            if (!readReturnTo()) void router.navigate(ROUTES.PLAYLISTS);
           } else {
             setAuthError(
               classifyAuthError(data.errorCode, data.retryAfterSeconds),
@@ -135,7 +126,7 @@ export const LoginPage: React.FC = () => {
           if (data.success) {
             toast.success(t("page.login.email_code_sent"));
             reset();
-            router.navigate(ROUTES.MAGIC, {
+            void router.navigate(ROUTES.MAGIC, {
               state: {
                 email,
               },

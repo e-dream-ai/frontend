@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import type React from "react";
+import { useState } from "react";
 import styled, { keyframes } from "styled-components";
 import { Row, Text } from "@/components/shared";
 import { useTranslation } from "react-i18next";
@@ -16,21 +17,12 @@ import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import RepeatIcon from "@/icons/repeat-icon";
 import ShuffleIcon from "@/icons/shuffle-icon";
 import FlyingBird from "@/icons/flying-bird";
-import useAuth from "@/hooks/useAuth";
-import { usePlaybackStore } from "@/stores/playback.store";
 import { DEVICES } from "@/constants/devices.constants";
-import { useSocket } from "@/hooks/useSocket";
-import { useWebClient } from "@/hooks/useWebClient";
-import { useDesktopClient } from "@/hooks/useDesktopClient";
 import { useVideoJs } from "@/hooks/useVideoJS";
-import { usePlaybackMetrics } from "@/hooks/usePlaybackMetrics";
-import {
-  NEW_REMOTE_CONTROL_EVENT,
-  REMOTE_CONTROLS,
-} from "@/constants/remote-control.constants";
-import { RemoteControlEvent } from "@/types/remote-control.types";
+import { usePlaybackSession } from "@/hooks/usePlaybackSession";
+import { REMOTE_CONTROLS } from "@infinidream/shared/constants/remote-control.constants";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "@/constants/routes.constants";
+import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import { DEVICES_ON_PX } from "@/constants/devices.constants";
@@ -48,78 +40,33 @@ const formatTimecode = (s: number): string => {
 export const PlayerTray: React.FC = () => {
   const { t } = useTranslation();
   const {
-    user,
-    currentDream: authCurrentDream,
-    isLoadingCurrentDream: authLoading,
-    refreshCurrentDream,
-  } = useAuth();
-  const storeDream = usePlaybackStore((s) => s.currentDream);
-  const storeIsLoading = usePlaybackStore((s) => s.isLoadingCurrentDream);
-  const currentDream = storeDream ?? authCurrentDream;
-  const isLoadingCurrentDream = storeIsLoading || authLoading;
-  const { emit, connectedDevicesCount, hasWebPlayer } = useSocket();
-  const {
-    isWebClientActive,
-    handlers,
+    currentDream,
+    isLoadingCurrentDream,
+    isDesktopActive,
+    hasRemoteClient,
     isCreditOverlayVisible,
-    isRepeatMode: webRepeatMode,
-    isShuffleMode: webShuffleMode,
-  } = useWebClient();
-  const {
-    isActive: isDesktopActive,
-    isCreditOverlayVisible: isDesktopCreditVisible,
-    currentTime,
-    fps,
-    isRepeatMode: desktopRepeatMode,
-    isShuffleMode: desktopShuffleMode,
-  } = useDesktopClient();
-  const { fps: playbackFps } = usePlaybackMetrics();
+    isRepeatMode: repeatActive,
+    isShuffleMode: shuffleActive,
+    metrics: { currentTime, fps },
+    send: sendMessage,
+  } = usePlaybackSession();
   const { isReady: isVideoReady } = useVideoJs();
   const navigate = useNavigate();
   const { width } = useWindowSize();
   const isDesktop = (width ?? 0) >= DEVICES_ON_PX.TABLET;
   const [isHidden, setIsHidden] = useState<boolean>(false);
 
-  // Trigger refresh if user exists but authCurrentDream is undefined and not loading
-  useEffect(() => {
-    if (user && !authCurrentDream && !authLoading && refreshCurrentDream) {
-      void refreshCurrentDream();
-    }
-  }, [user, authCurrentDream, authLoading, refreshCurrentDream]);
-
   const navigateToRemoteControl = (): void => {
-    navigate(ROUTES.REMOTE_CONTROL);
-  };
-
-  const sendMessage = (event: RemoteControlEvent) => {
-    emit(NEW_REMOTE_CONTROL_EVENT, {
-      event,
-      isWebClientEvent: isWebClientActive,
-    });
-    if (isWebClientActive) {
-      handlers?.[event]?.();
-    }
+    void navigate(ROUTES.REMOTE_CONTROL);
   };
 
   const title = currentDream?.name ?? t("components.current_dream.title");
   const artist = currentDream?.user?.name ?? t("common.unknown_author");
   const thumbnail = currentDream?.thumbnail;
 
-  const shouldRender =
-    !isVideoReady &&
-    (isDesktopActive || ((connectedDevicesCount ?? 0) > 1 && !!hasWebPlayer));
-  const repeatActive = isWebClientActive
-    ? webRepeatMode
-    : isDesktopActive
-      ? desktopRepeatMode
-      : webRepeatMode;
-  const shuffleActive = isWebClientActive
-    ? webShuffleMode
-    : isDesktopActive
-      ? desktopShuffleMode
-      : webShuffleMode;
-  const isHighFps = playbackFps > 32;
-  const isLowFps = playbackFps > 0 && playbackFps < 1.5;
+  const shouldRender = !isVideoReady && hasRemoteClient;
+  const isHighFps = fps > 32;
+  const isLowFps = fps > 0 && fps < 1.5;
   const slowerIcon = isHighFps ? (
     <LuRabbit size={30} />
   ) : isLowFps ? (
@@ -217,13 +164,7 @@ export const PlayerTray: React.FC = () => {
           </CenterSection>
 
           <SideControls
-            isOn={
-              isWebClientActive
-                ? isCreditOverlayVisible
-                : isDesktopActive
-                  ? isDesktopCreditVisible
-                  : isCreditOverlayVisible
-            }
+            isOn={isCreditOverlayVisible}
             onToggle={() => {
               sendMessage(REMOTE_CONTROLS.CREDIT.event);
             }}
@@ -682,7 +623,7 @@ const TrackTitle = styled(Text)`
   display: block;
   max-width: 100%;
 
-  :hover {
+  &:hover {
     opacity: 1;
   }
 `;
@@ -692,7 +633,7 @@ const TrackMeta = styled(Text)`
   color: ${(p) => p.theme.textPrimaryColor};
   cursor: pointer;
 
-  :hover {
+  &:hover {
     opacity: 0.8;
   }
 `;
@@ -715,7 +656,7 @@ const IconButton = styled.button`
   transition: color 0.2s ease-in-out;
   color: rgb(252, 217, 183);
 
-  :hover {
+  &:hover {
     color: rgb(0, 208, 219);
   }
 `;
@@ -748,7 +689,7 @@ const TrayReopenButton = styled.button`
   gap: 6px;
   cursor: pointer;
 
-  :hover {
+  &:hover {
     opacity: 0.9;
   }
 `;

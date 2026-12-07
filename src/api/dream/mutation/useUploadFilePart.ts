@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { CancelTokenSource } from "axios";
-import { MultipartUploadRequest } from "@/types/dream.types";
+import type { CancelTokenSource } from "axios";
+import type { MultipartUploadRequest } from "@infinidream/shared/types/dream.types";
 import { useTranslation } from "react-i18next";
 import axios from "axios";
 
@@ -63,10 +63,12 @@ export const useUploadFilePart = ({
   cancelTokenSource?: CancelTokenSource;
 }) => {
   const { t } = useTranslation();
-  return useMutation<string, Error, MultipartUploadRequest>(
-    uploadFilePart({ t, onChangeUploadPartProgress, cancelTokenSource }),
-    {
-      mutationKey: [UPLOAD_FILE_PART_MUTATION_KEY],
-    },
-  );
+  return useMutation<string, Error, MultipartUploadRequest>({
+    mutationFn: uploadFilePart({
+      t,
+      onChangeUploadPartProgress,
+      cancelTokenSource,
+    }),
+    mutationKey: [UPLOAD_FILE_PART_MUTATION_KEY],
+  });
 };

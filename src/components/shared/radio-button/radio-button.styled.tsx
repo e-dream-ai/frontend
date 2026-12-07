@@ -31,7 +31,7 @@ export const StyledRadioButton = styled.div<{ checked?: boolean }>`
     background-color linear 0.4s,
     border-color linear 0.4s;
 
-  :hover {
+  &:hover {
     background-color: ${(props) =>
       props.checked
         ? props.theme.colorPrimary

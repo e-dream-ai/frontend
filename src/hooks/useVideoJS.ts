@@ -1,4 +1,6 @@
-import VideoJSContext from "@/context/video-js.context";
+import VideoJSContext, {
+  VideoJSMetricsContext,
+} from "@/context/video-js.context";
 import { useContext } from "react";
 
 // Create hook to use videojs
@@ -9,3 +11,5 @@ export const useVideoJs = () => {
   }
   return context;
 };
+
+export const useVideoJsMetrics = () => useContext(VideoJSMetricsContext);

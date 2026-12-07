@@ -1,9 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { CreateReportFormRequest } from "@/schemas/create-report.schema";
-import { ApiResponse } from "@/types/api.types";
-import { Report } from "@/types/report.types";
-import { axiosClient } from "@/client/axios.client";
+import {
+  ContentType,
+  getRequestHeaders,
+} from "@infinidream/shared/constants/auth.constants";
+import type { CreateReportFormRequest } from "@/schemas/create-report.schema";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import type { Report } from "@infinidream/shared/types/report.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
 
 export const CREATE_REPORT_MUTATION_KEY = "createReport";
 
@@ -26,7 +29,5 @@ export const useCreateReport = () => {
     ApiResponse<{ report: Report }>,
     Error,
     CreateReportFormRequest
-  >(createReport(), {
-    mutationKey: [CREATE_REPORT_MUTATION_KEY],
-  });
+  >({ mutationFn: createReport(), mutationKey: [CREATE_REPORT_MUTATION_KEY] });
 };

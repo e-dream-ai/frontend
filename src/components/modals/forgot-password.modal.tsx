@@ -1,4 +1,4 @@
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import useCreatePasswordReset from "@/api/auth/useCreatePasswordReset";
 import { Button, Input, Modal, Row } from "@/components/shared";
 import { ModalsKeys } from "@/constants/modal.constants";
@@ -6,23 +6,18 @@ import useModal from "@/hooks/useModal";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
-import {
-  CreatePasswordResetSchema,
-  CreatePasswordResetFormValues,
-} from "@/schemas/forgot-password.schema";
-import { ModalComponent } from "@/types/modal.types";
+import type { CreatePasswordResetFormValues } from "@/schemas/forgot-password.schema";
+import { CreatePasswordResetSchema } from "@/schemas/forgot-password.schema";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleRight, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
-export const ForgotPasswordModal: React.FC<
-  ModalComponent<{
-    isOpen?: boolean;
-  }>
-> = ({ isOpen = false }) => {
+export const ForgotPasswordModal: React.FC<{
+  isOpen?: boolean;
+}> = ({ isOpen = false }) => {
   const { t } = useTranslation();
   const { hideModal } = useModal();
   const handleHideModal = () => hideModal(ModalsKeys.FORGOT_PASSWORD_MODAL);
-  const { mutate, isLoading } = useCreatePasswordReset();
+  const { mutate, isPending: isLoading } = useCreatePasswordReset();
 
   const {
     register,
@@ -30,7 +25,7 @@ export const ForgotPasswordModal: React.FC<
     formState: { errors },
     reset,
   } = useForm<CreatePasswordResetFormValues>({
-    resolver: yupResolver(CreatePasswordResetSchema),
+    resolver: zodResolver(CreatePasswordResetSchema),
   });
 
   const onSubmit = (formData: CreatePasswordResetFormValues) => {

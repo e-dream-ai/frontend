@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { ContentType, getRequestHeaders } from "@/constants/auth.constants";
-import { PAGINATION } from "@/constants/pagination.constants";
-import useAuth from "@/hooks/useAuth";
-import { ApiResponse } from "@/types/api.types";
-import { axiosClient } from "@/client/axios.client";
-import { Report } from "@/types/report.types";
+import { JSON_HEADERS } from "@infinidream/shared/constants/auth.constants";
+import { PAGINATION } from "@infinidream/shared/constants/pagination.constants";
+import useAuth from "@infinidream/shared/hooks/useAuth";
+import type { ApiResponse } from "@infinidream/shared/types/api.types";
+import { axiosClient } from "@infinidream/shared/client/axios.client";
+import type { Report } from "@infinidream/shared/types/report.types";
 
 export const REPORTS_QUERY_KEY = "getReports";
 
@@ -21,9 +21,7 @@ const getReports = ({ take, skip }: QueryFunctionParams) => {
           take,
           skip,
         },
-        headers: getRequestHeaders({
-          contentType: ContentType.json,
-        }),
+        headers: JSON_HEADERS,
       })
       .then((res) => res.data);
 };
@@ -36,11 +34,9 @@ export const useReports = ({ page = 0 }: HookParams) => {
   const take = PAGINATION.TAKE;
   const skip = page * take;
   const { user } = useAuth();
-  return useQuery<ApiResponse<{ reports: Report[]; count: number }>, Error>(
-    [REPORTS_QUERY_KEY, page],
-    getReports({ take, skip }),
-    {
-      enabled: Boolean(user),
-    },
-  );
+  return useQuery<ApiResponse<{ reports: Report[]; count: number }>, Error>({
+    queryKey: [REPORTS_QUERY_KEY, page],
+    queryFn: getReports({ take, skip }),
+    enabled: Boolean(user),
+  });
 };
