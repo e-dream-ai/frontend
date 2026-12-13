@@ -186,7 +186,7 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Remote control</CardTitle>
             <CardText>
-              When a screen is connected, the green dot appears, and the remote
+              When a screen is connected, the dot turns green and the remote
               control appears in a tray at the bottom of every page. Its top row
               shows the dream that is playing: its thumbnail, title, and artist,
               then the timecode and the playback speed in frames per second
