@@ -29,7 +29,9 @@ const HelpCard = styled(Card)`
   flex-direction: column;
   gap: 0.9rem;
   padding: 1.25rem;
-  border: 1px solid ${(props) => props.theme.textPrimaryColor};
+  /* Same as the cards on the landing page */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
 `;
 
 const CardTitle = styled.h3`
