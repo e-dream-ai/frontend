@@ -203,6 +203,11 @@ export const HelpPage: React.FC = () => {
               The main remote page has same the controls as the tray, and also
               an array of buttons with more controls. And it shows the current
               playlist as well.
+              <RemoteImage
+                src="/images/remote-buttons.webp"
+                alt="Array of buttons on the main remote page"
+                loading="lazy"
+              />
             </CardText>
             <BottomButtonRow>
               <Button
