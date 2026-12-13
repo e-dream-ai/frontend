@@ -66,7 +66,7 @@ const RemoteImage = styled.img`
   width: 100%;
   margin: 0.9rem auto 0;
   border-radius: 8px;
-  border: 1px solid ${(props) => props.theme.textPrimaryColor};
+  border: 1px solid ${(props) => props.theme.colorBackgroundSecondary};
 `;
 
 const InlineImage = styled.img`
