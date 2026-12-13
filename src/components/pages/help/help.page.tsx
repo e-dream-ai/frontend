@@ -118,9 +118,15 @@ const ButtonRow = styled.div`
   justify-content: center;
 `;
 
+// Takes up the space left in the card and centers the button in it, so the
+// button sits halfway between the end of the text and the card's bottom edge.
+// The padding makes up the difference between the card's gap (0.9rem, above)
+// and its padding (1.25rem, below).
 const BottomButtonRow = styled(ButtonRow)`
-  margin-top: auto;
-  padding-top: 1.25rem;
+  flex: 1;
+  align-items: center;
+  margin-top: 0;
+  padding-top: 0.35rem;
 `;
 
 export const HelpPage: React.FC = () => {
@@ -180,10 +186,11 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Remote control</CardTitle>
             <CardText>
-              When a screen is connected, the remote control appears in a tray
-              at the bottom of every page. Its top row shows the dream that is
-              playing: its thumbnail, title, and artist, then the timecode and
-              the playback speed in frames per second (fps).
+              When a screen is connected, the green dot appears, and the remote
+              control appears in a tray at the bottom of every page. Its top row
+              shows the dream that is playing: its thumbnail, title, and artist,
+              then the timecode and the playback speed in frames per second
+              (fps).
               <RemoteImage
                 src="/images/thumb-title-artist.webp"
                 alt="Thumbnail, title, artist, and timecode"
