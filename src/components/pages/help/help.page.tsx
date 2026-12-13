@@ -56,6 +56,12 @@ const TipsList = styled.ul`
   }
 `;
 
+// A list that follows a sentence inside a CardText: the space above it matches
+// the space between its items.
+const InlineList = styled(TipsList)`
+  margin-top: 0.5rem;
+`;
+
 // Media components
 const VideoFrame = styled.iframe`
   width: 100%;
@@ -128,9 +134,9 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Install the App</CardTitle>
             <CardText>
-              After creating an account, the next thing to do is install the
-              native Infinidream app and screensaver. Then continue with this
-              page to learn how it all works.
+              Now that you have an account, install the Infinidream app and
+              screensaver on your computer. Then read on to learn how it all
+              works.
             </CardText>
             <BottomButtonRow>
               <Button
@@ -147,8 +153,9 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Connection</CardTitle>
             <CardText>
-              The Infinidream app connects to your account through the cloud,
-              and is best controlled from a web browser or your phone.
+              The Infinidream app connects to your account through the cloud, so
+              you can control it from this website, on your computer or your
+              phone.
             </CardText>
             <CardText>
               <InlineImage
@@ -161,19 +168,22 @@ export const HelpPage: React.FC = () => {
                 alt="Avatar with green indicator"
                 loading="lazy"
               />
-              A the top-right corner of the screen, there is a circular colored
-              indicator next to your avatar that shows if this remote control is
-              connected. Gray means no screen is connected. Green means the
-              remote is connected to a screen.
+              There is a dot next to your avatar at the top right of every page.
+              It shows whether a screen is connected.
+              <InlineList>
+                <li>Gray means no screen is connected.</li>
+                <li>Green means one is, and this site can control it.</li>
+              </InlineList>
             </CardText>
           </HelpCard>
 
           <HelpCard flex="auto">
             <CardTitle>Remote control</CardTitle>
             <CardText>
-              When you are connected, the remote control appears in a tray at
-              the bottom of the screen. The current dream's thumbnail, title,
-              artist, timecode, and speed in FPS of playback are all shown.
+              When a screen is connected, the remote control appears in a tray
+              at the bottom of every page. Its top row shows the dream that is
+              playing: its thumbnail, title, and artist, then the timecode and
+              the playback speed in frames per second (fps).
               <RemoteImage
                 src="/images/thumb-title-artist.webp"
                 alt="Thumbnail, title, artist, and timecode"
@@ -185,12 +195,19 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Remote control</CardTitle>
             <CardText>
-              The second row has buttons in the four directions: previous, next,
-              like, and dislike. Anything you dislike will never be shone again.
-              And likes help learning to generate better dreams. And in the
-              middle are toggles: CC for showing the credits, repeat mode, and
-              shuffle mode. On the right are turtle for slower and rabbit for
-              faster.
+              The second row has the main controls, starting with the four
+              directions: left and right for skipping to the previous and next
+              dream, up and down for like and dislike of the current dream. A
+              dream you dislike will never be shown again, and your likes help
+              us learn to generate better dreams.
+            </CardText>
+            <CardText>
+              In the middle are three toggles: CC shows the credits and
+              timecode, then repeat and shuffle.
+            </CardText>
+            <CardText>
+              On the right, the turtle slows playback down and the rabbit speeds
+              it up.
               <RemoteImage
                 src="/images/rc.webp"
                 alt="Remote control screenshot"
@@ -202,12 +219,13 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Remote control</CardTitle>
             <CardText>
-              The main remote page has same the controls as the tray, and also
-              an array of buttons with more controls. And it shows the current
-              playlist as well.
+              The dedicated remote control page has the same controls as the
+              tray, plus an array of buttons for more: setting the speed
+              directly, brightness, pausing, and skipping backward and forward.
+              It also shows the current playlist.
               <RemoteImage
                 src="/images/remote-buttons.webp"
-                alt="Array of buttons on the main remote page"
+                alt="Array of buttons on the dedicated remote page"
                 loading="lazy"
               />
             </CardText>
@@ -228,18 +246,17 @@ export const HelpPage: React.FC = () => {
               <PlaylistIconBubble>
                 <PlaylistIcon />
               </PlaylistIconBubble>
-              Change your dreams by selecting a playlist from the browser. Click
-              the button on a thumbnail to start that playlist, which will
-              continue to play infinitely.
+              To change what is playing, choose a playlist in the playlist
+              browser. Click the button on a playlist's thumbnail to start it,
+              and it will keep playing forever.
             </CardText>
             <CardText>
               <PlayIconBubble>
                 <PlayIcon />
               </PlayIconBubble>
-              Playlists are made of many dreams, and you can also play an
-              individual dream with a similar triangular button on its
-              thumbnail. Once that dream is finished, it will return to the
-              playlist.
+              Each playlist is made of many dreams. You can also play a single
+              dream with the triangular button on its thumbnail. When that dream
+              finishes, the playlist you were on resumes.
             </CardText>
             <BottomButtonRow>
               <Button
@@ -255,21 +272,20 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Keyboard control</CardTitle>
             <CardText>
-              The app can be controlled with the keyboard, pointer, and menus.
+              You can also control the app directly, with its keyboard, pointer,
+              and menus.
             </CardText>
             <CardText>
-              Use the A and D keys to slow down or speed up playback. The left
-              and right arrow keys skip to the previous or next dream in the
+              The A and D keys slow down and speed up playback. The left and
+              right arrow keys skip to the previous and next dream in the
               playlist.
             </CardText>
             <CardText>
-              The up and down arrow keys are to like and dislike the current
-              dream. Anything you dislike will never be shone again. And likes
-              help learning to generate better dreams.
+              The up and down arrow keys like and dislike the current dream.
             </CardText>
             <CardText>
-              Press F1 to see all available keyboard commands, in the help
-              overlay.
+              Press F1 to open the help overlay, which lists all the keyboard
+              commands.
             </CardText>
           </HelpCard>
 
