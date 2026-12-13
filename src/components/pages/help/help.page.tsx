@@ -193,7 +193,7 @@ export const HelpPage: React.FC = () => {
           </HelpCard>
 
           <HelpCard flex="auto">
-            <CardTitle>Remote control</CardTitle>
+            <CardTitle>Remote buttons</CardTitle>
             <CardText>
               The second row has the main controls, starting with the four
               directions: left and right for skipping to the previous and next
@@ -217,7 +217,7 @@ export const HelpPage: React.FC = () => {
           </HelpCard>
 
           <HelpCard flex="auto">
-            <CardTitle>Remote control</CardTitle>
+            <CardTitle>Remote page</CardTitle>
             <CardText>
               The dedicated remote control page has the same controls as the
               tray, plus an array of buttons for more: setting the speed
@@ -247,16 +247,16 @@ export const HelpPage: React.FC = () => {
                 <PlaylistIcon />
               </PlaylistIconBubble>
               To change what is playing, choose a playlist in the playlist
-              browser. Click the button on a playlist's thumbnail to start it,
-              and it will keep playing forever.
+              browser. Click the triangle with lines icon on a playlist's
+              thumbnail to start it, and it will keep playing forever.
             </CardText>
             <CardText>
               <PlayIconBubble>
                 <PlayIcon />
               </PlayIconBubble>
               Each playlist is made of many dreams. You can also play a single
-              dream with the triangular button on its thumbnail. When that dream
-              finishes, the playlist you were on resumes.
+              dream with the plain triangle icon on its thumbnail. When that
+              dream finishes, the playlist you were on resumes.
             </CardText>
             <BottomButtonRow>
               <Button
@@ -272,17 +272,19 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Keyboard control</CardTitle>
             <CardText>
-              You can also control the app directly, with its keyboard, pointer,
-              and menus.
+              You can also control the app directly with the keyboard, the
+              pointer, and its menus and dialogs.
             </CardText>
-            <CardText>
-              The A and D keys slow down and speed up playback. The left and
-              right arrow keys skip to the previous and next dream in the
-              playlist.
-            </CardText>
-            <CardText>
-              The up and down arrow keys like and dislike the current dream.
-            </CardText>
+            <TipsList>
+              <li>
+                The left and right arrow keys skip to the previous and next
+                dream in the playlist.
+              </li>
+              <li>
+                The up and down arrow keys like and dislike the current dream.
+              </li>
+              <li>The A and D keys slow down and speed up playback.</li>
+            </TipsList>
             <CardText>
               Press F1 to open the help overlay, which lists all the keyboard
               commands.
@@ -306,17 +308,15 @@ export const HelpPage: React.FC = () => {
             <CardTitle>Quick tips</CardTitle>
             <TipsList>
               <li>
-                Use AirPlay to connect your laptop to a TV without cables, but
-                use an HDMI to optimize quality.
+                AirPlay connects your laptop to a TV without cables, but an HDMI
+                cable gives the best quality.
               </li>
               <li>
-                In the settings of the app, increase the disk cache to get a
-                better experience.
+                For a better experience, increase the disk cache in the app's
+                settings.
               </li>
-              <li>
-                Like and dislike liberally to personalize your experience.
-              </li>
-              <li>Use the B key to flag or report a problem with any dream.</li>
+              <li>Like and dislike often, to personalize what you see.</li>
+              <li>Press B to report a problem with a dream.</li>
             </TipsList>
           </HelpCard>
 
@@ -325,7 +325,7 @@ export const HelpPage: React.FC = () => {
             <CardTitle>Links to Go Deeper</CardTitle>
             <TipsList>
               <li>
-                See the{" "}
+                Use the{" "}
                 <Anchor
                   target="_blank"
                   rel="noreferrer"
@@ -333,8 +333,8 @@ export const HelpPage: React.FC = () => {
                 >
                   Python API
                 </Anchor>{" "}
-                for how to connect your own code, and even create your own
-                infinite artworks.
+                to connect your own code, and even create your own infinite
+                artworks.
               </li>
               <li>
                 Apply to our{" "}
@@ -345,16 +345,16 @@ export const HelpPage: React.FC = () => {
                 >
                   Creators Program
                 </Anchor>{" "}
-                to get access to uploading and GPU generation.
+                to upload your own dreams and generate new ones on our GPUs.
               </li>
               <li>
-                Return to the{" "}
+                Visit our{" "}
                 <Anchor
                   target="_blank"
                   rel="noreferrer"
                   href="https://infinidream.ai/"
                 >
-                  landing page
+                  home page
                 </Anchor>{" "}
                 to learn more.
               </li>
@@ -365,13 +365,16 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Updates</CardTitle>
             <CardText>
-              The Infinidream app automatically updates itself each time you run
-              it. However, the screensaver cannot update on its own. When a
-              newer version has been released, the screensaver shows{" "}
+              On a Mac, the Infinidream app updates itself each time you run it,
+              but the screensaver cannot update on its own. When a newer version
+              is available, the screensaver shows{" "}
               <strong style={{ color: "#f0c000" }}>"&bull;Update"</strong> in
-              yellow text in the lower-right corner of the screen. When you see
-              this, just run the app once to get the latest version, and the
-              screensaver will be updated too.
+              yellow in the lower-right corner of the screen. When you see it,
+              run the app once, and it will update both itself and the
+              screensaver.
+            </CardText>
+            <CardText>
+              The Windows and Linux versions do not update themselves.
             </CardText>
           </HelpCard>
 
@@ -379,14 +382,14 @@ export const HelpPage: React.FC = () => {
           <HelpCard flex="auto">
             <CardTitle>Web player</CardTitle>
             <CardText>
-              There's a prototype web client that runs in any modern web
-              browser. Just click the button below to try it out, no
-              installation required.
+              There is also a prototype web player that runs in any modern
+              browser, with nothing to install. Click the button below to try
+              it.
             </CardText>
             <CardText>
-              The web player can show all the dreams at full resolution, but it
-              streams instead of using local storage, and it does not provide
-              the same smooth speed controls, exact concatenation, or looping of
+              The web player shows every dream at full resolution, but it
+              streams them instead of storing them on your computer. It does not
+              have the app's smooth speed control, or seamless joins between
               dreams.
             </CardText>
             <BottomButtonRow>
