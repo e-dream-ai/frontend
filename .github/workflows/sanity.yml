@@ -50,7 +50,16 @@ jobs:
         run: pnpm run prettier:check
 
       - name: Run tests
-        run: pnpm run test
+        run: pnpm run test:coverage
+
+      - name: Coverage summary
+        run: |
+          {
+            echo "### Unit test coverage"
+            echo "| | Covered | |"
+            echo "|---|---|---|"
+            jq -r '.total | ["statements", "branches", "functions", "lines"][] as $k | "| \($k) | \(.[$k].pct)% | \(.[$k].covered) of \(.[$k].total) |"' coverage/coverage-summary.json
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build project
         run: pnpm run build
