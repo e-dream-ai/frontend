@@ -1,6 +1,7 @@
 import type React from "react";
 import { useState } from "react";
 import styled, { keyframes } from "styled-components";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Row, Text } from "@/components/shared";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
@@ -18,7 +19,6 @@ import RepeatIcon from "@/icons/repeat-icon";
 import ShuffleIcon from "@/icons/shuffle-icon";
 import FlyingBird from "@/icons/flying-bird";
 import { DEVICES } from "@/constants/devices.constants";
-import { useVideoJs } from "@/hooks/useVideoJS";
 import { usePlaybackSession } from "@/hooks/usePlaybackSession";
 import { REMOTE_CONTROLS } from "@infinidream/shared/constants/remote-control.constants";
 import { useNavigate } from "react-router-dom";
@@ -26,6 +26,35 @@ import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 import { useWindowSize } from "@/hooks/useWindowSize";
 import { DEVICES_ON_PX } from "@/constants/devices.constants";
+
+const TRAY_COLORS = {
+  HIGHLIGHT: "#d8cabb",
+  LIGHT_TAUPE: "#b5a595",
+  TAUPE: "#9c8c7c",
+  SHADED_TAUPE: "#65584b",
+  DARK_TAUPE: "#211c18",
+};
+
+const TRAY_EDGE_PX = 12;
+
+// The edge is lit from above: a bright lip, shading down to its underside,
+// which casts a short shadow on the face of the tray.
+const EDGE_BEVEL = `linear-gradient(
+  ${TRAY_COLORS.HIGHLIGHT} 0 1px,
+  ${TRAY_COLORS.LIGHT_TAUPE} 1px,
+  ${TRAY_COLORS.TAUPE} 45%,
+  ${TRAY_COLORS.SHADED_TAUPE}
+)`;
+const EDGE_CAST_SHADOW = "linear-gradient(rgba(0, 0, 0, 0.7), transparent)";
+
+// Far enough to take the tab above the tray and the shadow off screen too.
+const OFF_SCREEN = { y: "150%" };
+
+const slideFromBottom = {
+  initial: OFF_SCREEN,
+  animate: { y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+  exit: { ...OFF_SCREEN, transition: { duration: 0.25, ease: "easeIn" } },
+} as const;
 
 const formatTimecode = (s: number): string => {
   if (!Number.isFinite(s) || s < 0) return "--:--.--";
@@ -37,20 +66,22 @@ const formatTimecode = (s: number): string => {
   return `${p(m)}:${p(secInt)}.${p(centiseconds)}`;
 };
 
+/**
+ * Render inside an AnimatePresence, so that the tray can slide away when it is
+ * removed. The parent decides when there is a player to control.
+ */
 export const PlayerTray: React.FC = () => {
   const { t } = useTranslation();
   const {
     currentDream,
     isLoadingCurrentDream,
     isDesktopActive,
-    hasRemoteClient,
     isCreditOverlayVisible,
     isRepeatMode: repeatActive,
     isShuffleMode: shuffleActive,
     metrics: { currentTime, fps },
     send: sendMessage,
   } = usePlaybackSession();
-  const { isReady: isVideoReady } = useVideoJs();
   const navigate = useNavigate();
   const { width } = useWindowSize();
   const isDesktop = (width ?? 0) >= DEVICES_ON_PX.TABLET;
@@ -64,7 +95,6 @@ export const PlayerTray: React.FC = () => {
   const artist = currentDream?.user?.name ?? t("common.unknown_author");
   const thumbnail = currentDream?.thumbnail;
 
-  const shouldRender = !isVideoReady && hasRemoteClient;
   const isHighFps = fps > 32;
   const isLowFps = fps > 0 && fps < 1.5;
   const slowerIcon = isHighFps ? (
@@ -82,131 +112,143 @@ export const PlayerTray: React.FC = () => {
     <LuRabbit size={30} />
   );
 
-  if (!shouldRender) return null;
-
-  if (isHidden) {
-    return (
-      <TrayReopenButton
-        aria-label={t("actions.open")}
-        onClick={() => setIsHidden(false)}
-      >
-        <FaChevronUp size={16} />
-        {t("remote_control.player_tray")}
-      </TrayReopenButton>
-    );
-  }
-
   return (
-    <TrayContainer
-      role="contentinfo"
-      aria-label={t("remote_control.player_tray")}
-    >
-      <Content>
-        <LeftSection>
-          {isLoadingCurrentDream && !currentDream ? (
-            <>
-              <SkeletonArtwork aria-label={t("common.loading")} />
-              <TrackInfo>
-                <SkeletonTitle />
-                <SkeletonMeta />
-              </TrackInfo>
-            </>
-          ) : (
-            <>
-              <Artwork
-                key={`${currentDream?.id ?? ""}-${
-                  currentDream?.updated_at ?? ""
-                }`}
-                src={thumbnail}
-                alt={title}
-                onClick={navigateToRemoteControl}
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence mode="wait" propagate>
+        {isHidden ? (
+          <TrayReopenButton
+            key="reopen"
+            {...slideFromBottom}
+            aria-label={t("actions.open")}
+            onClick={() => setIsHidden(false)}
+          >
+            <FaChevronUp size={16} />
+            {t("remote_control.player_tray")}
+          </TrayReopenButton>
+        ) : (
+          <TrayContainer
+            key="tray"
+            {...slideFromBottom}
+            role="contentinfo"
+            aria-label={t("remote_control.player_tray")}
+          >
+            <Content>
+              <LeftSection>
+                {isLoadingCurrentDream && !currentDream ? (
+                  <>
+                    <SkeletonArtwork aria-label={t("common.loading")} />
+                    <TrackInfo>
+                      <SkeletonTitle />
+                      <SkeletonMeta />
+                    </TrackInfo>
+                  </>
+                ) : (
+                  <>
+                    <Artwork
+                      key={`${currentDream?.id ?? ""}-${
+                        currentDream?.updated_at ?? ""
+                      }`}
+                      src={thumbnail}
+                      alt={title}
+                      onClick={navigateToRemoteControl}
+                    />
+                    <TrackInfo>
+                      <TrackInfoRow>
+                        <TrackInfoLeft>
+                          <TrackTitle onClick={navigateToRemoteControl}>
+                            {title}
+                          </TrackTitle>
+                          <TrackMeta onClick={navigateToRemoteControl}>
+                            {artist}
+                          </TrackMeta>
+                        </TrackInfoLeft>
+                        {isDesktopActive && (
+                          <TrackInfoRight>
+                            <TimecodeText>
+                              {formatTimecode(currentTime)}
+                            </TimecodeText>
+                            <FpsText>
+                              {fps > 0 ? `${fps.toFixed(2)} fps` : "--"}
+                            </FpsText>
+                          </TrackInfoRight>
+                        )}
+                      </TrackInfoRow>
+                    </TrackInfo>
+                  </>
+                )}
+              </LeftSection>
+
+              <CenterRightRow>
+                <CenterSection>
+                  <PlayerControls
+                    t={t}
+                    onPrevious={() =>
+                      sendMessage(REMOTE_CONTROLS.GO_PREVIOUS_DREAM.event)
+                    }
+                    onNext={() =>
+                      sendMessage(REMOTE_CONTROLS.GO_NEXT_DREAM.event)
+                    }
+                    onLike={() =>
+                      sendMessage(REMOTE_CONTROLS.LIKE_CURRENT_DREAM.event)
+                    }
+                    onDislike={() =>
+                      sendMessage(REMOTE_CONTROLS.DISLIKE_CURRENT_DREAM.event)
+                    }
+                    enableTooltips={isDesktop}
+                  />
+                </CenterSection>
+
+                <SideControls
+                  isOn={isCreditOverlayVisible}
+                  onToggle={() => {
+                    sendMessage(REMOTE_CONTROLS.CREDIT.event);
+                  }}
+                  idSuffix="mobile"
+                  enableTooltips={isDesktop}
+                  isRepeatMode={repeatActive}
+                  isShuffleMode={shuffleActive}
+                  onRepeat={() =>
+                    sendMessage(REMOTE_CONTROLS.TOGGLE_REPEAT.event)
+                  }
+                  onShuffle={() =>
+                    sendMessage(REMOTE_CONTROLS.TOGGLE_SHUFFLE.event)
+                  }
+                />
+
+                <RightSection>
+                  <ColumnControls>
+                    <SpeedControl
+                      onSlower={() =>
+                        sendMessage(REMOTE_CONTROLS.PLAYBACK_SLOWER.event)
+                      }
+                      onFaster={() =>
+                        sendMessage(REMOTE_CONTROLS.PLAYBACK_FASTER.event)
+                      }
+                      enableTooltips={isDesktop}
+                      slowerIcon={slowerIcon}
+                      fasterIcon={fasterIcon}
+                    />
+                  </ColumnControls>
+                </RightSection>
+              </CenterRightRow>
+              <CloseButton
+                aria-label={t("actions.hide")}
+                onClick={() => setIsHidden(true)}
+                data-tooltip-id="player-tray-hide"
+              >
+                <FaChevronDown size={20} />
+              </CloseButton>
+              <Tooltip
+                id="player-tray-hide"
+                place="top"
+                delayShow={TOOLTIP_DELAY_MS}
+                content={t("actions.hide")}
               />
-              <TrackInfo>
-                <TrackInfoRow>
-                  <TrackInfoLeft>
-                    <TrackTitle onClick={navigateToRemoteControl}>
-                      {title}
-                    </TrackTitle>
-                    <TrackMeta onClick={navigateToRemoteControl}>
-                      {artist}
-                    </TrackMeta>
-                  </TrackInfoLeft>
-                  {isDesktopActive && (
-                    <TrackInfoRight>
-                      <TimecodeText>{formatTimecode(currentTime)}</TimecodeText>
-                      <FpsText>
-                        {fps > 0 ? `${fps.toFixed(2)} fps` : "--"}
-                      </FpsText>
-                    </TrackInfoRight>
-                  )}
-                </TrackInfoRow>
-              </TrackInfo>
-            </>
-          )}
-        </LeftSection>
-
-        <CenterRightRow>
-          <CenterSection>
-            <PlayerControls
-              t={t}
-              onPrevious={() =>
-                sendMessage(REMOTE_CONTROLS.GO_PREVIOUS_DREAM.event)
-              }
-              onNext={() => sendMessage(REMOTE_CONTROLS.GO_NEXT_DREAM.event)}
-              onLike={() =>
-                sendMessage(REMOTE_CONTROLS.LIKE_CURRENT_DREAM.event)
-              }
-              onDislike={() =>
-                sendMessage(REMOTE_CONTROLS.DISLIKE_CURRENT_DREAM.event)
-              }
-              enableTooltips={isDesktop}
-            />
-          </CenterSection>
-
-          <SideControls
-            isOn={isCreditOverlayVisible}
-            onToggle={() => {
-              sendMessage(REMOTE_CONTROLS.CREDIT.event);
-            }}
-            idSuffix="mobile"
-            enableTooltips={isDesktop}
-            isRepeatMode={repeatActive}
-            isShuffleMode={shuffleActive}
-            onRepeat={() => sendMessage(REMOTE_CONTROLS.TOGGLE_REPEAT.event)}
-            onShuffle={() => sendMessage(REMOTE_CONTROLS.TOGGLE_SHUFFLE.event)}
-          />
-
-          <RightSection>
-            <ColumnControls>
-              <SpeedControl
-                onSlower={() =>
-                  sendMessage(REMOTE_CONTROLS.PLAYBACK_SLOWER.event)
-                }
-                onFaster={() =>
-                  sendMessage(REMOTE_CONTROLS.PLAYBACK_FASTER.event)
-                }
-                enableTooltips={isDesktop}
-                slowerIcon={slowerIcon}
-                fasterIcon={fasterIcon}
-              />
-            </ColumnControls>
-          </RightSection>
-        </CenterRightRow>
-        <CloseButton
-          aria-label={t("actions.hide")}
-          onClick={() => setIsHidden(true)}
-          data-tooltip-id="player-tray-hide"
-        >
-          <FaChevronDown size={20} color="#fff" />
-        </CloseButton>
-        <Tooltip
-          id="player-tray-hide"
-          place="top"
-          delayShow={TOOLTIP_DELAY_MS}
-          content={t("actions.hide")}
-        />
-      </Content>
-    </TrayContainer>
+            </Content>
+          </TrayContainer>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 };
 
@@ -444,14 +486,19 @@ const SpeedControl: React.FC<SpeedControlProps> = ({
   );
 };
 
-const TrayContainer = styled.div`
+const TrayContainer = styled(motion.div)`
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  background-color: #000;
-  border-top: 10px solid ${(p) => p.theme.colorBackgroundSecondary};
+  background:
+    ${EDGE_BEVEL} 0 0 / 100% ${TRAY_EDGE_PX}px no-repeat,
+    ${EDGE_CAST_SHADOW} 0 ${TRAY_EDGE_PX}px / 100% 10px no-repeat,
+    ${TRAY_COLORS.DARK_TAUPE};
+  border-top: ${TRAY_EDGE_PX}px solid transparent;
+  background-origin: border-box;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.8);
   padding: 1rem 2.5rem;
 
   @media (max-width: ${DEVICES.MOBILE_S}) {
@@ -674,14 +721,19 @@ const ColumnControls = styled.div`
   gap: 4px;
 `;
 
-const TrayReopenButton = styled.button`
+const TrayReopenButton = styled(motion.button)`
   position: fixed;
   right: 12px;
   bottom: 12px;
   z-index: 1000;
-  background: #000;
-  color: #fff;
-  border: 1px solid #333;
+  background: linear-gradient(${TRAY_COLORS.LIGHT_TAUPE}, ${TRAY_COLORS.TAUPE});
+  color: ${TRAY_COLORS.DARK_TAUPE};
+  font-weight: 600;
+  border: none;
+  box-shadow:
+    inset 0 1px 0 ${TRAY_COLORS.HIGHLIGHT},
+    inset 0 -2px 2px ${TRAY_COLORS.SHADED_TAUPE},
+    0 2px 16px rgba(0, 0, 0, 0.8);
   border-radius: 9999px;
   padding: 0.5rem 0.75rem;
   display: inline-flex;
@@ -690,18 +742,27 @@ const TrayReopenButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    opacity: 0.9;
+    filter: brightness(1.12);
   }
 `;
 
 const CloseButton = styled.button`
   position: absolute;
   right: 16px;
-  top: -31.5px;
-  background: transparent;
+  /* Overlaps the lip by 1px, so the tab and the edge look like one piece. */
+  bottom: calc(100% + ${TRAY_EDGE_PX - 1}px);
+  display: inline-flex;
+  background: ${TRAY_COLORS.LIGHT_TAUPE};
+  box-shadow: inset 0 1px 0 ${TRAY_COLORS.HIGHLIGHT};
+  color: ${TRAY_COLORS.DARK_TAUPE};
   border: none;
-  padding: 0.25rem;
+  border-radius: 8px 8px 0 0;
+  padding: 0.25rem 1rem 0;
   cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.12);
+  }
 `;
 
 export default PlayerTray;
