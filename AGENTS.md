@@ -14,6 +14,7 @@ pnpm run build:stage        # Staging build (tsc + vite build --mode stage)
 pnpm run serve              # Preview the build on :4173
 pnpm run test               # Run all tests (vitest, single run)
 pnpm run test:watch         # Run tests in watch mode
+pnpm run test:coverage      # Run all tests with coverage; details in coverage/index.html
 pnpm run type-check         # TypeScript check (the app, its tests and the Vite config)
 pnpm run lint               # ESLint
 pnpm run lint:fix           # ESLint with auto-fix
@@ -49,7 +50,7 @@ These checks run on every pull request and on pushes to `main` and `stage`. All 
 1. **ESLint** — `pnpm run lint`
 2. **Type check** — `pnpm run type-check`
 3. **Prettier** — `pnpm run prettier:check`
-4. **Tests** — `pnpm run test`
+4. **Tests** — `pnpm run test:coverage`; the totals are on the run's page
 5. **Build** — `pnpm run build` (needs `VITE_STUDIO_URL`)
 6. **Smoke test** — `pnpm run serve` + curl the home page (:4173)
 

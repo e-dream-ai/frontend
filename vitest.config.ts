@@ -5,5 +5,10 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
+    coverage: {
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/**/*.d.ts"],
+      reporter: ["text-summary", "html", "json-summary"],
+    },
   },
 });
