@@ -7,18 +7,20 @@ import { clearReturnTo, readReturnTo } from "@/utils/return-to.util";
 
 const AfterLogin = () => {
   const [returnTo] = useState(readReturnTo);
+  const studioUrl = returnTo?.kind === "studio" ? returnTo.url : null;
+  const appPath = returnTo?.kind === "app" ? returnTo.path : null;
 
   useEffect(() => {
     if (!returnTo) return;
     clearReturnTo();
-    window.location.replace(returnTo);
-  }, [returnTo]);
+    if (studioUrl) window.location.replace(studioUrl);
+  }, [returnTo, studioUrl]);
 
-  return returnTo ? (
-    <RouteLoader />
-  ) : (
-    <Navigate to={ROUTES.PLAYLISTS} replace />
-  );
+  if (studioUrl) {
+    return <RouteLoader />;
+  }
+
+  return <Navigate to={appPath ?? ROUTES.PLAYLISTS} replace />;
 };
 
 export const PublicRoute: React.FC<{

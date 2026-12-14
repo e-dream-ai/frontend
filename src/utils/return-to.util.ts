@@ -4,20 +4,31 @@ import { RETURN_TO_PARAM } from "@infinidream/shared/constants/routes.constants"
 const STORAGE_KEY = "auth:return-to";
 const MAX_AGE_MS = 15 * 60 * 1000;
 
-const originOf = (value: string) => {
+const originOf = (value: string, base?: string) => {
   try {
-    return new URL(value).origin;
+    return new URL(value, base).origin;
   } catch {
     return null;
   }
 };
 
-const returnUrlSchema = z
+const studioUrlSchema = z
   .string()
   .refine((value) => originOf(value) === import.meta.env.VITE_STUDIO_URL);
 
+const appPathSchema = z
+  .string()
+  .startsWith("/")
+  .refine(
+    (value) =>
+      originOf(value, window.location.origin) === window.location.origin,
+  );
+
 const pendingReturnSchema = z.object({
-  url: returnUrlSchema,
+  url: z.union([
+    studioUrlSchema.transform((url) => ({ kind: "studio" as const, url })),
+    appPathSchema.transform((path) => ({ kind: "app" as const, path })),
+  ]),
   savedAt: z.number(),
 });
 
@@ -30,6 +41,17 @@ const readStored = (): unknown => {
   }
 };
 
+const store = (url: string) => {
+  try {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ url, savedAt: Date.now() }),
+    );
+  } catch {
+    return;
+  }
+};
+
 export const clearReturnTo = () => {
   try {
     sessionStorage.removeItem(STORAGE_KEY);
@@ -39,19 +61,19 @@ export const clearReturnTo = () => {
 };
 
 export const captureReturnTo = () => {
-  const requested = returnUrlSchema.safeParse(
+  const requested = studioUrlSchema.safeParse(
     new URLSearchParams(window.location.search).get(RETURN_TO_PARAM),
   );
   if (!requested.success) return;
 
-  try {
-    sessionStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ url: requested.data, savedAt: Date.now() }),
-    );
-  } catch {
-    return;
-  }
+  store(requested.data);
+};
+
+export const rememberAppPath = (path: string) => {
+  const requested = appPathSchema.safeParse(path);
+  if (!requested.success) return;
+
+  store(requested.data);
 };
 
 export const readReturnTo = () => {

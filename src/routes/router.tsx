@@ -17,6 +17,7 @@ import { Suspense, lazy, useEffect } from "react";
 import { trackPageview } from "@infinidream/shared/telemetry/telemetry";
 import { PageContainer } from "@/components/shared/container/page-container";
 import Providers, { withProviders } from "@/providers/providers";
+import { AnimatePresence } from "framer-motion";
 import { PlayerTray } from "@/components/shared/player-tray/player-tray";
 import ScrollToHashElement from "@/components/shared/scroll-to-hash/scroll-to-hash";
 import useAuth from "@infinidream/shared/hooks/useAuth";
@@ -125,7 +126,9 @@ export const RootElement = () => {
         <Outlet />
       </Suspense>
       <Footer />
-      {shouldShowTray && <PlayerTray />}
+      <AnimatePresence>
+        {shouldShowTray && <PlayerTray key="player-tray" />}
+      </AnimatePresence>
     </PageContainer>
   );
 };
