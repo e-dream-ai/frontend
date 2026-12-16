@@ -1,5 +1,11 @@
 import { DEVICES } from "@/constants/devices.constants";
 import styled from "styled-components";
+import { Row } from "@infinidream/shared/components/row/row";
+
+export const WrapRow = styled(Row)`
+  flex-wrap: wrap;
+  gap: 1rem;
+`;
 
 export const Video = styled.video`
   width: 640px;
