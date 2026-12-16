@@ -135,6 +135,7 @@ const FALLBACK_ERROR_MESSAGE = "An error occurred while processing this dream.";
 const PREVIEW_FRAME_ALGORITHMS = new Set([
   "deforum",
   "enhance",
+  "minimax-h3-animatediff-lora",
   "nvidia-uprez",
 ]);
 
