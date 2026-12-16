@@ -36,7 +36,7 @@ export const HeaderContainer = styled.div`
   top: 0;
   left: 0;
   right: 0;
-  width: 100vw;
+  width: 100%;
   background: ${(props) => props.theme.colorBackgroundTertiary};
   -webkit-backface-visibility: hidden;
   z-index: 100;
