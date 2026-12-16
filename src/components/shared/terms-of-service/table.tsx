@@ -1,6 +1,8 @@
 import styled from "styled-components";
 
 const StyledTable = styled.table`
+  overflow-wrap: anywhere;
+
   &,
   th,
   td {
