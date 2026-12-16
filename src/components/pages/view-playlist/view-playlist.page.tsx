@@ -740,7 +740,7 @@ const ViewPlaylistContent = () => {
                     </>
                   ) : (
                     <>
-                      <OpenInStudio project={studioProject} />
+                      <OpenInStudio project={studioProject} mr="1rem" />
                       <EnhancePlaylistControls
                         playlist={playlist}
                         isOwner={isOwner}

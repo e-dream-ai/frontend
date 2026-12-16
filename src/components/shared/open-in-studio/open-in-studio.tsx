@@ -1,6 +1,7 @@
 import type React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaintBrush } from "@fortawesome/free-solid-svg-icons";
+import type { SpaceProps } from "styled-system";
 import { Button } from "@/components/shared";
 import { buildStudioProjectPath } from "@infinidream/shared/constants/routes.constants";
 import { studioUrl } from "@/constants/studio.constants";
@@ -8,9 +9,9 @@ import type { EditorProjectSummary } from "@infinidream/shared/types/editor-proj
 
 type Props = {
   project?: EditorProjectSummary;
-};
+} & SpaceProps;
 
-export const OpenInStudio: React.FC<Props> = ({ project }) => {
+export const OpenInStudio: React.FC<Props> = ({ project, ...space }) => {
   if (!project) return null;
 
   const handleOpen = () =>
@@ -21,7 +22,7 @@ export const OpenInStudio: React.FC<Props> = ({ project }) => {
   return (
     <Button
       type="button"
-      mr="1rem"
+      {...space}
       after={<FontAwesomeIcon icon={faPaintBrush} />}
       onClick={handleOpen}
     >

@@ -70,6 +70,7 @@ import {
   ErrorTextAreaRow,
   ErrorTextAreaBefore,
   ErrorTextArea,
+  WrapRow,
 } from "./view-dream.styled";
 import { isAdmin } from "@/utils/user.util";
 import usePermission from "@infinidream/shared/hooks/usePermission";
@@ -1210,13 +1211,16 @@ const ViewDreamPage: React.FC = () => {
               noValidate
               onSubmit={formMethods.handleSubmit(onSubmit, onError)}
             >
-              <Row justifyContent="space-between" alignItems="center">
+              <WrapRow justifyContent="space-between" alignItems="center">
                 {isDreamProcessing && (
-                  <Column mr={[0, 2, 2]} width="50%">
+                  <Column width={["100%", "100%", "50%"]}>
                     <DreamProgress progress={jobProgress} />
                   </Column>
                 )}
-                <Row flex="1" justifyContent="flex-end">
+                <WrapRow
+                  flex="1"
+                  justifyContent={["flex-start", "flex-start", "flex-end"]}
+                >
                   {showEditButton && (
                     <React.Fragment>
                       {showRerunButton &&
@@ -1226,7 +1230,6 @@ const ViewDreamPage: React.FC = () => {
                               {supportsPreviewFrame && (
                                 <Button
                                   type="button"
-                                  mx="2"
                                   after={<FontAwesomeIcon icon={faEye} />}
                                   isLoading={getDreamPreviewMutation.isPending}
                                   onClick={handleGetPreview}
@@ -1236,7 +1239,6 @@ const ViewDreamPage: React.FC = () => {
                               )}
                               <Button
                                 type="button"
-                                mx="2"
                                 buttonType="danger"
                                 after={<FontAwesomeIcon icon={faTimes} />}
                                 isLoading={cancelDreamMutation.isPending}
@@ -1251,7 +1253,6 @@ const ViewDreamPage: React.FC = () => {
                             <CostEstimate amountUsd={rerunCostUsd} />
                             <Button
                               type="button"
-                              mx="2"
                               after={<FontAwesomeIcon icon={faGears} />}
                               isLoading={processDreamMutation.isPending}
                               onClick={() => {
@@ -1281,7 +1282,6 @@ const ViewDreamPage: React.FC = () => {
                       {showRemixButton && (
                         <Button
                           type="button"
-                          ml="2"
                           after={<FontAwesomeIcon icon={faCopy} />}
                           isLoading={remixDreamMutation.isPending}
                           onClick={() => openModal("remix")}
@@ -1304,7 +1304,6 @@ const ViewDreamPage: React.FC = () => {
                         type="submit"
                         after={<FontAwesomeIcon icon={faSave} />}
                         isLoading={isLoading}
-                        ml="1rem"
                       >
                         {isLoading
                           ? t("page.view_dream.saving")
@@ -1312,8 +1311,8 @@ const ViewDreamPage: React.FC = () => {
                       </Button>
                     </React.Fragment>
                   )}
-                </Row>
-              </Row>
+                </WrapRow>
+              </WrapRow>
 
               <ViewDreamInputs
                 studioProject={studioProject}
