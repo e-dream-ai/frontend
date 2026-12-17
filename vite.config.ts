@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readdirSync, rmSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type ConfigEnv, type Plugin } from "vite";
@@ -106,17 +106,69 @@ const sourceMapUpload = (apiKey: string, appVersion: string): Plugin => {
   };
 };
 
+// With SHARED_LOCAL=1 the dev server reads ../shared/src instead of the
+// installed package, so an edit there shows at once. Both repos have their own
+// node_modules, so the packages that must exist only once (the peers of shared)
+// are taken from this app, which needs to have the versions shared expects.
+const localShared = ({ command, isPreview }: ConfigEnv) => {
+  if (process.env.SHARED_LOCAL !== "1" || command !== "serve" || isPreview) {
+    return undefined;
+  }
+
+  const root = import.meta.dirname;
+  const shared = resolve(root, "../shared");
+  const readPackage = (dir: string) =>
+    z
+      .object({
+        version: z.string(),
+        peerDependencies: z.record(z.string(), z.string()).default({}),
+      })
+      .parse(JSON.parse(readFileSync(join(dir, "package.json"), "utf8")));
+
+  const peers = readPackage(shared).peerDependencies;
+  const mismatches = Object.entries(peers).flatMap(([name, wanted]) => {
+    const { version } = readPackage(join(root, "node_modules", name));
+    return version === wanted
+      ? []
+      : [`${name}: shared needs ${wanted}, this app has ${version}`];
+  });
+
+  if (mismatches.length > 0) {
+    throw new Error(
+      `../shared does not match this app:\n${mismatches.join("\n")}`,
+    );
+  }
+
+  return {
+    cacheDir: "node_modules/.vite-shared-local",
+    dedupe: Object.keys(peers),
+    alias: [
+      {
+        find: /^@infinidream\/shared\/(.*)$/,
+        replacement: `${shared}/src/$1`,
+      },
+    ],
+    fs: { allow: [root, shared] },
+  };
+};
+
 // https://vitejs.dev/config/
 export default defineConfig((env) => {
   const studioOrigin = studioOriginFor(env);
   const commitRef = git("rev-parse", "--short", "HEAD");
   const bugsnagKey = bugsnagKeyFor(env);
+  const local = localShared(env);
 
   return {
-    server: { host: true, port: 5173, strictPort: true },
+    cacheDir: local?.cacheDir,
+    server: { host: true, port: 5173, strictPort: true, fs: local?.fs },
     preview: { port: 4173, strictPort: true },
     worker: { format: "es" },
-    resolve: { tsconfigPaths: true },
+    resolve: {
+      tsconfigPaths: true,
+      dedupe: local?.dedupe,
+      alias: local?.alias,
+    },
     legacy: { inconsistentCjsInterop: true },
     optimizeDeps: { exclude: ["@jsquash/webp"] },
     build: {

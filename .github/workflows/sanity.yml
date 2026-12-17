@@ -43,6 +43,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Check peer dependency versions
+        run: pnpm peers check
+
       - name: Type check
         run: pnpm run type-check
 
@@ -72,3 +75,17 @@ jobs:
           SERVER_PID=$!
           curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://localhost:4173
           kill $SERVER_PID
+
+      - name: Check which build of shared is used
+        env:
+          TARGET: ${{ github.base_ref || github.ref_name }}
+        run: |
+          SPEC="$(jq -r '.dependencies["@infinidream/shared"]' package.json)"
+          case "$TARGET $SPEC" in
+            *" github:e-dream-ai/shared#build/main") ;;
+            "main github:e-dream-ai/shared#build/hotfix/"*) ;;
+            *)
+              echo "::error file=package.json::$SPEC cannot be merged into $TARGET. Merge the shared branch, then use github:e-dream-ai/shared#build/main."
+              exit 1
+              ;;
+          esac
