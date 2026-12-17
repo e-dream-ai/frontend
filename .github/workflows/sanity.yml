@@ -43,6 +43,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Check peer dependency versions
+        run: pnpm peers check
+
       - name: Type check
         run: pnpm run type-check
 
@@ -72,3 +75,44 @@ jobs:
           SERVER_PID=$!
           curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://localhost:4173
           kill $SERVER_PID
+
+  shared-build:
+    name: Build of shared
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - name: Check which build of shared is used
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.base_ref || github.ref_name }}
+          SOURCE: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          REPO="e-dream-ai/shared"
+          SPEC="$(jq -r '.dependencies["@infinidream/shared"]' package.json)"
+
+          fail() {
+            echo "::error file=$1::$2"
+            exit 1
+          }
+
+          if [ "$SPEC" != "github:$REPO#build/main" ] &&
+            ! [[ "$SPEC" == "github:$REPO#build/hotfix/"* && "$TARGET" == "main" && "$SOURCE" != "stage" ]]; then
+            fail package.json "$SPEC cannot be merged into $TARGET. Use github:$REPO#build/main. A hotfix build is allowed only in a pull request into main that does not come from stage."
+          fi
+
+          BRANCH="${SPEC#*#}"
+          COMMIT="$(grep -oE "codeload\.github\.com/$REPO/tar\.gz/[0-9a-f]{40}" pnpm-lock.yaml | sort -u | sed 's|.*/||' || true)"
+
+          if ! [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            fail pnpm-lock.yaml "The lockfile must pin exactly one build of shared."
+          fi
+
+          STATUS="$(gh api "repos/$REPO/compare/$COMMIT...$BRANCH" --jq .status 2> /dev/null || true)"
+
+          if [ "$STATUS" != "ahead" ] && [ "$STATUS" != "identical" ]; then
+            fail pnpm-lock.yaml "The lockfile pins $COMMIT, which is not on $BRANCH of shared. Run pnpm add \"$SPEC\"."
+          fi
