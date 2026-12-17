@@ -9,12 +9,25 @@ import { z } from "zod";
 const STUDIO_DEV_ORIGIN = "http://localhost:5174";
 const LEGACY_STUDIO_PATH = "/studio";
 const BUGSNAG_CLI = "@bugsnag/cli@3.10.7";
+const APP_DIR = import.meta.dirname;
+const SHARED_DIR = resolve(APP_DIR, "../shared");
+const SHARED_LOCAL_CACHE_DIR = "node_modules/.vite-shared-local";
 const FRAMEWORK_PACKAGES =
   /node_modules[\\/](?:react|react-dom|react-router|react-router-dom|scheduler|styled-components|@tanstack[\\/](?:react-query|query-core))[\\/]/;
 
 const originSchema = z
   .url({ protocol: /^https?$/ })
   .transform((value) => new URL(value).origin);
+
+const packageSchema = z.object({
+  version: z.string(),
+  peerDependencies: z.record(z.string(), z.string()).default({}),
+});
+
+const readPackage = (dir: string) =>
+  packageSchema.parse(
+    JSON.parse(readFileSync(join(dir, "package.json"), "utf8")),
+  );
 
 const git = (...args: string[]) => {
   try {
@@ -110,65 +123,52 @@ const sourceMapUpload = (apiKey: string, appVersion: string): Plugin => {
 // installed package, so an edit there shows at once. Both repos have their own
 // node_modules, so the packages that must exist only once (the peers of shared)
 // are taken from this app, which needs to have the versions shared expects.
-const localShared = ({ command, isPreview }: ConfigEnv) => {
-  if (process.env.SHARED_LOCAL !== "1" || command !== "serve" || isPreview) {
-    return undefined;
-  }
+const localShared = (): Plugin => ({
+  name: "local-shared",
+  apply: (_, { command, isPreview }) =>
+    process.env.SHARED_LOCAL === "1" && command === "serve" && !isPreview,
+  config() {
+    const peers = readPackage(SHARED_DIR).peerDependencies;
+    const mismatches = Object.entries(peers).flatMap(([name, wanted]) => {
+      const { version } = readPackage(join(APP_DIR, "node_modules", name));
+      return version === wanted
+        ? []
+        : [`${name}: shared needs ${wanted}, this app has ${version}`];
+    });
 
-  const root = import.meta.dirname;
-  const shared = resolve(root, "../shared");
-  const readPackage = (dir: string) =>
-    z
-      .object({
-        version: z.string(),
-        peerDependencies: z.record(z.string(), z.string()).default({}),
-      })
-      .parse(JSON.parse(readFileSync(join(dir, "package.json"), "utf8")));
+    if (mismatches.length > 0) {
+      throw new Error(
+        `../shared does not match this app:\n${mismatches.join("\n")}`,
+      );
+    }
 
-  const peers = readPackage(shared).peerDependencies;
-  const mismatches = Object.entries(peers).flatMap(([name, wanted]) => {
-    const { version } = readPackage(join(root, "node_modules", name));
-    return version === wanted
-      ? []
-      : [`${name}: shared needs ${wanted}, this app has ${version}`];
-  });
-
-  if (mismatches.length > 0) {
-    throw new Error(
-      `../shared does not match this app:\n${mismatches.join("\n")}`,
-    );
-  }
-
-  return {
-    cacheDir: "node_modules/.vite-shared-local",
-    dedupe: Object.keys(peers),
-    alias: [
-      {
-        find: /^@infinidream\/shared\/(.*)$/,
-        replacement: `${shared}/src/$1`,
+    return {
+      cacheDir: SHARED_LOCAL_CACHE_DIR,
+      resolve: {
+        dedupe: Object.keys(peers),
+        alias: [
+          {
+            find: /^@infinidream\/shared\/(.*)$/,
+            replacement: `${SHARED_DIR}/src/$1`,
+          },
+        ],
       },
-    ],
-    fs: { allow: [root, shared] },
-  };
-};
+      server: { fs: { allow: [APP_DIR, SHARED_DIR] } },
+    };
+  },
+});
 
 // https://vitejs.dev/config/
 export default defineConfig((env) => {
   const studioOrigin = studioOriginFor(env);
   const commitRef = git("rev-parse", "--short", "HEAD");
   const bugsnagKey = bugsnagKeyFor(env);
-  const local = localShared(env);
 
   return {
-    cacheDir: local?.cacheDir,
-    server: { host: true, port: 5173, strictPort: true, fs: local?.fs },
+    server: { host: true, port: 5173, strictPort: true },
     preview: { port: 4173, strictPort: true },
     worker: { format: "es" },
-    resolve: {
-      tsconfigPaths: true,
-      dedupe: local?.dedupe,
-      alias: local?.alias,
-    },
+    resolve: { tsconfigPaths: true },
     legacy: { inconsistentCjsInterop: true },
     optimizeDeps: { exclude: ["@jsquash/webp"] },
     build: {
@@ -185,6 +185,7 @@ export default defineConfig((env) => {
     },
     plugins: [
       react(),
+      localShared(),
       hostRedirects(studioOrigin),
       bugsnagKey ? sourceMapUpload(bugsnagKey, commitRef) : null,
       VitePWA({
