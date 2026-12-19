@@ -1,5 +1,4 @@
-minimumReleaseAgeExclude:
-  - "@infinidream/shared"
+strictPeerDependencies: true
 
 trustPolicy: no-downgrade
 trustPolicyExclude:

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readdirSync, rmSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type ConfigEnv, type Plugin } from "vite";
@@ -9,12 +9,25 @@ import { z } from "zod";
 const STUDIO_DEV_ORIGIN = "http://localhost:5174";
 const LEGACY_STUDIO_PATH = "/studio";
 const BUGSNAG_CLI = "@bugsnag/cli@3.10.7";
+const APP_DIR = import.meta.dirname;
+const SHARED_DIR = resolve(APP_DIR, "../shared");
+const SHARED_LOCAL_CACHE_DIR = "node_modules/.vite-shared-local";
 const FRAMEWORK_PACKAGES =
   /node_modules[\\/](?:react|react-dom|react-router|react-router-dom|scheduler|styled-components|@tanstack[\\/](?:react-query|query-core))[\\/]/;
 
 const originSchema = z
   .url({ protocol: /^https?$/ })
   .transform((value) => new URL(value).origin);
+
+const packageSchema = z.object({
+  version: z.string(),
+  peerDependencies: z.record(z.string(), z.string()).default({}),
+});
+
+const readPackage = (dir: string) =>
+  packageSchema.parse(
+    JSON.parse(readFileSync(join(dir, "package.json"), "utf8")),
+  );
 
 const git = (...args: string[]) => {
   try {
@@ -106,6 +119,45 @@ const sourceMapUpload = (apiKey: string, appVersion: string): Plugin => {
   };
 };
 
+// With SHARED_LOCAL=1 the dev server reads ../shared/src instead of the
+// installed package, so an edit there shows at once. Both repos have their own
+// node_modules, so the packages that must exist only once (the peers of shared)
+// are taken from this app, which needs to have the versions shared expects.
+const localShared = (): Plugin => ({
+  name: "local-shared",
+  apply: (_, { command, isPreview }) =>
+    process.env.SHARED_LOCAL === "1" && command === "serve" && !isPreview,
+  config() {
+    const peers = readPackage(SHARED_DIR).peerDependencies;
+    const mismatches = Object.entries(peers).flatMap(([name, wanted]) => {
+      const { version } = readPackage(join(APP_DIR, "node_modules", name));
+      return version === wanted
+        ? []
+        : [`${name}: shared needs ${wanted}, this app has ${version}`];
+    });
+
+    if (mismatches.length > 0) {
+      throw new Error(
+        `../shared does not match this app:\n${mismatches.join("\n")}`,
+      );
+    }
+
+    return {
+      cacheDir: SHARED_LOCAL_CACHE_DIR,
+      resolve: {
+        dedupe: Object.keys(peers),
+        alias: [
+          {
+            find: /^@infinidream\/shared\/(.*)$/,
+            replacement: `${SHARED_DIR}/src/$1`,
+          },
+        ],
+      },
+      server: { fs: { allow: [APP_DIR, SHARED_DIR] } },
+    };
+  },
+});
+
 // https://vitejs.dev/config/
 export default defineConfig((env) => {
   const studioOrigin = studioOriginFor(env);
@@ -133,6 +185,7 @@ export default defineConfig((env) => {
     },
     plugins: [
       react(),
+      localShared(),
       hostRedirects(studioOrigin),
       bugsnagKey ? sourceMapUpload(bugsnagKey, commitRef) : null,
       VitePWA({

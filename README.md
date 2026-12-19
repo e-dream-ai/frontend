@@ -2,7 +2,7 @@
 
 The main infinidream web app: feed, playlists, dreams, the web player and remote control, profile and sign-in.
 
-Studio (the projects page and the editors) is a separate app in [e-dream-ai/studio](https://github.com/e-dream-ai/studio), on its own host. The code both apps use comes from [`@infinidream/shared`](https://www.npmjs.com/package/@infinidream/shared) on npm ([e-dream-ai/shared](https://github.com/e-dream-ai/shared)).
+Studio (the projects page and the editors) is a separate app in [e-dream-ai/studio](https://github.com/e-dream-ai/studio), on its own host. The code both apps use comes from `@infinidream/shared`, installed from its own repo ([e-dream-ai/shared](https://github.com/e-dream-ai/shared)).
 
 ## Requirements
 
@@ -61,7 +61,7 @@ pnpm prettier        # fix formatting
 
 The build modes are `development`, `stage` and `prod` (not `production`).
 
-CI (`.github/workflows/lint.yml` and `sanity.yml`) runs lint, type check, Prettier, tests, a build and a smoke test of the built app on every pull request and on pushes to `main` and `stage`. A commit hook runs ESLint and Prettier on the staged files.
+CI (`.github/workflows/lint.yml` and `sanity.yml`) runs lint, type check, Prettier, tests, a build and a smoke test of the built app on every pull request and on pushes to `main` and `stage`. It also checks the peer dependency versions and which build of `shared` is installed. A commit hook runs ESLint and Prettier on the staged files.
 
 ## Project structure
 
@@ -80,13 +80,29 @@ CI (`.github/workflows/lint.yml` and `sanity.yml`) runs lint, type check, Pretti
 
 ## Shared code
 
-Anything this app and studio both need lives in `@infinidream/shared`. Change it in the `shared` repo; every merge to its `main` publishes a new patch version. Then take it here:
+Anything this app and studio both need lives in `@infinidream/shared`. Change it in the `shared` repo. Every push there compiles the branch to a matching build branch, and this app installs `github:e-dream-ai/shared#build/main`. The lockfile pins one exact build, so a merge to `shared` changes nothing here until the lockfile is updated:
 
 ```bash
-pnpm up @infinidream/shared --latest
+pnpm up @infinidream/shared
 ```
 
-To try a change before it is published, run `pnpm build` in a local clone of `shared` and link it with `pnpm link ../shared`. Undo the link with `pnpm install` before committing.
+**Working on both at once:** clone `shared` next to this repo, run `pnpm install` in it, and start this app with:
+
+```bash
+SHARED_LOCAL=1 pnpm dev
+```
+
+Vite then reads `../shared/src`, and edits there show in the browser by themselves. The dev server does not start if the two repos have different versions of a package they must share. Type checks still use the installed `shared`, so before merging, test against the build of your `shared` branch:
+
+```bash
+pnpm add "github:e-dream-ai/shared#build/<branch>"
+```
+
+Once `shared` is merged, switch back with `pnpm add "github:e-dream-ai/shared#build/main"`. CI does not let a feature build be merged, and it checks that the lockfile pins a commit of `build/main`.
+
+**Urgent production fix:** when `shared`'s `main` has changes that are not ready, branch `hotfix/xyz` in `shared` from the commit production uses, and open a pull request into `main` here with `pnpm add "github:e-dream-ai/shared#build/hotfix/xyz"`. CI allows a hotfix build only in a pull request into `main` that does not come from `stage`. Afterwards merge the fix into `shared`'s `main`, merge `main` back into `stage` here, and switch `stage` back to `#build/main` before the next release.
+
+React, React Query and the other peer dependencies of `shared` have exact versions, the same in `shared` and both apps. Upgrade them in `shared` first, then here together with the new build.
 
 ## Deployment
 
@@ -97,7 +113,7 @@ Cloudflare Pages builds this repo: build command `pnpm build`, output directory 
 
 Work goes in a `feat/...` or `fix/...` branch with a pull request into `stage`. Once it is tested on stage, merge `stage` into `main` to release it.
 
-Studio deploys from its own repo and `@infinidream/shared` from npm, so a release of this app does not change them.
+Studio deploys from its own repo, so a release of this app does not change it.
 
 What the build adds for Pages:
 

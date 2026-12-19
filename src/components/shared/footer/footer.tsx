@@ -14,6 +14,8 @@ import {
 import { faCircle } from "@fortawesome/free-solid-svg-icons";
 import { useTheme } from "styled-components";
 
+const COMMITS_URL = "https://github.com/e-dream-ai/frontend/commits";
+
 const FooterIcons: React.FC = () => (
   <>
     <Anchor
@@ -98,6 +100,24 @@ const FooterIcons: React.FC = () => (
   </>
 );
 
+const BuildVersion: React.FC = () => {
+  const branch = import.meta.env.VITE_BRANCH;
+  // Local and preview builds can be on a branch that is not on GitHub.
+  const linkedBranch = branch === "stage" ? "stage" : "main";
+
+  return (
+    <Anchor
+      type="secondary"
+      href={`${COMMITS_URL}/${linkedBranch}/`}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {import.meta.env.VITE_COMMIT_REF || ""} {branch || ""}{" "}
+      {import.meta.env.VITE_BUILD_DATE || ""}
+    </Anchor>
+  );
+};
+
 export const Footer: React.FC = () => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -134,9 +154,7 @@ export const Footer: React.FC = () => {
             </Row>
             <Row justifyContent="center" mb="0">
               <Text fontSize="0.6rem" color={theme.colorPrimary}>
-                {import.meta.env.VITE_COMMIT_REF || ""}{" "}
-                {import.meta.env.VITE_BRANCH || ""}{" "}
-                {import.meta.env.VITE_BUILD_DATE || ""}
+                <BuildVersion />
               </Text>
             </Row>
           </Column>
