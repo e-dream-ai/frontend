@@ -223,7 +223,7 @@ importers:
         version: 7.0.9(ajv@8.18.0)(react-hook-form@7.66.0(react@19.3.1))(zod@4.6.7)
       '@infinidream/shared':
         specifier: github:e-dream-ai/shared#build/main
-        version: https://codeload.github.com/e-dream-ai/shared/tar.gz/5fcce7a6935b506a491b5d417907773ae2c29369(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(debug@4.4.3)(i18next@27.2.10(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.10(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)
+        version: https://codeload.github.com/e-dream-ai/shared/tar.gz/0acdf6a356d5637f55a89e7b8cb3870bc14beb4e(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(debug@4.4.3)(i18next@27.2.10(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.10(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)
       '@szhsin/react-menu':
         specifier: ^4.1.0
         version: 4.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1238,9 +1238,9 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@infinidream/shared@https://codeload.github.com/e-dream-ai/shared/tar.gz/5fcce7a6935b506a491b5d417907773ae2c29369':
-    resolution: {gitHosted: true, integrity: sha512-onDyxJ/c8alz4GQDlczzVndgfUd2UVapiXi+CLKHvvl0HZDZb8JT41FW7QgnRg+cDNgPG64HV4VG4Wh45kVbeA==, tarball: https://codeload.github.com/e-dream-ai/shared/tar.gz/5fcce7a6935b506a491b5d417907773ae2c29369}
-    version: 0.3.0-build.g57035e929e
+  '@infinidream/shared@https://codeload.github.com/e-dream-ai/shared/tar.gz/0acdf6a356d5637f55a89e7b8cb3870bc14beb4e':
+    resolution: {gitHosted: true, integrity: sha512-TXS/9urWz+ZmBbX0R+8MfsPVHSawKcLh2d0gcccHCHqhuVNy+p68M9PRBrdHieljXhDA7BbzI3CdDO+9swsjGQ==, tarball: https://codeload.github.com/e-dream-ai/shared/tar.gz/0acdf6a356d5637f55a89e7b8cb3870bc14beb4e}
+    version: 0.3.0-build.g9267a27f42
     peerDependencies:
       '@bugsnag/js': 8.6.0
       '@tanstack/react-query': 5.108.4
@@ -5095,7 +5095,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@infinidream/shared@https://codeload.github.com/e-dream-ai/shared/tar.gz/5fcce7a6935b506a491b5d417907773ae2c29369(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(debug@4.4.3)(i18next@27.2.10(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.10(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)':
+  '@infinidream/shared@https://codeload.github.com/e-dream-ai/shared/tar.gz/0acdf6a356d5637f55a89e7b8cb3870bc14beb4e(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1))(debug@4.4.3)(i18next@27.2.10(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.10(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@bugsnag/browser-performance': 2.15.0
       '@bugsnag/plugin-react': 8.9.0(@bugsnag/core@8.6.0)
