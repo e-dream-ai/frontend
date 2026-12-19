@@ -80,11 +80,7 @@ CI (`.github/workflows/lint.yml` and `sanity.yml`) runs lint, type check, Pretti
 
 ## Shared code
 
-Anything this app and studio both need lives in `@infinidream/shared`. Change it in the `shared` repo. Every push there compiles the branch to a matching build branch, and this app installs `github:e-dream-ai/shared#build/main`. The lockfile pins one exact build, so a merge to `shared` changes nothing here until the lockfile is updated:
-
-```bash
-pnpm up @infinidream/shared
-```
+Anything this app and studio both need lives in `@infinidream/shared`. Change it in the `shared` repo. Every push there compiles the branch to a matching build branch, and this app installs `github:e-dream-ai/shared#build/main`. The lockfile pins one exact build, and it is updated automatically: after a merge to `shared`, a pull request named "Update shared to ..." opens into `stage` here and merges itself when the checks pass. If it fails, make a pull request with both the update (`pnpm up @infinidream/shared`) and the changes this app needs.
 
 **Working on both at once:** clone `shared` next to this repo, run `pnpm install` in it, and start this app with:
 
