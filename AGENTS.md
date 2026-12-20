@@ -15,7 +15,8 @@ pnpm run serve              # Preview the build on :4173
 pnpm run test               # Run all tests (vitest, single run)
 pnpm run test:watch         # Run tests in watch mode
 pnpm run test:coverage      # Run all tests with coverage; details in coverage/index.html
-pnpm run type-check         # TypeScript check (the app, its tests and the Vite config)
+pnpm run test:e2e           # Build the app and open its main pages in a browser (see Browser smoke test)
+pnpm run type-check         # TypeScript check (the app, its tests, the browser tests and the Vite config)
 pnpm run lint               # ESLint
 pnpm run lint:fix           # ESLint with auto-fix
 pnpm run prettier:check     # Check formatting
@@ -36,7 +37,7 @@ This repo is the main app: feed, playlists, dreams, remote control, profile and 
 - Studio lives at the root of its own host: `/` is the projects page, `/:editorId` a new project and `/:editorId/:projectUuid` an open one. `STUDIO_ROUTES`, `buildStudioEditorPath` and `buildStudioProjectPath` in the package's `constants/routes.constants` are paths on the studio host.
 - **Main app to studio:** build the URL with `studioUrl(path)` (`src/constants/studio.constants.ts`), which prefixes `VITE_STUDIO_URL`. Old `/studio/...` URLs on the main host redirect to the same path on the studio host, through the `_redirects` file the build generates and through a router fallback (`src/routes/studio-redirect.tsx`).
 - **Sign-in:** only the main app has sign-in pages. Studio sends a logged-out visitor to `/signin?returnTo=<studio URL>` here. The main app stores a `returnTo` it accepts (it must be on the studio origin) and `PublicRoute` sends the user back after login (`src/utils/return-to.util.ts`). `ProtectedRoute` stores the page a signed-out visitor asked for in the same place, so signing in within 15 minutes returns them to it. It does not store `/`, and it stores nothing after the user logs out themselves.
-- **Build config:** `vite.config.ts` sets the dev and preview ports, the plugins and the git build info. It reads `VITE_STUDIO_URL` and fails a build when it is missing. `pnpm type-check` also checks the Vite config.
+- **Build config:** `vite.config.ts` sets the dev and preview ports, the plugins and the git build info. It reads `VITE_STUDIO_URL` and fails a build when it is missing. `pnpm type-check` also checks the Vite config and the browser tests.
 - **pnpm settings** (dependency overrides, the trust policy, peer dependency rules) are in `pnpm-workspace.yaml`, not in `package.json`. pnpm waits a day before it installs a newly published version of a package. `trustPolicy: no-downgrade` refuses a version published with weaker provenance than an earlier version of the same package; `trustPolicyExclude` lists the exceptions that were checked by hand. Each override only raises the versions of one package that have a security advisory; `pnpm audit --fix` adds them.
 - **Node:** `devEngines.runtime` in `package.json` makes pnpm download Node 26 and run the scripts with it, whatever Node is installed. The lockfile holds the exact version. npm and `npx` do not download it and stop with `EBADDEVENGINES` on any other Node version, so run tools with `pnpm exec <tool>`; the commit hook does.
 - **Vite:** `vite.config.ts` resolves the `@/` alias with `resolve.tsconfigPaths`. `legacy.inconsistentCjsInterop` is on because `@infinidream/shared` default-imports `react-ga4` and `@ramonak/react-progress-bar` in a way Vite 8 only resolves with it; remove it once the package no longer does. The app's own default imports of CommonJS packages (`react-linkify`, `react-paginate`) go through `cjsDefault` (`src/utils/cjs-default.util.ts`) and work with or without the flag.
@@ -51,16 +52,25 @@ These checks run on every pull request and on pushes to `main` and `stage`. All 
 2. **Type check** — `pnpm run type-check`
 3. **Prettier** — `pnpm run prettier:check`
 4. **Tests** — `pnpm run test:coverage`; the totals are on the run's page
-5. **Build** — `pnpm run build` (needs `VITE_STUDIO_URL`)
-6. **Smoke test** — `pnpm run serve` + curl the home page (:4173)
-7. **Peer versions** — `pnpm peers check`
-8. **Build of shared** — `package.json` points at `#build/main` and the lockfile pins a commit on it
+5. **Build and browser smoke test** — `pnpm run test:e2e`
+6. **Peer versions** — `pnpm peers check`
+7. **Build of shared** — `package.json` points at `#build/main` and the lockfile pins a commit on it
 
 Run locally before pushing:
 
 ```bash
 pnpm run type-check && pnpm run prettier:check && pnpm run lint && pnpm run build
 ```
+
+### Browser smoke test
+
+`e2e/smoke.e2e.ts` opens the main pages in Chromium with Playwright. `playwright.config.ts` makes the production build, serves it on :4173 and sets the variables the build needs, so local `.env` values are not used. No backend is involved: `e2e/fixtures.ts` answers every request from `e2e/api-responses.ts` and `e2e/sample-data.ts`.
+
+- Run `pnpm exec playwright install chromium` once before the first local run. Port 4173 must be free.
+- A test fails when the page throws, logs a console error or sends a request without a mock. The failure names the request; add its response to `e2e/api-responses.ts`.
+- The router shows the "not found" page for any render crash, so each test must look for something only the working page shows, such as the name of the sample dream.
+- The sample data is fixed, so these tests do not notice when the real API changes.
+- When a test fails in CI, the run has a `smoke-test-traces` artifact. Open a trace with `pnpm exec playwright show-trace <trace.zip>`.
 
 ## Pre-commit Hook
 
