@@ -24,7 +24,7 @@ const eventually = (assertion: () => void) =>
 
 /** A feed of `total` raw items in which every page shows `cards` cards. */
 const feedOf = (total: number, cards: (skip: number) => number = () => 10) =>
-  vi.fn(async ({ skip }: Params) => {
+  vi.fn<(params: Params) => Promise<unknown>>(async ({ skip }) => {
     if (skip >= total)
       return { feedItems: [], virtualPlaylists: [], count: total };
     return {
@@ -172,7 +172,7 @@ describe("useGroupedFeed", () => {
 
   it("counts only the cards the view shows", async () => {
     // 60 playlist cards a page: enough to scroll only if they are shown.
-    backend = vi.fn(async ({ skip }: Params) => ({
+    backend = vi.fn<(params: Params) => Promise<unknown>>(async ({ skip }) => ({
       feedItems: [],
       virtualPlaylists: Array.from({ length: 60 }, (_, i) => ({
         uuid: `p${skip + i}`,
@@ -214,7 +214,7 @@ describe("useGroupedFeed", () => {
   });
 
   it("shows each playlist once across pages", async () => {
-    backend = vi.fn(async ({ skip }: Params) => ({
+    backend = vi.fn<(params: Params) => Promise<unknown>>(async ({ skip }) => ({
       feedItems: [{ id: skip }],
       virtualPlaylists: [{ uuid: "p", dreams: [{ uuid: `d${skip}` }] }],
       count: 1000,
