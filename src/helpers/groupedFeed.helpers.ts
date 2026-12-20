@@ -102,7 +102,7 @@ export const shouldAutoFetchGroupedFeed = (
   }
   const cardsOn = (page: GroupedFeedPage) =>
     (page.data?.feedItems?.length ?? 0) +
-    (includeVirtualPlaylists ? page.data?.virtualPlaylists?.length ?? 0 : 0);
+    (includeVirtualPlaylists ? (page.data?.virtualPlaylists?.length ?? 0) : 0);
   const total = pages.reduce((sum, page) => sum + cardsOn(page), 0);
   return cardsOn(lastPage) === 0 || total < minCards;
 };
