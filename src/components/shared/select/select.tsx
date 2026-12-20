@@ -142,7 +142,7 @@ export const Select = ({
             ) : typeof label === "string" ? (
               truncateString(label, 30)
             ) : (
-              label ?? "-"
+              (label ?? "-")
             )}
           </DisabledInput>
         ) : (

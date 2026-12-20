@@ -52,9 +52,9 @@ const hasSelectionInEditor = (view: EditorView): boolean => {
   const selection = view.dom.ownerDocument.getSelection();
   return Boolean(
     selection &&
-      !selection.isCollapsed &&
-      selection.anchorNode &&
-      view.dom.contains(selection.anchorNode),
+    !selection.isCollapsed &&
+    selection.anchorNode &&
+    view.dom.contains(selection.anchorNode),
   );
 };
 

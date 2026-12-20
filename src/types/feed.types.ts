@@ -26,10 +26,7 @@ export type FeedItemType =
 export type RequestFeedItemType = "playlist" | "dream";
 
 export type FeedItemFilterType =
-  | RequestFeedItemType
-  | "all"
-  | "hidden"
-  | "orphans";
+  RequestFeedItemType | "all" | "hidden" | "orphans";
 
 export type FeedOrphansFilter = "hide" | "only";
 
@@ -45,13 +42,7 @@ export type FeedItem = {
 };
 
 export type UserFeedType =
-  | "all"
-  | "playlist"
-  | "dream"
-  | "stills"
-  | "upvote"
-  | "downvote"
-  | "hidden";
+  "all" | "playlist" | "dream" | "stills" | "upvote" | "downvote" | "hidden";
 
 export type VirtualPlaylist = {
   id: number;

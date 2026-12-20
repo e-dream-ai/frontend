@@ -109,11 +109,7 @@ const FilmstripRow = styled.div`
  * Playlist tabs handling
  */
 type PlaylistTabs =
-  | "items"
-  | "filmstrips"
-  | "grid"
-  | "keyframes"
-  | "appears_in";
+  "items" | "filmstrips" | "grid" | "keyframes" | "appears_in";
 
 const PLAYLIST_TABS: Record<Uppercase<PlaylistTabs>, PlaylistTabs> = {
   ITEMS: "items",
