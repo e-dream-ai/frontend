@@ -147,11 +147,11 @@ export const ViewDreamInputs: React.FC<ViewDreamInputsProps> = ({
   // for normal users look for 'displayed owner' or user instead
   const dreamOwnerToShow = isUserAdmin
     ? dream?.user?.name
-    : dream?.displayedOwner?.name ?? dream?.user?.name;
+    : (dream?.displayedOwner?.name ?? dream?.user?.name);
 
   const ownerAvatarRaw = isUserAdmin
     ? dream?.user?.avatar
-    : dream?.displayedOwner?.avatar ?? dream?.user?.avatar;
+    : (dream?.displayedOwner?.avatar ?? dream?.user?.avatar);
   const ownerAvatarUrl = useImage(ownerAvatarRaw, { width: 142, fit: "cover" });
 
   const displayedOwnerAvatarUrl = useImage(

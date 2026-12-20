@@ -31,10 +31,7 @@ export const getDreamProcessingPhase = (
 };
 
 export type DreamStatusBadgeTone =
-  | "draft"
-  | "uploading"
-  | "processing"
-  | "failed";
+  "draft" | "uploading" | "processing" | "failed";
 
 export type DreamStatusBadge = {
   tone: DreamStatusBadgeTone;
