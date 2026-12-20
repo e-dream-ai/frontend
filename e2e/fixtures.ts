@@ -1,5 +1,5 @@
 import { test as base, expect } from "@playwright/test";
-import type { Page } from "@playwright/test";
+import type { BrowserContext } from "@playwright/test";
 import { API_RESPONSES, SESSION_ENDPOINT } from "./api-responses";
 import { user } from "./sample-data";
 import { API_URL, APP_URL, MEDIA_URL, SOCKET_URL } from "./urls";
@@ -22,40 +22,42 @@ const isBugsnagUsage = ({ hostname }: URL) =>
   hostname === "sessions.bugsnag.com" || hostname.endsWith(".otlp.bugsnag.com");
 
 type Options = { signedIn: boolean };
+type Report = (problem: string) => void;
 
 const mockNetwork = (
-  page: Page,
-  { signedIn }: Options,
-  onProblem: (problem: string) => void,
+  context: BrowserContext,
+  signedIn: boolean,
+  report: Report,
 ) =>
-  page.route("**/*", (route) => {
-    const request = route.request();
-    const url = new URL(request.url());
+  context.route(
+    (url) => url.origin !== APP_URL,
+    (route, request) => {
+      const url = new URL(request.url());
 
-    if (url.origin === APP_URL) return route.continue();
-    if (url.origin === MEDIA_URL) {
-      return route.fulfill({ contentType: "image/gif", body: PIXEL });
-    }
-    if (BLOCKED_ORIGINS.includes(url.origin)) return route.abort();
-    if (isBugsnagUsage(url)) return route.fulfill({ status: 202 });
-
-    const endpoint = `${request.method()} ${url.pathname}`;
-    if (url.origin === API_URL) {
-      if (endpoint === SESSION_ENDPOINT && !signedIn) {
-        return route.fulfill({ status: 401, json: { success: false } });
+      if (url.origin === MEDIA_URL) {
+        return route.fulfill({ contentType: "image/gif", body: PIXEL });
       }
-      const data =
-        endpoint === SESSION_ENDPOINT ? { user } : API_RESPONSES[endpoint];
-      if (data) return route.fulfill({ json: { success: true, data } });
-    }
+      if (BLOCKED_ORIGINS.includes(url.origin)) return route.abort();
+      if (isBugsnagUsage(url)) return route.fulfill({ status: 202 });
 
-    onProblem(`request without a mock: ${request.method()} ${url.href}`);
-    return route.abort();
-  });
+      const endpoint = `${request.method()} ${url.pathname}`;
+      if (url.origin === API_URL) {
+        if (endpoint === SESSION_ENDPOINT && !signedIn) {
+          return route.fulfill({ status: 401, json: { success: false } });
+        }
+        const data =
+          endpoint === SESSION_ENDPOINT ? { user } : API_RESPONSES[endpoint];
+        if (data) return route.fulfill({ json: { success: true, data } });
+      }
+
+      report(`request without a mock: ${request.method()} ${url.href}`);
+      return route.abort();
+    },
+  );
 
 /** Accepts the Socket.IO connection and then stays silent. */
-const mockSocket = (page: Page) =>
-  page.routeWebSocket(`${SOCKET_URL}/**`, (socket) => {
+const mockSocket = (context: BrowserContext) =>
+  context.routeWebSocket(`${SOCKET_URL}/**`, (socket) => {
     socket.onMessage((message) => {
       const namespace = /^40(\/[^,]+,)/.exec(String(message))?.[1];
       if (namespace) socket.send(`40${namespace}{"sid":"smoke-test"}`);
@@ -71,37 +73,37 @@ const mockSocket = (page: Page) =>
     );
   });
 
-const watchForErrors = (page: Page, onProblem: (problem: string) => void) => {
-  page.on("pageerror", (error) =>
-    onProblem(`uncaught error: ${error.stack ?? error.message}`),
-  );
+const watchForErrors = (context: BrowserContext, report: Report) => {
+  context.on("weberror", (webError) => {
+    const error = webError.error();
+    report(`uncaught error: ${error.stack ?? error.message}`);
+  });
   // The router catches render crashes, so they only reach the console. Errors
   // at other addresses are failed requests, which the mocked network handles.
-  page.on("console", (message) => {
+  context.on("console", (message) => {
     if (message.type() !== "error") return;
     const { url } = message.location();
     if (!url.startsWith(APP_URL)) return;
-    onProblem(`console error: ${message.text()} (${url})`);
+    report(`console error: ${message.text()} (${url})`);
   });
 };
 
 /**
- * `page` with a mocked API. The test fails if the page throws, logs an error
- * or sends a request that has no mock.
+ * Every page of the test gets a mocked API. The test fails if a page throws,
+ * logs an error or sends a request that has no mock.
  */
 export const test = base.extend<Options>({
   signedIn: [true, { option: true }],
-  page: async ({ page, signedIn }, provide) => {
+  context: async ({ context, signedIn }, provide) => {
     const problems: string[] = [];
-    const onProblem = (problem: string) => problems.push(problem);
+    const report: Report = (problem) => problems.push(problem);
 
-    watchForErrors(page, onProblem);
-    await mockNetwork(page, { signedIn }, onProblem);
-    await mockSocket(page);
+    watchForErrors(context, report);
+    await mockNetwork(context, signedIn, report);
+    await mockSocket(context);
 
-    await provide(page);
+    await provide(context);
 
-    await page.waitForLoadState("networkidle");
     expect(problems).toEqual([]);
   },
 });

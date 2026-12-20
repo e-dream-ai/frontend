@@ -38,14 +38,18 @@ test.describe("signed in", () => {
     await page.goto(`/dream/${dream.uuid}`);
 
     await expect(page.getByText(dream.name, { exact: true })).toBeVisible();
-    await expect(page.locator(".cm-content")).toContainText(DREAM_PROMPT);
+    await expect(
+      page.getByRole("textbox").filter({ hasText: DREAM_PROMPT }),
+    ).toBeVisible();
   });
 
   test("create shows the upload form", async ({ page }) => {
     await page.goto("/create/dream");
 
     await expect(
-      page.getByRole("button", { name: "Choose File" }),
+      page
+        .getByRole("tabpanel", { name: "Create dream" })
+        .getByText("Upload or drop here."),
     ).toBeVisible();
   });
 });
@@ -65,6 +69,6 @@ test.describe("signed out", () => {
   test("sign in shows the form", async ({ page }) => {
     await page.goto("/signin");
 
-    await expect(page.locator('input[type="email"]')).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Email" })).toBeVisible();
   });
 });
