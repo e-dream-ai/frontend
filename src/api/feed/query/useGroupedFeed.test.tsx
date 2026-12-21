@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
 import { AxiosError, AxiosHeaders } from "axios";
 import type { ComponentProps, ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -15,12 +15,7 @@ type Params = Record<string, unknown> & { skip: number; take: number };
 const TAKE = 96;
 
 /** Waits out the fake network, so a request that should not come would. */
-const settle = () =>
-  act(() => new Promise<void>((resolve) => setTimeout(resolve, 50)));
-
-/** Several pages load one after another, which takes longer on a busy CI. */
-const eventually = (assertion: () => void) =>
-  waitFor(assertion, { timeout: 5_000 });
+const settle = () => act(() => vi.advanceTimersByTimeAsync(1_000));
 
 /** A feed of `total` raw items in which every page shows `cards` cards. */
 const feedOf = (total: number, cards: (skip: number) => number = () => 10) =>
@@ -62,6 +57,7 @@ describe("useGroupedFeed", () => {
   };
 
   beforeEach(() => {
+    vi.useFakeTimers();
     user = { uuid: "user-1" };
     backend = feedOf(1000);
     axiosClient.defaults.adapter = async (config) => {
@@ -116,7 +112,7 @@ describe("useGroupedFeed", () => {
     ],
   ])("asks for the %s filter", async (type, expected) => {
     render({ type });
-    await waitFor(() => expect(backend).toHaveBeenCalled());
+    await settle();
 
     expect(requests()[0]).toEqual({
       take: TAKE,
@@ -130,7 +126,7 @@ describe("useGroupedFeed", () => {
 
   it("sends a trimmed search, and none when it is blank", async () => {
     render({ search: "  sheep ", userUUID: "u", mediaType: "video" });
-    await waitFor(() => expect(backend).toHaveBeenCalled());
+    await settle();
     expect(requests()[0]).toMatchObject({
       search: "sheep",
       userUUID: "u",
@@ -139,15 +135,13 @@ describe("useGroupedFeed", () => {
 
     backend.mockClear();
     render({ search: "   " });
-    await waitFor(() => expect(backend).toHaveBeenCalled());
+    await settle();
     expect(requests()[0]?.search).toBeUndefined();
   });
 
   it("keeps loading until there are enough cards to scroll (67232241)", async () => {
     // Grouping leaves 10 cards a page: it takes 5 pages to pass 48.
     const { result } = render();
-
-    await eventually(() => expect(requests()).toHaveLength(5));
     await settle();
 
     expect(requests().map(({ skip }) => skip)).toEqual([0, 96, 192, 288, 384]);
@@ -158,15 +152,14 @@ describe("useGroupedFeed", () => {
     // The second page only adds dreams to a playlist already shown.
     backend = feedOf(1000, (skip) => (skip === 96 ? 0 : 60));
     const { result } = render();
-    await waitFor(() => expect(result.current.data?.pages).toHaveLength(1));
     await settle();
+    expect(result.current.data?.pages).toHaveLength(1);
     expect(requests()).toHaveLength(1);
 
     // A scroll asks for page two, which adds no card.
-    await act(() => result.current.fetchNextPage());
-
-    await eventually(() => expect(requests()).toHaveLength(3));
+    act(() => void result.current.fetchNextPage());
     await settle();
+
     expect(requests()).toHaveLength(3);
   });
 
@@ -181,11 +174,11 @@ describe("useGroupedFeed", () => {
       count: 300,
     }));
     render({ showVirtualPlaylists: false });
-    await eventually(() => expect(requests()).toHaveLength(4));
+    await settle();
+    expect(requests()).toHaveLength(4);
 
     backend.mockClear();
     render({ showVirtualPlaylists: true });
-    await eventually(() => expect(requests()).toHaveLength(1));
     await settle();
     expect(requests()).toHaveLength(1);
   });
@@ -193,9 +186,8 @@ describe("useGroupedFeed", () => {
   it("stops at the end of the feed", async () => {
     backend = feedOf(150, () => 1);
     render();
-
-    await eventually(() => expect(requests()).toHaveLength(2));
     await settle();
+
     expect(requests()).toHaveLength(2);
   });
 
@@ -207,9 +199,9 @@ describe("useGroupedFeed", () => {
     }));
     backend.mockRejectedValue(new Error("down"));
     const { result } = render();
-
-    await waitFor(() => expect(result.current.isError).toBe(true));
     await settle();
+
+    expect(result.current.isError).toBe(true);
     expect(requests()).toHaveLength(2);
   });
 
@@ -220,10 +212,9 @@ describe("useGroupedFeed", () => {
       count: 1000,
     }));
     const { result } = render();
+    await settle();
 
-    await waitFor(() =>
-      expect(result.current.data?.pages.length).toBeGreaterThan(1),
-    );
+    expect(result.current.data?.pages.length).toBeGreaterThan(1);
     const playlists = result.current.data!.pages.flatMap(
       (p) => p.data?.virtualPlaylists ?? [],
     );
