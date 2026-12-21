@@ -90,6 +90,7 @@ export const SignupPage: React.FC = () => {
               state: {
                 email,
                 isEmailVerification: true,
+                codeSentAt: Date.now(),
               },
             });
           } else {

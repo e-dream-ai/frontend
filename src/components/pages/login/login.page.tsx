@@ -129,6 +129,7 @@ export const LoginPage: React.FC = () => {
             void router.navigate(ROUTES.MAGIC, {
               state: {
                 email,
+                codeSentAt: Date.now(),
               },
             });
           } else {
