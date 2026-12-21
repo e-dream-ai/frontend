@@ -223,7 +223,7 @@ importers:
         version: 7.0.16(ajv@8.18.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
       '@infinidream/shared':
         specifier: github:e-dream-ai/shared#build/main
-        version: https://codeload.github.com/e-dream-ai/shared/tar.gz/4491eacdf29fcb72005ad2137c68f5ead41f9156(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(debug@4.4.3)(i18next@27.2.12(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.12(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)
+        version: https://codeload.github.com/e-dream-ai/shared/tar.gz/4491eacdf29fcb72005ad2137c68f5ead41f9156(@bugsnag/core@8.6.0)(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(debug@4.4.3)(i18next@27.2.12(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.12(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)
       '@szhsin/react-menu':
         specifier: ^4.5.3
         version: 4.5.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -303,8 +303,8 @@ importers:
         specifier: 11.2.0
         version: 11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-tooltip:
-        specifier: ^5.26.3
-        version: 5.26.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^6.0.13
+        version: 6.0.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       styled-components:
         specifier: 6.7.0
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1133,11 +1133,20 @@ packages:
   '@floating-ui/core@1.6.0':
     resolution: {integrity: sha512-PcF++MykgmTj3CIyOQbKA/hDzOAiqI3mhuoN44WRCopIs1sgoDoU4oty4Jtqaj/y3oDU6fnVSm4QG0a3t5i0+g==}
 
+  '@floating-ui/core@1.8.1':
+    resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
+
   '@floating-ui/dom@1.6.3':
     resolution: {integrity: sha512-RnDthu3mzPlQ31Ss/BTwQ1zjzIhr3lk1gZB1OC56h/1vEtaXkESrOqL5fQVMfXpwGtRwX+YsZBdyHtJMQnkArw==}
 
+  '@floating-ui/dom@1.8.1':
+    resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
+
   '@floating-ui/utils@0.2.1':
     resolution: {integrity: sha512-9TANp6GPoMtYzQdt54kfAyMmz1+osLlXdg2ENroU7zzrtflTLrrC/lgrIfaSe+Wu0b89GKccT7vxXA0MoAIO+Q==}
+
+  '@floating-ui/utils@0.2.13':
+    resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
   '@fortawesome/fontawesome-common-types@7.3.1':
     resolution: {integrity: sha512-k0C0sdHmZtAo6dRDtd1Z/qcpyHbL0CKsjV8seMY/21xGhY5Wsv0XRmiI/xEEH4y2c9b1+jvgNs/3EqhV27yUEA==}
@@ -1261,22 +1270,15 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-xkBdCSJbfnst8YiM6w0xHWlRmzsMxRCEJHtnh01R9hk1tUUHbjnAwiJqRzTKVT8QtwTz9qk4yXuGuYLaSdgjZg==, tarball: https://codeload.github.com/e-dream-ai/shared/tar.gz/4491eacdf29fcb72005ad2137c68f5ead41f9156}
     version: 0.3.0-build.gff26b6efe8
     peerDependencies:
-      '@bugsnag/js': 8.6.0
       '@tanstack/react-query': 5.108.7
       i18next: 27.2.12
       react: 19.3.1
       react-dom: 19.3.1
-      react-ga4: 2.1.0
       react-i18next: 18.0.3
       react-router-dom: 7.18.7
       react-toastify: 11.2.0
       styled-components: 6.7.0
       zod: 4.6.7
-    peerDependenciesMeta:
-      '@bugsnag/js':
-        optional: true
-      react-ga4:
-        optional: true
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
@@ -2195,9 +2197,6 @@ packages:
 
   character-entities@2.0.2:
     resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
-
-  classnames@2.5.1:
-    resolution: {integrity: sha512-saHYOzhIQs6wy2sVxTM6bUDsQO4F50V9RQ22qBpEdCW+I+/Wmke2HOl6lS6dTpdxVhb88/I6+Hs+438c3lfUow==}
 
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
@@ -3445,8 +3444,8 @@ packages:
       react: ^18 || ^19
       react-dom: ^18 || ^19
 
-  react-tooltip@5.26.3:
-    resolution: {integrity: sha512-MpYAws8CEHUd/RC4GaDCdoceph/T4KHM5vS5Dbk8FOmLMvvIht2ymP2htWdrke7K6lqPO8rz8+bnwWUIXeDlzg==}
+  react-tooltip@6.0.14:
+    resolution: {integrity: sha512-8R8f7pIxNZuN2spKtV2AyaKawl0FCYkJJdlNzrxuOpFnaXbAhOktqBre+VwoDnkGomzzWRhAQy5ndLREfpNxbg==}
     peerDependencies:
       react: '>=16.14.0'
       react-dom: '>=16.14.0'
@@ -5103,12 +5102,23 @@ snapshots:
     dependencies:
       '@floating-ui/utils': 0.2.1
 
+  '@floating-ui/core@1.8.1':
+    dependencies:
+      '@floating-ui/utils': 0.2.13
+
   '@floating-ui/dom@1.6.3':
     dependencies:
       '@floating-ui/core': 1.6.0
       '@floating-ui/utils': 0.2.1
 
+  '@floating-ui/dom@1.8.1':
+    dependencies:
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
+
   '@floating-ui/utils@0.2.1': {}
+
+  '@floating-ui/utils@0.2.13': {}
 
   '@fortawesome/fontawesome-common-types@7.3.1': {}
 
@@ -5153,7 +5163,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@infinidream/shared@https://codeload.github.com/e-dream-ai/shared/tar.gz/4491eacdf29fcb72005ad2137c68f5ead41f9156(@bugsnag/core@8.6.0)(@bugsnag/js@8.6.0)(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(debug@4.4.3)(i18next@27.2.12(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-ga4@2.1.0)(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.12(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)':
+  '@infinidream/shared@https://codeload.github.com/e-dream-ai/shared/tar.gz/4491eacdf29fcb72005ad2137c68f5ead41f9156(@bugsnag/core@8.6.0)(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(debug@4.4.3)(i18next@27.2.12(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react-i18next@18.0.3(@types/react@19.3.3)(i18next@27.2.12(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3))(react-router-dom@7.18.7(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-toastify@11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@bugsnag/browser-performance': 2.15.0
       '@bugsnag/plugin-react': 8.9.0(@bugsnag/core@8.6.0)
@@ -6004,8 +6014,6 @@ snapshots:
   chai@6.3.0: {}
 
   character-entities@2.0.2: {}
-
-  classnames@2.5.1: {}
 
   clsx@2.1.1: {}
 
@@ -7150,10 +7158,10 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-tooltip@5.26.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-tooltip@6.0.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@floating-ui/dom': 1.6.3
-      classnames: 2.5.1
+      '@floating-ui/dom': 1.8.1
+      clsx: 2.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 

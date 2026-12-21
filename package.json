@@ -68,7 +68,7 @@
     "react-select": "^5.10.2",
     "react-tabs": "^6.1.3",
     "react-toastify": "11.2.0",
-    "react-tooltip": "^5.26.3",
+    "react-tooltip": "^6.0.13",
     "styled-components": "6.7.0",
     "styled-system": "^5.1.5",
     "validator": "^13.15.35",
