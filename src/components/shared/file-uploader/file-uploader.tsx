@@ -13,6 +13,7 @@ import {
   ALLOWED_IMAGE_TYPES,
 } from "@infinidream/shared/constants/file.constants";
 import { getFileExtension } from "@infinidream/shared/utils/file-uploader.util";
+import { getFilesFromEvent } from "@/utils/file.util";
 
 const VIDEO_EXT_SET = new Set(ALLOWED_VIDEO_TYPES.map((t) => t.toLowerCase()));
 const IMAGE_EXT_SET = new Set(ALLOWED_IMAGE_TYPES.map((t) => t.toLowerCase()));
@@ -164,6 +165,7 @@ export const FileUploader: React.FC<Props> = (props) => {
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
+    getFilesFromEvent,
     accept,
     maxSize: maxSizeBytes,
     minSize: minSizeBytes,

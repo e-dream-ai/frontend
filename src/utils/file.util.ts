@@ -1,5 +1,12 @@
 import type { FileState } from "@infinidream/shared/constants/file.constants";
 import { generateFileState } from "@infinidream/shared/utils/file-uploader.util";
+import { fromEvent } from "file-selector";
+import { COMMON_MIME_TYPES } from "file-selector/mime";
+import type { DropzoneOptions } from "react-dropzone";
+
+export const getFilesFromEvent: DropzoneOptions["getFilesFromEvent"] = (
+  event,
+) => fromEvent(event, { mimeTypes: COMMON_MIME_TYPES });
 
 export const bytesToMegabytes = (bytes: number) => {
   return bytes / 1024 / 1024;
