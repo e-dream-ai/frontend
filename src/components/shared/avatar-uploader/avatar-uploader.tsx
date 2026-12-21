@@ -12,6 +12,7 @@ import {
   MAX_IMAGE_FILE_SIZE_MB,
 } from "@infinidream/shared/constants/file.constants";
 import { getFileExtension } from "@infinidream/shared/utils/file-uploader.util";
+import { getFilesFromEvent } from "@/utils/file.util";
 
 const StyledFileUploaderDropzone = styled.div`
   width: 100%;
@@ -133,6 +134,7 @@ export const AvatarUploader: React.FC<Props> = (props) => {
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
+    getFilesFromEvent,
     accept: { "image/*": [] },
     maxSize: maxSizeBytes ?? MAX_IMAGE_FILE_SIZE_MB * 1024 * 1024,
     minSize: minSizeBytes,

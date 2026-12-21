@@ -64,17 +64,20 @@ jobs:
             jq -r '.total | ["statements", "branches", "functions", "lines"][] as $k | "| \($k) | \(.[$k].pct)% | \(.[$k].covered) of \(.[$k].total) |"' coverage/coverage-summary.json
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Build project
-        run: pnpm run build
-        env:
-          VITE_STUDIO_URL: http://localhost:4174
+      - name: Install the test browser
+        run: pnpm exec playwright install --with-deps --only-shell chromium
 
-      - name: Start preview server & verify
-        run: |
-          pnpm run serve &
-          SERVER_PID=$!
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://localhost:4173
-          kill $SERVER_PID
+      - name: Build & browser smoke test
+        run: pnpm run test:e2e
+
+      - name: Upload traces of failed smoke tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-test-traces-attempt-${{ github.run_attempt }}
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
 
   shared-build:
     name: Build of shared
