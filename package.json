@@ -49,7 +49,7 @@
     "@videojs/react": "^10.9.0",
     "axios": "^1.22.0",
     "file-type": "^22.3.0",
-    "framer-motion": "^12.23.25",
+    "framer-motion": "^15.0.2",
     "i18next": "27.2.12",
     "lucide-react": "^1.91.0",
     "moment": "^2.31.0",
