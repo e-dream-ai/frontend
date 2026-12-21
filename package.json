@@ -48,7 +48,7 @@
     "@uiw/react-codemirror": "^4.25.14",
     "@videojs/react": "^10.9.0",
     "axios": "^1.22.0",
-    "file-type": "^21.3.3",
+    "file-type": "^22.3.0",
     "framer-motion": "^12.23.25",
     "i18next": "27.2.12",
     "lucide-react": "^1.91.0",
