@@ -36,6 +36,7 @@ const CODE_ERROR_KINDS = ["INVALID_CODE", "CODE_EXPIRED", "CODE_LOCKED_OUT"];
 type LocationState = {
   email?: string;
   isEmailVerification?: boolean;
+  codeSentAt?: number;
 };
 
 type Pending = "verify" | "resend" | null;
@@ -54,6 +55,7 @@ export const MagicPage: React.FC = () => {
   const state = (location.state as LocationState) ?? {};
   const email = state.email!;
   const isEmailVerification = state.isEmailVerification;
+  const codeSentAt = state.codeSentAt;
 
   const {
     control,
@@ -159,10 +161,10 @@ export const MagicPage: React.FC = () => {
   };
 
   useEffect(() => {
-    if (cooldown === 0 && authError?.kind === "RATE_LIMITED") {
-      setAuthError(null);
+    if (codeSentAt) {
+      startCooldown(RESEND_COOLDOWN_SECONDS - (Date.now() - codeSentAt) / 1000);
     }
-  }, [cooldown, authError?.kind]);
+  }, [codeSentAt, startCooldown]);
 
   if (!email) {
     return <Navigate to={ROUTES.SIGNIN} />;
@@ -170,8 +172,11 @@ export const MagicPage: React.FC = () => {
 
   const codeValue = watch("code") ?? "";
   const resendDisabled = isLoading;
+  const shownError =
+    authError?.kind === "RATE_LIMITED" && cooldown === 0 ? null : authError;
   const codeHasError =
-    !!errors.code || (!!authError && CODE_ERROR_KINDS.includes(authError.kind));
+    !!errors.code ||
+    (!!shownError && CODE_ERROR_KINDS.includes(shownError.kind));
   const isReady = codeValue.length === 6 && !codeHasError;
 
   return (
@@ -212,16 +217,16 @@ export const MagicPage: React.FC = () => {
                   {t("page.auth.code_resent_message")}
                 </AuthAlert>
               )}
-              {authError && (
+              {shownError && (
                 <AuthAlert
-                  key={authError.kind}
-                  variant={authError.variant}
-                  title={t(authError.titleKey)}
+                  key={shownError.kind}
+                  variant={shownError.variant}
+                  title={t(shownError.titleKey)}
                   actions={
-                    authError.kind === "USER_NOT_FOUND" ? (
+                    shownError.kind === "USER_NOT_FOUND" ? (
                       <AuthAlertActionLink
                         type="button"
-                        variant={authError.variant}
+                        variant={shownError.variant}
                         onClick={() => router.navigate(ROUTES.SIGNUP)}
                       >
                         {t("page.auth.go_to_signup")}
@@ -229,9 +234,9 @@ export const MagicPage: React.FC = () => {
                     ) : undefined
                   }
                 >
-                  {t(authError.messageKey, {
+                  {t(shownError.messageKey, {
                     seconds:
-                      cooldown > 0 ? cooldown : authError.retryAfterSeconds,
+                      cooldown > 0 ? cooldown : shownError.retryAfterSeconds,
                   })}
                 </AuthAlert>
               )}
