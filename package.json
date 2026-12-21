@@ -31,7 +31,7 @@
     "prepare": "if [ -z \"$HUSKY_SKIP_INSTALL\" ]; then husky; fi"
   },
   "dependencies": {
-    "@babel/runtime": "^7.29.16",
+    "@babel/runtime": "^8.1.7",
     "@bugsnag/js": "8.6.0",
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/lint": "^6.9.8",
