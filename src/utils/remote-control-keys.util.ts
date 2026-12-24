@@ -1,9 +1,15 @@
 import { REMOTE_CONTROLS } from "@infinidream/shared/constants/remote-control.constants";
 import type { RemoteControlEvent } from "@infinidream/shared/types/remote-control.types";
 
+/**
+ * Up and down vote in the native client, but here they scroll the page, and a
+ * vote cast by scrolling is too easy to miss. Voting takes a click.
+ */
+const PAGE_KEYS = new Set(["ArrowUp", "ArrowDown"]);
+
 const KEY_TO_COMMAND = new Map<string, RemoteControlEvent>(
   Object.values(REMOTE_CONTROLS).flatMap(({ event, triggerKey }) =>
-    triggerKey
+    triggerKey && !PAGE_KEYS.has(triggerKey)
       ? triggerKey
           .split(", ")
           .map((key): [string, RemoteControlEvent] => [

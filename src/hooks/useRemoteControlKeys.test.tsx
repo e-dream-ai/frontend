@@ -36,8 +36,6 @@ describe("useRemoteControlKeys", () => {
   });
 
   it.each([
-    ["ArrowUp", "like_current_dream"],
-    ["ArrowDown", "dislike_current_dream"],
     ["ArrowLeft", "previous"],
     ["ArrowRight", "next"],
     ["a", "playback_slower"],
@@ -54,8 +52,8 @@ describe("useRemoteControlKeys", () => {
     expect(event.defaultPrevented).toBe(false);
   };
 
-  it("leaves keys that are no command to the page", () => {
-    expectLeftToPage(press(" "));
+  it.each([" ", "ArrowUp", "ArrowDown"])('leaves "%s" to the page', (key) => {
+    expectLeftToPage(press(key));
   });
 
   it.each(["metaKey", "ctrlKey", "altKey", "shiftKey"])(
@@ -78,13 +76,13 @@ describe("useRemoteControlKeys", () => {
     '<ul role="menu" class="szh-menu szh-menu--state-open"></ul>',
   ])("does nothing while %s is open", (html) => {
     document.body.innerHTML = html;
-    expectLeftToPage(press("ArrowDown"));
+    expectLeftToPage(press("ArrowRight"));
   });
 
   it("works again after a menu closes", () => {
     document.body.innerHTML =
       '<ul role="menu" class="szh-menu szh-menu--state-closed"></ul>';
-    press("ArrowDown");
+    press("ArrowRight");
     expect(onCommand).toHaveBeenCalledOnce();
   });
 
@@ -92,12 +90,12 @@ describe("useRemoteControlKeys", () => {
     document.body.innerHTML = "<button></button>";
     const button = document.body.firstElementChild!;
     button.addEventListener("keydown", (event) => event.preventDefault());
-    press("ArrowDown", {}, button);
+    press("ArrowRight", {}, button);
     expect(onCommand).not.toHaveBeenCalled();
   });
 
   it("repeats a held key only for commands that step a value", () => {
-    expect(press("ArrowDown", { repeat: true }).defaultPrevented).toBe(true);
+    expect(press("ArrowRight", { repeat: true }).defaultPrevented).toBe(true);
     expect(onCommand).not.toHaveBeenCalled();
     press("d", { repeat: true });
     expect(onCommand).toHaveBeenCalledOnce();
@@ -105,6 +103,6 @@ describe("useRemoteControlKeys", () => {
 
   it("does nothing when disabled", () => {
     hook.rerender(false);
-    expectLeftToPage(press("ArrowDown"));
+    expectLeftToPage(press("ArrowRight"));
   });
 });
