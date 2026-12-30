@@ -1,5 +1,4 @@
 import type React from "react";
-import { useCallback, useEffect, useState } from "react";
 import {
   REMOTE_CONTROLS,
   NEW_REMOTE_CONTROL_EVENT,
@@ -35,6 +34,8 @@ import type {
   RemoteControlEventData,
 } from "@infinidream/shared/types/remote-control.types";
 import { usePlaybackSession } from "@/hooks/usePlaybackSession";
+import { useRemoteControlCommands } from "@/hooks/useRemoteControlCommands";
+import { useRemoteControlKeys } from "@/hooks/useRemoteControlKeys";
 import {
   FaThumbsUp,
   FaThumbsDown,
@@ -54,7 +55,6 @@ import { ControlContainerMobile } from "./control-container-mobile";
 import { TOOLTIP_DELAY_MS } from "@/constants/toast.constants";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
 import { ReportDreamModal } from "@/components/modals/report-dream.modal";
-import { toast } from "react-toastify";
 
 const formatTimecode = (s: number): string => {
   if (!Number.isFinite(s) || s < 0) return "--:--.--";
@@ -64,19 +64,6 @@ const formatTimecode = (s: number): string => {
   const secInt = Math.floor(sec);
   const centiseconds = Math.floor((sec % 1) * 100);
   return `${p(m)}:${p(secInt)}.${p(centiseconds)}`;
-};
-
-const isTypingTarget = (target: EventTarget | null): boolean => {
-  const el = target as HTMLElement | null;
-  if (!el) return false;
-
-  if (el.isContentEditable) return true;
-
-  const tag = el.tagName?.toLowerCase();
-  if (tag === "input" || tag === "textarea" || tag === "select") return true;
-
-  const role = el.getAttribute("role");
-  return role === "textbox";
 };
 
 export const RemoteControl: React.FC = () => {
@@ -92,7 +79,11 @@ export const RemoteControl: React.FC = () => {
     metrics: { currentTime, fps },
     send,
   } = usePlaybackSession();
-  const [showReportModal, setShowReportModal] = useState(false);
+  const { sendCommand, isReportOpen, closeReport } = useRemoteControlCommands(
+    currentDream,
+    send,
+  );
+  useRemoteControlKeys(sendCommand, isAnyClientActive);
 
   const handleRemoteControlEvent = onNewRemoteControlEvent(t);
 
@@ -108,59 +99,13 @@ export const RemoteControl: React.FC = () => {
     ? `${ROUTES.VIEW_DREAM}/${currentDream.uuid}`
     : undefined;
 
-  const onHideReportModal = () => setShowReportModal(false);
-
-  const emitRemoteControlEvent = useCallback(
-    (event: RemoteControlEvent) => {
-      if (event === REMOTE_CONTROLS.REPORT.event) {
-        if (!currentDream?.uuid) {
-          toast.error(t("components.current_dream.no_current_dream"));
-          return;
-        }
-        setShowReportModal(true);
-        return;
-      }
-
-      send(event);
-    },
-    [currentDream?.uuid, send, t],
-  );
-
   const sendMessage = (event: RemoteControlEvent) => () => {
-    emitRemoteControlEvent(event);
+    sendCommand(event);
   };
 
   const handleToggleCaptions = () => {
     sendMessage(REMOTE_CONTROLS.CREDIT.event)();
   };
-
-  // Keyboard handling
-  useEffect(() => {
-    const keyToEventMap = new Map<string, RemoteControlEvent>();
-    Object.values(REMOTE_CONTROLS).forEach(({ event, triggerKey }) => {
-      if (triggerKey)
-        triggerKey.split(", ").forEach((k) => keyToEventMap.set(k, event));
-    });
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        isTypingTarget(event.target) ||
-        isTypingTarget(document.activeElement)
-      ) {
-        return;
-      }
-
-      const key = event.key;
-      const eventName = keyToEventMap.get(key);
-      if (eventName && isAnyClientActive) {
-        event.preventDefault();
-        emitRemoteControlEvent(eventName);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [emitRemoteControlEvent, isAnyClientActive]);
 
   const { width } = useWindowSize();
   const isDesktop = (width ?? 0) >= DEVICES_ON_PX.TABLET;
@@ -435,8 +380,8 @@ export const RemoteControl: React.FC = () => {
 
       {currentDream && (
         <ReportDreamModal
-          isOpen={showReportModal}
-          onCancel={onHideReportModal}
+          isOpen={isReportOpen}
+          onCancel={closeReport}
           dream={currentDream}
         />
       )}

@@ -1,7 +1,12 @@
 import type React from "react";
 import { useState } from "react";
 import styled, { keyframes } from "styled-components";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useIsPresent,
+} from "framer-motion";
 import { Row, Text } from "@/components/shared";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "react-tooltip";
@@ -20,6 +25,9 @@ import ShuffleIcon from "@/icons/shuffle-icon";
 import FlyingBird from "@/icons/flying-bird";
 import { DEVICES } from "@/constants/devices.constants";
 import { usePlaybackSession } from "@/hooks/usePlaybackSession";
+import { useRemoteControlCommands } from "@/hooks/useRemoteControlCommands";
+import { useRemoteControlKeys } from "@/hooks/useRemoteControlKeys";
+import { ReportDreamModal } from "@/components/modals/report-dream.modal";
 import { REMOTE_CONTROLS } from "@infinidream/shared/constants/remote-control.constants";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@infinidream/shared/constants/routes.constants";
@@ -80,12 +88,22 @@ export const PlayerTray: React.FC = () => {
     isRepeatMode: repeatActive,
     isShuffleMode: shuffleActive,
     metrics: { currentTime, fps },
-    send: sendMessage,
+    send,
   } = usePlaybackSession();
   const navigate = useNavigate();
   const { width } = useWindowSize();
   const isDesktop = (width ?? 0) >= DEVICES_ON_PX.TABLET;
   const [isHidden, setIsHidden] = useState<boolean>(false);
+  const {
+    sendCommand: sendMessage,
+    isReportOpen,
+    closeReport,
+  } = useRemoteControlCommands(currentDream, send);
+
+  // While the tray slides away the remote control page may already be open, and
+  // both would send the key.
+  const isPresent = useIsPresent();
+  useRemoteControlKeys(sendMessage, isPresent && !isHidden);
 
   const navigateToRemoteControl = (): void => {
     void navigate(ROUTES.REMOTE_CONTROL);
@@ -248,6 +266,13 @@ export const PlayerTray: React.FC = () => {
           </TrayContainer>
         )}
       </AnimatePresence>
+      {currentDream && (
+        <ReportDreamModal
+          isOpen={isReportOpen}
+          onCancel={closeReport}
+          dream={currentDream}
+        />
+      )}
     </MotionConfig>
   );
 };
